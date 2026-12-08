@@ -84,7 +84,7 @@ const BentoCard = ({ title, description, icon: Icon, className = '', gradient = 
         </motion.div>
 
         {/* Title */}
-        <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2 group-hover:text-primary-700 transition-colors">
+        <h3 className="text-lg md:text-xl font-bold text-[#001525] mb-2 group-hover:text-primary-700 transition-colors">
           {title}
         </h3>
 

@@ -8,6 +8,8 @@ import {generateInvoiceNumber, generateInvoicePDF  } from '@/lib/invoice-generat
 import {uploadInvoiceToStorage  } from '@/lib/invoice-storage'
 import {logger  } from '@/lib/logger'
 import {createErrorResponse, ErrorType, handleConfigurationError, isServiceConfigured  } from '@/lib/error-handler'
+import { SERVER_PLAN_FREE_UNTIL } from '@/config/pricing'
+import { receiptFileName } from '@/lib/receipt-file-name'
 
 const resendApiKey = process.env.RESEND_API_KEY
 const resend = resendApiKey ? new Resend(resendApiKey) : null
@@ -185,7 +187,7 @@ export async function POST(req: NextRequest) {
             break
           case 'server':
             // Zero subscription charges until March 31st 2027 offer
-            nextDueDate = new Date('2027-03-31T23:59:59+05:30')
+            nextDueDate = new Date(SERVER_PLAN_FREE_UNTIL)
             break
           default:
             nextDueDate = new Date(now)
@@ -480,7 +482,7 @@ export async function POST(req: NextRequest) {
             </html>
           `,
           attachments: invoicePDF ? [{
-            filename: `PowerCA-Receipt-${invoiceNumber}.pdf`,
+            filename: receiptFileName(invoiceNumber, invoicePlanType),
             content: Buffer.from(invoicePDF).toString('base64'),
           }] : [],
         })

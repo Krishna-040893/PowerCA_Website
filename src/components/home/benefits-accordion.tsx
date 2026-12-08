@@ -57,7 +57,7 @@ export function BenefitsAccordion() {
             >
               <div className="flex items-start gap-2.5 sm:gap-3 lg:gap-4">
                 <span className="text-base sm:text-lg lg:text-2xl font-bold text-[#155dfc] leading-snug">{benefit.number}</span>
-                <h3 className="text-sm sm:text-base lg:text-lg font-semibold text-gray-900 pr-3 sm:pr-4">{benefit.title}</h3>
+                <h3 className="text-sm sm:text-base lg:text-lg font-semibold text-[#001525] pr-3 sm:pr-4">{benefit.title}</h3>
               </div>
               <ChevronDown
                 className={`w-4 h-4 sm:w-5 sm:h-5 text-gray-500 flex-shrink-0 transition-transform ${

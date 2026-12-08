@@ -609,7 +609,7 @@ export default function AffiliateReferralsPage() {
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-1">
-                              <h3 className="font-semibold text-gray-900">
+                              <h3 className="font-semibold text-[#001525]">
                                 {group.affiliate_name}
                               </h3>
                               <Badge variant="outline" className="font-mono text-xs">

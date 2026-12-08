@@ -47,7 +47,7 @@ export default function KolkataPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-white bg-dot-pattern">
         {/* Breadcrumb */}
         <div className="container mx-auto px-6 lg:px-8 pt-4">
           <Breadcrumb
@@ -60,6 +60,8 @@ export default function KolkataPage() {
 
         {/* Hero Section */}
         <PageHero
+          backgroundImage="/images/pricing-hero-bg.jpg"
+          badge={{ label: 'Power CA in Kolkata' }}
           title={<>Traditional Excellence Meets Modern Technology for <span className="text-blue-600">Kolkata</span> CAs</>}
           description={<>Power CA brings digital transformation to Chartered Accountants in Kolkata and West Bengal. Complete practice management with local expertise</>}
         >
@@ -96,12 +98,12 @@ export default function KolkataPage() {
         {/* Local Features Section */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Tailored for Kolkata's Business Environment
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Tailored for Kolkata's <span className="font-semibold">Business Environment</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Trading & Commerce</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Trading & Commerce</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized features for Kolkata's vibrant trading and wholesale markets
                 </p>
@@ -122,7 +124,7 @@ export default function KolkataPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">West Bengal Compliance</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">West Bengal Compliance</h3>
                 <p className="text-gray-600 mb-4">
                   Complete West Bengal state tax and regulatory compliance built-in
                 </p>
@@ -143,7 +145,7 @@ export default function KolkataPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Traditional Industries</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Traditional Industries</h3>
                 <p className="text-gray-600 mb-4">
                   Support for jute, tea, coal, and other traditional Kolkata industries
                 </p>
@@ -167,10 +169,10 @@ export default function KolkataPage() {
         </section>
 
         {/* Benefits Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Advantages for Kolkata CAs
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Advantages for <span className="font-semibold">Kolkata CAs</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
@@ -218,8 +220,8 @@ export default function KolkataPage() {
         {/* Local Stats */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Power CA for Eastern India
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Power CA for <span className="font-semibold">Eastern India</span>
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
@@ -243,22 +245,22 @@ export default function KolkataPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-blue-600">
+        <section className="mx-3 sm:mx-4 md:mx-6 mb-10 sm:mb-14 rounded-2xl border border-blue-100 bg-gradient-to-b from-[#EAF2FE] to-[#F6F9FE] py-12 sm:py-16">
           <div className="container mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-semibold text-white mb-4 leading-normal">
-              Begin Your Digital Transformation Journey in Kolkata
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] mb-4">
+              Begin Your Digital Transformation Journey <span className="font-semibold">in Kolkata</span>
             </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-[17px] leading-relaxed text-gray-500 mb-8 max-w-2xl mx-auto">
               Join progressive Kolkata CAs embracing modern practice management with Power CA
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/book-demo">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
                   Schedule Kolkata Demo
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
+                <Button size="lg" variant="outline" className="bg-white text-[#001525] border-gray-200 hover:bg-gray-50">
                   Contact Kolkata Team
                 </Button>
               </Link>

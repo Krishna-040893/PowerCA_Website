@@ -44,7 +44,7 @@ export const PricingFAQ: React.FC = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl font-bold text-[#001525] mb-4">
             Frequently Asked Questions
           </h2>
           <p className="text-lg text-gray-600">

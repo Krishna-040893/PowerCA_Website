@@ -113,7 +113,7 @@ export const TestimonialsCarousel = forwardRef<TestimonialsCarouselRef, object>(
                 <span className={`${testimonial.textColor} font-semibold text-lg`}>{testimonial.initial}</span>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
+                <h4 className="font-semibold text-[#001525]">{testimonial.name}</h4>
                 <p className="text-gray-600 text-sm">{testimonial.role}</p>
               </div>
             </div>

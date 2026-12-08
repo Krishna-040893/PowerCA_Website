@@ -22,8 +22,8 @@ export function Header() {
   const { data: session, status } = useSession()
   const pathname = usePathname()
 
-  // Transparent over the hero, solid white once the page moves under it, so the
-  // nav stays readable against whatever scrolls past.
+  // Transparent over the hero, solid white with a soft shadow once the page moves
+  // under it, so the nav stays readable and lifts off whatever scrolls past.
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8)
     onScroll()
@@ -33,8 +33,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 w-full z-[60] transition-colors duration-200 ${
-        isScrolled ? 'bg-white' : 'bg-transparent'
+      className={`sticky top-0 w-full z-[60] border-b transition-[background-color,box-shadow,border-color] duration-200 ${
+        isScrolled
+          ? 'bg-white border-gray-200/70 shadow-[0_4px_20px_-6px_rgba(15,23,42,0.12)]'
+          : 'bg-transparent border-transparent shadow-none'
       }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-6 xl:px-12">
@@ -71,7 +73,7 @@ export function Header() {
                       className="relative group"
                     >
                       <motion.div
-                        className="relative px-4 py-2 rounded-full text-[13px] font-semibold bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:shadow-lg transition-all"
+                        className="relative whitespace-nowrap px-4 py-2 rounded-full text-[13px] font-semibold bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:shadow-lg transition-all"
                         whileHover={{ scale: 1.05 }}
                         transition={{ type: "spring", stiffness: 400 }}
                       >
@@ -83,8 +85,8 @@ export function Header() {
                       href={item.href}
                       className={`relative inline-block text-[15px] transition-colors px-2 pb-1 ${
                         isActive
-                          ? 'text-[#2563eb] font-semibold after:absolute after:left-1/2 after:-translate-x-1/2 after:w-1/2 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#2563eb]'
-                          : 'text-gray-600 hover:text-[#2563eb] font-medium'
+                          ? 'text-[#155dfc] font-semibold after:absolute after:left-1/2 after:-translate-x-1/2 after:w-1/2 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#155dfc]'
+                          : 'text-gray-600 hover:text-[#155dfc] font-medium'
                       }`}
                     >
                       {item.title}
@@ -186,7 +188,7 @@ export function Header() {
                       side="bottom"
                       sideOffset={12}
                       className="w-56 !bg-blue-600 border border-blue-700 shadow-xl !z-[9999] text-white rounded-2xl"
-                      style={{ zIndex: 9999, backgroundColor: '#2563eb' }}
+                      style={{ zIndex: 9999, backgroundColor: '#155dfc' }}
                       avoidCollisions={true}
                     >
                     <DropdownMenuItem asChild className="focus:bg-blue-700 focus:text-white">
@@ -250,8 +252,8 @@ export function Header() {
                       isHighlighted
                         ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-4 py-2 rounded-full text-[15px] text-center inline-block shadow-md'
                         : isActive
-                        ? 'text-[#2563eb] font-semibold text-[17px]'
-                        : 'text-gray-700 hover:text-[#2563eb] text-[15px]'
+                        ? 'text-[#155dfc] font-semibold text-[17px]'
+                        : 'text-gray-700 hover:text-[#155dfc] text-[15px]'
                     }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >

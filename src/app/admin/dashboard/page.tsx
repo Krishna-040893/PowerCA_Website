@@ -135,7 +135,7 @@ export default function AdminDashboard() {
       <div className="p-6">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <h1 className="text-3xl font-bold text-[#001525]">Dashboard</h1>
           <p className="text-gray-600 mt-2">Welcome back, Admin</p>
         </div>
 
@@ -154,7 +154,7 @@ export default function AdminDashboard() {
                   {stat.change}
                 </span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900">{stat.value}</h3>
+              <h3 className="text-2xl font-bold text-[#001525]">{stat.value}</h3>
               <p className="text-gray-600 text-sm mt-1">{stat.title}</p>
             </div>
           ))}
@@ -165,7 +165,7 @@ export default function AdminDashboard() {
           {/* Weekly Overview */}
           <div className="bg-white rounded-xl shadow-sm p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-900">Weekly Overview</h2>
+              <h2 className="text-lg font-semibold text-[#001525]">Weekly Overview</h2>
               <BarChart3 className="w-5 h-5 text-gray-400" />
             </div>
             <div className="h-64 flex items-center justify-center text-gray-400">
@@ -179,7 +179,7 @@ export default function AdminDashboard() {
           {/* Status Distribution */}
           <div className="bg-white rounded-xl shadow-sm p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-900">Booking Status</h2>
+              <h2 className="text-lg font-semibold text-[#001525]">Booking Status</h2>
               <Activity className="w-5 h-5 text-gray-400" />
             </div>
             <div className="space-y-4">
@@ -219,7 +219,7 @@ export default function AdminDashboard() {
         <div className="bg-white rounded-xl shadow-sm">
           <div className="p-6 border-b">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-gray-900">Recent Bookings</h2>
+              <h2 className="text-lg font-semibold text-[#001525]">Recent Bookings</h2>
               <Link href="/admin/bookings" className="text-primary-600 hover:text-primary-700 text-sm font-medium">
                 View all →
               </Link>

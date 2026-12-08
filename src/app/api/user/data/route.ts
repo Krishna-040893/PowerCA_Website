@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { logger } from '@/lib/logger'
+import { SERVER_PLAN_FREE_UNTIL } from '@/config/pricing'
 
 export async function GET(_request: NextRequest) {
   try {
@@ -234,6 +235,9 @@ export async function GET(_request: NextRequest) {
         const d = new Date(paidAt)
         d.setFullYear(d.getFullYear() + 1)
         renewalDate = d.toISOString()
+      } else if (planType === 'server') {
+        // No subscription charge until the offer ends; the annual license is due after that.
+        renewalDate = new Date(SERVER_PLAN_FREE_UNTIL).toISOString()
       }
 
       return {

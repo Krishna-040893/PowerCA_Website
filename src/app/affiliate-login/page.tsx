@@ -296,7 +296,7 @@ function AffiliateLoginContent() {
                 <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="bg-white px-4 text-xs uppercase tracking-wide text-gray-400">New to Affiliate Program?</span>
+                <span className="bg-white px-4 text-xs uppercase tracking-wide text-gray-500">New to Affiliate Program?</span>
               </div>
             </div>
 

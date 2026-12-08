@@ -128,7 +128,7 @@ export function HeroSection() {
 
             {/* Main Headline */}
             <SlideIn direction="up" delay={0.2}>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#001525] mb-6 leading-tight">
                 Simplify Your Practice,
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-600 block mt-2">
                   Amplify Your{' '}

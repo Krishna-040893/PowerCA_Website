@@ -91,7 +91,7 @@ export function FAQWithSchema({
                       aria-expanded={isOpen}
                       aria-controls={`faq-answer-${index}`}
                     >
-                      <h3 className="text-sm sm:text-base lg:text-lg font-semibold text-gray-900 pr-3 sm:pr-4">
+                      <h3 className="text-sm sm:text-base lg:text-lg font-semibold text-[#001525] pr-3 sm:pr-4">
                         {faq.question}
                       </h3>
                       <ChevronDown

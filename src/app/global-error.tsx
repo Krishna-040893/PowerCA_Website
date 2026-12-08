@@ -41,7 +41,7 @@ export default function GlobalError({
                   </svg>
                 </div>
 
-                <h1 className="mt-4 text-xl font-bold text-gray-900">
+                <h1 className="mt-4 text-xl font-bold text-[#001525]">
                   Application Error
                 </h1>
 

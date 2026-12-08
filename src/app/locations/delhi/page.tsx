@@ -46,9 +46,11 @@ export default function DelhiPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-white bg-dot-pattern">
         {/* Hero Section */}
         <PageHero
+          backgroundImage="/images/pricing-hero-bg.jpg"
+          badge={{ label: 'Power CA in Delhi NCR' }}
           title={<>Professional CA Software for <span className="text-blue-600">Delhi NCR</span></>}
           description={<>Designed for Chartered Accountants in Delhi, Gurgaon, and Noida. Complete practice management made simple</>}
         >
@@ -85,12 +87,12 @@ export default function DelhiPage() {
         {/* Local Features Section */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Designed for Delhi NCR's CA Community
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Designed for Delhi NCR's <span className="font-semibold">CA Community</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Delhi GST & Tax Compliance</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Delhi GST & Tax Compliance</h3>
                 <p className="text-gray-600 mb-4">
                   Optimized for Delhi's tax jurisdiction with automatic updates for central and state regulations
                 </p>
@@ -111,7 +113,7 @@ export default function DelhiPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">NCR Coverage</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">NCR Coverage</h3>
                 <p className="text-gray-600 mb-4">
                   Seamless service across Delhi, Gurgaon, Noida, Faridabad, and Ghaziabad
                 </p>
@@ -132,7 +134,7 @@ export default function DelhiPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Capital City Support</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Capital City Support</h3>
                 <p className="text-gray-600 mb-4">
                   Priority support for Delhi NCR firms with dedicated account managers
                 </p>
@@ -156,10 +158,10 @@ export default function DelhiPage() {
         </section>
 
         {/* Success Stories */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Expected Benefits for Delhi NCR CAs
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Expected Benefits for Delhi <span className="font-semibold">NCR CAs</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
@@ -205,22 +207,22 @@ export default function DelhiPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-blue-600">
+        <section className="mx-3 sm:mx-4 md:mx-6 mb-10 sm:mb-14 rounded-2xl border border-blue-100 bg-gradient-to-b from-[#EAF2FE] to-[#F6F9FE] py-12 sm:py-16">
           <div className="container mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-semibold text-white mb-4 leading-normal">
-              Transform Your Delhi NCR Practice Today
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] mb-4">
+              Transform Your Delhi NCR <span className="font-semibold">Practice Today</span>
             </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-[17px] leading-relaxed text-gray-500 mb-8 max-w-2xl mx-auto">
               Modernize your practice with Power CA - Start your free trial today
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/book-demo">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
                   Schedule Delhi Demo
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
+                <Button size="lg" variant="outline" className="bg-white text-[#001525] border-gray-200 hover:bg-gray-50">
                   Call Delhi Team
                 </Button>
               </Link>

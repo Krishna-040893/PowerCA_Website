@@ -386,7 +386,7 @@ export default function AffiliateRegisterPage() {
                     <div className="mt-2.5 text-center">
                       <p
                         className={`whitespace-nowrap text-[11px] sm:text-xs font-medium leading-tight ${
-                          currentStep >= step.number ? 'text-[#001525]' : 'text-gray-400'
+                          currentStep >= step.number ? 'text-[#001525]' : 'text-gray-500'
                         }`}
                       >
                         {step.title}
@@ -422,7 +422,7 @@ export default function AffiliateRegisterPage() {
                     className="space-y-4"
                   >
                     <div className="mb-4">
-                      <h2 className="text-xl sm:text-1xl font-bold text-gray-900 mb-1">
+                      <h2 className="text-xl sm:text-1xl font-bold text-[#001525] mb-1">
                         Affiliate Details
                       </h2>
                       <p className="text-gray-600 text-sm sm:text-base">
@@ -583,7 +583,7 @@ export default function AffiliateRegisterPage() {
                     className="space-y-4"
                   >
                     <div className="mb-4">
-                      <h2 className="text-xl sm:text-1xl font-bold text-gray-900 mb-1">
+                      <h2 className="text-xl sm:text-1xl font-bold text-[#001525] mb-1">
                         Business Information
                       </h2>
                       <p className="text-gray-600 text-sm sm:text-base">
@@ -725,7 +725,7 @@ export default function AffiliateRegisterPage() {
                     className="space-y-4"
                   >
                     <div className="mb-4">
-                      <h2 className="text-xl sm:text-1xl font-bold text-gray-900 mb-1">
+                      <h2 className="text-xl sm:text-1xl font-bold text-[#001525] mb-1">
                         Payment Information
                       </h2>
                       <p className="text-gray-600 text-sm sm:text-base">

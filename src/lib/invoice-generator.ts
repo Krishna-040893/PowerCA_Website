@@ -107,7 +107,7 @@ export function calculateGST(amount: number, isInterState: boolean = false) {
 // Generate HTML invoice - TBS Technologies Design
 export function generateInvoiceHTML(data: InvoiceData & { isTestMode?: boolean }): string {
   const formatCurrency = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-  const formatDate = (date: Date) => new Date(date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+  const formatDate = (date: Date) => new Date(date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
 
   return `
 <!DOCTYPE html>

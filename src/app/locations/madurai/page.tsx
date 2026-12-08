@@ -47,7 +47,7 @@ export default function MaduraiPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-white bg-dot-pattern">
         {/* Breadcrumb */}
         <div className="container mx-auto px-6 lg:px-8 pt-4">
           <Breadcrumb
@@ -61,6 +61,8 @@ export default function MaduraiPage() {
 
         {/* Hero Section */}
         <PageHero
+          backgroundImage="/images/pricing-hero-bg.jpg"
+          badge={{ label: 'Power CA in Madurai' }}
           title={<>CA Software for <span className="text-blue-600">Madurai</span> - The Temple City</>}
           description={<>Power CA - Designed for Chartered Accountants in Madurai serving temples, trusts, trading businesses, and textile merchants. Complete Tamil support.</>}
         >
@@ -97,12 +99,12 @@ export default function MaduraiPage() {
         {/* Local Features Section */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Tailored for Madurai's Unique Business Environment
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Tailored for Madurai's Unique <span className="font-semibold">Business Environment</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Temple & Trust Accounting</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Temple & Trust Accounting</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized features for Madurai's numerous temples and religious trusts
                 </p>
@@ -127,7 +129,7 @@ export default function MaduraiPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Trading & Wholesale</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Trading & Wholesale</h3>
                 <p className="text-gray-600 mb-4">
                   Complete features for Madurai's vibrant trading and wholesale markets
                 </p>
@@ -152,7 +154,7 @@ export default function MaduraiPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Textile & Handloom</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Textile & Handloom</h3>
                 <p className="text-gray-600 mb-4">
                   Features for Madurai's famous Sungudi saree and textile businesses
                 </p>
@@ -180,10 +182,10 @@ export default function MaduraiPage() {
         </section>
 
         {/* Business Areas Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Supporting Madurai's Business Districts
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Supporting Madurai's <span className="font-semibold">Business Districts</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card className="p-6 text-center">
@@ -224,8 +226,8 @@ export default function MaduraiPage() {
         {/* Local Areas Coverage */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Serving All Areas of Madurai
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Serving All Areas <span className="font-semibold">of Madurai</span>
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {[
@@ -251,22 +253,22 @@ export default function MaduraiPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-blue-600">
+        <section className="mx-3 sm:mx-4 md:mx-6 mb-10 sm:mb-14 rounded-2xl border border-blue-100 bg-gradient-to-b from-[#EAF2FE] to-[#F6F9FE] py-12 sm:py-16">
           <div className="container mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-semibold text-white mb-4 leading-normal">
-              Modernize Your Madurai CA Practice with Power CA
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] mb-4">
+              Modernize Your Madurai CA Practice with <span className="font-semibold">Power CA</span>
             </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-[17px] leading-relaxed text-gray-500 mb-8 max-w-2xl mx-auto">
               Join Madurai's progressive CAs using Power CA for efficient practice management
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/book-demo">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
                   Schedule Madurai Demo
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
+                <Button size="lg" variant="outline" className="bg-white text-[#001525] border-gray-200 hover:bg-gray-50">
                   Call Madurai Team
                 </Button>
               </Link>

@@ -354,7 +354,7 @@ export default function AboutAffiliatePage() {
                 <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-teal-200/30 rounded-full blur-2xl" />
                 <div className="relative z-10">
                 <Sparkles className="w-10 h-10 mb-6 text-emerald-500 opacity-80" />
-                <h3 className="text-xl sm:text-2xl font-bold mb-4 text-gray-900">
+                <h3 className="text-xl sm:text-2xl font-bold mb-4 text-[#001525]">
                   Build Recurring Income from Your Relationships
                 </h3>
                 <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-6">

@@ -18,6 +18,9 @@ function PricingContent() {
   const [loadingPlan, _setLoadingPlan] = useState<string | null>(null) // Track which plan button is loading
   const [activeSubscription, setActiveSubscription] = useState<Subscription | null>(null)
   const [loadingSubscription, setLoadingSubscription] = useState(true)
+  // Paid for the Server Installation & Configuration plan: the other plans' buttons
+  // are disabled, since the customer pays no subscription until 31 March 2027.
+  const [hasServerPlan, setHasServerPlan] = useState(false)
 
   // Enterprise inquiry modal state
   const [showEnterpriseModal, setShowEnterpriseModal] = useState(false)
@@ -42,8 +45,17 @@ function PricingContent() {
       if (session?.user) {
         try {
           setLoadingSubscription(true)
-          const response = await fetch('/api/subscriptions/status')
+          const [response, ordersResponse] = await Promise.all([
+            fetch('/api/subscriptions/status'),
+            fetch('/api/user/data', { cache: 'no-store' }),
+          ])
           const data = await response.json()
+
+          if (ordersResponse.ok) {
+            const orders = await ordersResponse.json()
+            const history: { planType?: string }[] = orders?.data?.orderHistory || []
+            setHasServerPlan(history.some((order) => order.planType === 'server'))
+          }
 
           if (data.subscriptions && data.subscriptions.length > 0) {
             // Find active subscription
@@ -159,12 +171,12 @@ function PricingContent() {
           {/* Loading state */}
           {loadingSubscription && session && (
             <div className="flex justify-center items-center py-20">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#306bea]"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#155dfc]"></div>
             </div>
           )}
 
           {/* User has active subscription - show only their plan */}
-          {!loadingSubscription && activeSubscription && (
+          {!loadingSubscription && activeSubscription && !hasServerPlan && (
             <div className="text-center mb-8">
               <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full mb-6">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -179,8 +191,19 @@ function PricingContent() {
           )}
 
           {/* Show all plans if no active subscription */}
-          {!loadingSubscription && !activeSubscription && (
+          {/* Server Installation customers still see the plans, with cards 2-4 disabled */}
+          {!loadingSubscription && (!activeSubscription || hasServerPlan) && (
           <>
+          {hasServerPlan && !isAffiliate && (
+            <div className="mb-6 flex justify-center">
+              <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-800 px-5 py-3 rounded-xl text-center">
+                <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span className="font-medium">You have the Server Installation &amp; Configuration plan. No subscription charges until March 31st 2027. Renew from your account&apos;s Orders tab.</span>
+              </div>
+            </div>
+          )}
           {/* Affiliate Notice */}
           {isAffiliate && (
             <div className="mb-6 flex justify-center">
@@ -218,7 +241,7 @@ function PricingContent() {
                 </p>
 
                 {/* Icon */}
-                <div className="w-14 h-14 bg-gradient-to-br from-[#306bea] to-indigo-600 rounded-2xl flex items-center justify-center mb-4 shadow-md">
+                <div className="w-14 h-14 bg-gradient-to-br from-[#155dfc] to-indigo-600 rounded-2xl flex items-center justify-center mb-4 shadow-md">
                   <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
                   </svg>
@@ -226,15 +249,15 @@ function PricingContent() {
 
                 {/* Title */}
                 <h3 className="text-lg md:text-xl font-semibold text-[#001525] leading-tight text-center mb-2">Server Installation & Configuration</h3>
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#306bea]/10 text-[#306bea] border border-[#306bea]/20 mb-6">One Time Charge</span>
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#155dfc]/10 text-[#155dfc] border border-[#155dfc]/20 mb-6">One Time Charge</span>
 
                 {/* Price */}
                 <div className="text-center">
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-2xl text-[#306bea]">₹</span>
+                    <span className="text-2xl text-[#155dfc]">₹</span>
                     <span className="font-bold text-4xl md:text-5xl text-[#001525]">10,000</span>
                   </div>
-                  <p className="text-sm mt-3 text-gray-400">+ Applicable Taxes</p>
+                  <p className="text-sm mt-3 text-gray-500">+ Applicable Taxes</p>
                 </div>
 
                 {/* Unlock Now Button - Hidden for affiliates */}
@@ -246,7 +269,7 @@ function PricingContent() {
                       className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
                         loadingPlan === 'server'
                           ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                          : 'bg-[#306bea] text-white hover:bg-[#244b9b] cursor-pointer'
+                          : 'bg-[#155dfc] text-white hover:bg-[#0f4fd8] cursor-pointer'
                       }`}
                     >
                       {loadingPlan === 'server' ? 'Please wait...' : 'Unlock Now'}
@@ -271,7 +294,7 @@ function PricingContent() {
               onClick={() => setActiveCard('annual')}
               className={`relative rounded-2xl cursor-pointer transition-all duration-300 h-full flex flex-col overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-20px_rgba(16,24,40,0.20)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_24px_48px_-20px_rgba(16,24,40,0.28)] ${
                 activeCard === 'annual'
-                  ? 'bg-[#306bea] text-white border border-[#306bea]'
+                  ? 'bg-[#155dfc] text-white border border-[#155dfc]'
                   : 'bg-white border border-gray-100'
               }`}
             >
@@ -291,11 +314,11 @@ function PricingContent() {
                 <div className="flex flex-col justify-center">
                   <div className="text-center">
                     <div className="flex flex-col items-center gap-1">
-                      <span className={`line-through text-3xl md:text-[2.25rem] font-bold ${activeCard === 'annual' ? 'text-white/50' : 'text-gray-400'}`}>₹3,000</span>
+                      <span className={`line-through text-3xl md:text-[2.25rem] font-bold ${activeCard === 'annual' ? 'text-white/50' : 'text-gray-500'}`}>₹3,000</span>
                       <span className={`text-[2rem] md:text-[2.25rem] font-bold ${activeCard === 'annual' ? 'text-white' : 'text-[#001525]'}`}>₹1,500</span>
                     </div>
-                    <p className={`text-lg font-semibold mt-3 ${activeCard === 'annual' ? 'text-white' : 'text-[#306bea]'}`}>/user/per annum</p>
-                    <p className={`text-sm mt-1 ${activeCard === 'annual' ? 'text-white/70' : 'text-gray-400'}`}>+ Applicable Taxes</p>
+                    <p className={`text-lg font-semibold mt-3 ${activeCard === 'annual' ? 'text-white' : 'text-[#155dfc]'}`}>/user/per annum</p>
+                    <p className={`text-sm mt-1 ${activeCard === 'annual' ? 'text-white/70' : 'text-gray-500'}`}>+ Applicable Taxes</p>
                   </div>
                 </div>
 
@@ -303,7 +326,7 @@ function PricingContent() {
                 <div className="space-y-3 mb-5 mt-6">
                   {['Minimum 5 users', 'Add users according to the per-user cost', 'Onsite support available via affiliates, subject to their terms'].map((feature, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <svg className={`w-5 h-5 mt-0.5 flex-shrink-0 ${activeCard === 'annual' ? 'text-white' : 'text-[#306bea]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className={`w-5 h-5 mt-0.5 flex-shrink-0 ${activeCard === 'annual' ? 'text-white' : 'text-[#155dfc]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
                       <span className={`text-[15px] leading-relaxed ${activeCard === 'annual' ? 'text-white/90' : 'text-gray-500'}`}>{feature}</span>
@@ -316,13 +339,14 @@ function PricingContent() {
                   <div className="mt-auto">
                     <button
                       onClick={(e) => { e.stopPropagation(); handleOrderClick('annual', 1500); }}
-                      disabled={loadingPlan === 'annual'}
+                      disabled={loadingPlan === 'annual' || hasServerPlan}
+                      title={hasServerPlan ? 'Included with your Server Installation plan until March 31st 2027' : undefined}
                       className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        loadingPlan === 'annual'
-                          ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        loadingPlan === 'annual' || hasServerPlan
+                          ? 'bg-gray-300 text-gray-500 !cursor-not-allowed'
                           : activeCard === 'annual'
-                            ? 'bg-white text-[#306bea] hover:bg-gray-50'
-                            : 'bg-[#306bea] text-white hover:bg-[#244b9b]'
+                            ? 'bg-white text-[#155dfc] hover:bg-gray-50'
+                            : 'bg-[#155dfc] text-white hover:bg-[#0f4fd8]'
                       } cursor-pointer`}
                     >
                       {loadingPlan === 'annual' ? 'Please wait...' : 'Order Now'}
@@ -344,7 +368,7 @@ function PricingContent() {
               onClick={() => setActiveCard('lifetime')}
               className={`relative rounded-2xl cursor-pointer transition-all duration-300 h-full flex flex-col overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-20px_rgba(16,24,40,0.20)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_24px_48px_-20px_rgba(16,24,40,0.28)] ${
                 activeCard === 'lifetime'
-                  ? 'bg-[#306bea] text-white border border-[#306bea]'
+                  ? 'bg-[#155dfc] text-white border border-[#155dfc]'
                   : 'bg-white border border-gray-100'
               }`}
             >
@@ -378,11 +402,11 @@ function PricingContent() {
                 <div className="flex flex-col justify-center">
                   <div className="text-center">
                     <div className="flex flex-col items-center gap-1">
-                      <span className={`line-through text-3xl md:text-[2.25rem] font-bold ${activeCard === 'lifetime' ? 'text-white/50' : 'text-gray-400'}`}>₹6,000</span>
+                      <span className={`line-through text-3xl md:text-[2.25rem] font-bold ${activeCard === 'lifetime' ? 'text-white/50' : 'text-gray-500'}`}>₹6,000</span>
                       <span className={`text-[2rem] md:text-[2.25rem] font-bold ${activeCard === 'lifetime' ? 'text-white' : 'text-[#001525]'}`}>₹3,000</span>
                     </div>
-                    <p className={`text-lg font-semibold mt-3 ${activeCard === 'lifetime' ? 'text-white' : 'text-[#306bea]'}`}>/user/2 year</p>
-                    <p className={`text-sm mt-1 ${activeCard === 'lifetime' ? 'text-white/70' : 'text-gray-400'}`}>+ Applicable Taxes</p>
+                    <p className={`text-lg font-semibold mt-3 ${activeCard === 'lifetime' ? 'text-white' : 'text-[#155dfc]'}`}>/user/2 year</p>
+                    <p className={`text-sm mt-1 ${activeCard === 'lifetime' ? 'text-white/70' : 'text-gray-500'}`}>+ Applicable Taxes</p>
                   </div>
                 </div>
 
@@ -390,7 +414,7 @@ function PricingContent() {
                 <div className="space-y-3 mb-5 mt-6">
                   {['Minimum 5 users', 'Add users according to the per-user cost', 'Onsite support available via affiliates, subject to their terms'].map((feature, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <svg className={`w-5 h-5 mt-0.5 flex-shrink-0 ${activeCard === 'lifetime' ? 'text-white' : 'text-[#306bea]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className={`w-5 h-5 mt-0.5 flex-shrink-0 ${activeCard === 'lifetime' ? 'text-white' : 'text-[#155dfc]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
                       <span className={`text-[15px] leading-relaxed ${activeCard === 'lifetime' ? 'text-white/90' : 'text-gray-500'}`}>{feature}</span>
@@ -406,13 +430,14 @@ function PricingContent() {
                         e.stopPropagation();
                         handleOrderClick('onetime', 3000);
                       }}
-                      disabled={loadingPlan === 'onetime'}
+                      disabled={loadingPlan === 'onetime' || hasServerPlan}
+                      title={hasServerPlan ? 'Included with your Server Installation plan until March 31st 2027' : undefined}
                       className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        loadingPlan === 'onetime'
-                          ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        loadingPlan === 'onetime' || hasServerPlan
+                          ? 'bg-gray-300 text-gray-500 !cursor-not-allowed'
                           : activeCard === 'lifetime'
-                            ? 'bg-white text-[#306bea] hover:bg-gray-50'
-                            : 'bg-[#306bea] text-white hover:bg-[#244b9b]'
+                            ? 'bg-white text-[#155dfc] hover:bg-gray-50'
+                            : 'bg-[#155dfc] text-white hover:bg-[#0f4fd8]'
                       } cursor-pointer`}
                     >
                       {loadingPlan === 'onetime' ? 'Please wait...' : 'Order Now'}
@@ -442,7 +467,7 @@ function PricingContent() {
               <div className={`relative py-3.5 text-center overflow-hidden w-full px-6 md:px-8 h-[84px] flex flex-col justify-center ${activeCard === 'enterprise' ? 'bg-white/15 border-b border-white/20' : 'bg-rose-100 border-b border-rose-200'}`}>
                 <div className={`absolute top-0 bottom-0 w-[30%] animate-shimmer bg-gradient-to-r from-transparent ${activeCard === 'enterprise' ? 'via-white/20' : 'via-white/60'} to-transparent`}></div>
                 <p className={`relative font-semibold text-base ${activeCard === 'enterprise' ? 'text-white' : 'text-rose-700'}`}>Customizable & Scalable</p>
-                <p className={`relative text-sm mt-0.5 ${activeCard === 'enterprise' ? 'text-white/80' : 'text-rose-600'}`}>Your Extended IT Arm</p>
+                <p className={`relative text-sm mt-0.5 ${activeCard === 'enterprise' ? 'text-white/80' : 'text-rose-700'}`}>Your Extended IT Arm</p>
               </div>
 
               <div className="relative z-10 flex flex-col flex-1 p-5 md:p-6">
@@ -458,7 +483,7 @@ function PricingContent() {
                     <div className="flex items-baseline justify-center gap-1">
                       <span className={`font-bold text-3xl md:text-3xl ${activeCard === 'enterprise' ? 'text-white' : 'text-[#001525]'}`}>Custom Pricing</span>
                     </div>
-                    <p className={`text-sm mt-3 ${activeCard === 'enterprise' ? 'text-white/70' : 'text-gray-400'}`}>Tailored for your needs</p>
+                    <p className={`text-sm mt-3 ${activeCard === 'enterprise' ? 'text-white/70' : 'text-gray-500'}`}>Tailored for your needs</p>
                   </div>
                 </div>
 
@@ -479,8 +504,12 @@ function PricingContent() {
                   <div className="mt-auto">
                     <button
                       onClick={(e) => { e.stopPropagation(); setShowEnterpriseModal(true); }}
+                      disabled={hasServerPlan}
+                      title={hasServerPlan ? 'Included with your Server Installation plan until March 31st 2027' : undefined}
                       className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        activeCard === 'enterprise'
+                        hasServerPlan
+                          ? 'bg-gray-300 text-gray-500 !cursor-not-allowed'
+                          : activeCard === 'enterprise'
                           ? 'bg-white text-purple-600 hover:bg-gray-50'
                           : 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700'
                       } cursor-pointer`}
@@ -536,7 +565,7 @@ function PricingContent() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Submitted!</h4>
+                  <h4 className="text-xl font-semibold text-[#001525] mb-2">Submitted!</h4>
                   <p className="text-gray-600">We&apos;ll get back to you within 24 hours.</p>
                 </div>
               ) : (
