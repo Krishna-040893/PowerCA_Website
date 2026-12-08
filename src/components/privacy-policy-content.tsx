@@ -45,7 +45,7 @@ export function PrivacyPolicyContent() {
             <h2 className="text-lg sm:text-xl font-semibold leading-snug text-[#001525] font-inter">3. Categories of Personal Data Collected</h2>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">3.1 Account &amp; Contact Information</h3>
+              <h3 className="text-base font-semibold text-[#001525]">3.1 Account &amp; Contact Information</h3>
               <ul className="list-disc list-inside text-[15px] leading-relaxed text-gray-500 space-y-1.5 ml-4">
                 <li>Name</li>
                 <li>Firm Name</li>
@@ -57,7 +57,7 @@ export function PrivacyPolicyContent() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">3.2 Billing &amp; Transaction Data</h3>
+              <h3 className="text-base font-semibold text-[#001525]">3.2 Billing &amp; Transaction Data</h3>
               <p className="text-[15px] leading-relaxed text-gray-500 font-inter">Processed via Razorpay, including:</p>
               <ul className="list-disc list-inside text-[15px] leading-relaxed text-gray-500 space-y-1.5 ml-4">
                 <li>Transaction ID</li>
@@ -68,7 +68,7 @@ export function PrivacyPolicyContent() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">3.3 License &amp; Device Tracking Data</h3>
+              <h3 className="text-base font-semibold text-[#001525]">3.3 License &amp; Device Tracking Data</h3>
               <p className="text-[15px] leading-relaxed text-gray-500 font-inter">For license enforcement and anti-piracy:</p>
               <ul className="list-disc list-inside text-[15px] leading-relaxed text-gray-500 space-y-1.5 ml-4">
                 <li>Device ID (hashed)</li>
@@ -80,7 +80,7 @@ export function PrivacyPolicyContent() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">3.4 Support Communications</h3>
+              <h3 className="text-base font-semibold text-[#001525]">3.4 Support Communications</h3>
               <ul className="list-disc list-inside text-[15px] leading-relaxed text-gray-500 space-y-1.5 ml-4">
                 <li>Ticket submissions</li>
                 <li>Email correspondence</li>
@@ -89,7 +89,7 @@ export function PrivacyPolicyContent() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">3.5 Website Usage Data</h3>
+              <h3 className="text-base font-semibold text-[#001525]">3.5 Website Usage Data</h3>
               <ul className="list-disc list-inside text-[15px] leading-relaxed text-gray-500 space-y-1.5 ml-4">
                 <li>Cookies</li>
                 <li>Analytics data</li>
@@ -129,17 +129,17 @@ export function PrivacyPolicyContent() {
             <p className="text-[15px] leading-relaxed text-gray-500 font-inter">Personal data may be shared with:</p>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">6.1 Payment Processor</h3>
+              <h3 className="text-base font-semibold text-[#001525]">6.1 Payment Processor</h3>
               <p className="text-[15px] leading-relaxed text-gray-500 font-inter">Razorpay Software Private Limited for payment processing.</p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">6.2 Hosting &amp; Infrastructure Providers</h3>
+              <h3 className="text-base font-semibold text-[#001525]">6.2 Hosting &amp; Infrastructure Providers</h3>
               <p className="text-[15px] leading-relaxed text-gray-500 font-inter">Cloud service providers (if applicable).</p>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-base font-semibold text-gray-800">6.3 Legal Authorities</h3>
+              <h3 className="text-base font-semibold text-[#001525]">6.3 Legal Authorities</h3>
               <p className="text-[15px] leading-relaxed text-gray-500 font-inter">Where required by law or court order.</p>
             </div>
 

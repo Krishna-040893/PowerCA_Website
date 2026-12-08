@@ -401,7 +401,7 @@ export default function AffiliateProfilePage() {
                 />
 
                 <div className="min-w-0 translate-y-5 sm:translate-y-7">
-                  <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 truncate">
+                  <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#001525] truncate">
                     {affiliateData.full_name}
                   </h1>
                   <p className="mt-1 truncate text-sm text-gray-400">{affiliateData.email}</p>

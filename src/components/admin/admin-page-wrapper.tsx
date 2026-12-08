@@ -23,7 +23,7 @@ export function AdminPageWrapper({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 {title && (
-                  <h1 className="text-lg font-semibold text-gray-900 sm:text-xl">{title}</h1>
+                  <h1 className="text-lg font-semibold text-[#001525] sm:text-xl">{title}</h1>
                 )}
                 {description && (
                   <p className="mt-0.5 text-sm text-gray-500">{description}</p>

@@ -339,7 +339,7 @@ export function AdminSidebarLayout({ children }: AdminSidebarLayoutProps) {
           {navigation.map((section, sectionIdx) => (
             <div key={sectionIdx}>
               {showLabels ? (
-                <h3 className="mb-1.5 px-2.5 text-[11px] font-medium text-gray-400">
+                <h3 className="mb-1.5 px-2.5 text-[11px] font-medium text-gray-500">
                   {section.title}
                 </h3>
               ) : (
@@ -492,7 +492,7 @@ export function AdminSidebarLayout({ children }: AdminSidebarLayoutProps) {
               </button>
             </div>
             <nav aria-label="Breadcrumb" className="ml-1 flex min-w-0 items-center gap-1.5 text-sm">
-              <Link href="/admin" className="text-gray-400 transition-colors hover:text-gray-700">Admin</Link>
+              <Link href="/admin" className="text-gray-500 transition-colors hover:text-gray-700">Admin</Link>
               <span className="text-gray-300">/</span>
               <span className="truncate font-medium text-gray-900">{pageTitleFor(pathname)}</span>
             </nav>

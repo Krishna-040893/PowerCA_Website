@@ -428,7 +428,7 @@ export function BookingsTable() {
                 <Trash2 className="w-6 h-6 text-red-600" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">Delete Booking</h2>
+                <h2 className="text-lg font-semibold text-[#001525]">Delete Booking</h2>
                 <p className="text-sm text-gray-600">This action cannot be undone.</p>
               </div>
             </div>

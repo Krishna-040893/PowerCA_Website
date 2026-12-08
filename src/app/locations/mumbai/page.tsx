@@ -47,7 +47,7 @@ export default function MumbaiPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-white bg-dot-pattern">
         {/* Breadcrumb */}
         <div className="container mx-auto px-6 lg:px-8 pt-4">
           <Breadcrumb
@@ -60,6 +60,8 @@ export default function MumbaiPage() {
 
         {/* Hero Section */}
         <PageHero
+          backgroundImage="/images/pricing-hero-bg.jpg"
+          badge={{ label: 'Power CA in Mumbai' }}
           title={<>Modern CA Practice Management Software for <span className="text-blue-600">Mumbai</span></>}
           description={<>Designed specifically for Chartered Accountants in Mumbai. Save 10+ hours weekly with Power CA's comprehensive practice management solution</>}
         >
@@ -96,12 +98,12 @@ export default function MumbaiPage() {
         {/* Local Features Section */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Tailored for Mumbai's CA Professionals
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Tailored for Mumbai's <span className="font-semibold">CA Professionals</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Maharashtra GST Compliance</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Maharashtra GST Compliance</h3>
                 <p className="text-gray-600 mb-4">
                   Pre-configured for Maharashtra state GST requirements with automatic updates for local tax changes
                 </p>
@@ -122,7 +124,7 @@ export default function MumbaiPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Mumbai Business Network</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Mumbai Business Network</h3>
                 <p className="text-gray-600 mb-4">
                   Connect with fellow Mumbai CAs and share best practices through our exclusive community
                 </p>
@@ -143,7 +145,7 @@ export default function MumbaiPage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Local Support Team</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Local Support Team</h3>
                 <p className="text-gray-600 mb-4">
                   Dedicated Mumbai-based support team available during business hours with on-site assistance
                 </p>
@@ -167,10 +169,10 @@ export default function MumbaiPage() {
         </section>
 
         {/* Success Stories */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              What Mumbai CAs Can Expect
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              What Mumbai CAs <span className="font-semibold">Can Expect</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
@@ -218,8 +220,8 @@ export default function MumbaiPage() {
         {/* Local Stats */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Power CA Capabilities for Mumbai
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Power CA Capabilities <span className="font-semibold">for Mumbai</span>
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
@@ -243,22 +245,22 @@ export default function MumbaiPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-blue-600">
+        <section className="mx-3 sm:mx-4 md:mx-6 mb-10 sm:mb-14 rounded-2xl border border-blue-100 bg-gradient-to-b from-[#EAF2FE] to-[#F6F9FE] py-12 sm:py-16">
           <div className="container mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-semibold text-white mb-4 leading-normal">
-              Start Your Power CA Journey in Mumbai Today
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] mb-4">
+              Start Your Power CA Journey in <span className="font-semibold">Mumbai Today</span>
             </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-[17px] leading-relaxed text-gray-500 mb-8 max-w-2xl mx-auto">
               Get started with a free trial and personalized demo for your Mumbai practice
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/book-demo">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
                   Schedule Mumbai Demo
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
+                <Button size="lg" variant="outline" className="bg-white text-[#001525] border-gray-200 hover:bg-gray-50">
                   Contact Local Team
                 </Button>
               </Link>
@@ -267,10 +269,10 @@ export default function MumbaiPage() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Frequently Asked Questions - Mumbai
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Frequently Asked <span className="font-semibold">Questions - Mumbai</span>
             </h2>
             <div className="max-w-3xl mx-auto space-y-6">
               <Card className="p-6">

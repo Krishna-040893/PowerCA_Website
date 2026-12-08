@@ -535,7 +535,7 @@ export default function AdminBookingsPage() {
 
                                   {/* Created Date Section */}
                                   <div className="bg-gray-50 rounded-lg p-3">
-                                    <h4 className="font-semibold text-sm text-gray-900 mb-2">Created</h4>
+                                    <h4 className="font-semibold text-sm text-[#001525] mb-2">Created</h4>
                                     <p className="text-xs text-gray-700">
                                       {format(new Date(selectedBooking.created_at), 'dd/MM/yyyy')} {new Date(selectedBooking.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}
                                     </p>
@@ -544,7 +544,7 @@ export default function AdminBookingsPage() {
                                   {/* Message Section */}
                                   {selectedBooking.message && (
                                     <div className="bg-gray-50 rounded-lg p-3">
-                                      <h4 className="font-semibold text-sm text-gray-900 mb-2">Message</h4>
+                                      <h4 className="font-semibold text-sm text-[#001525] mb-2">Message</h4>
                                       <p className="text-xs text-gray-700 leading-relaxed break-words">{selectedBooking.message}</p>
                                     </div>
                                   )}

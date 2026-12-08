@@ -154,7 +154,7 @@ export function FeaturesGrid() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                  <h3 className="text-xl font-semibold text-[#001525] mb-3">
                     {feature.title}
                   </h3>
 

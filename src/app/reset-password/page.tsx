@@ -162,7 +162,7 @@ function ResetPasswordForm() {
                   <CheckCircle className="w-12 h-12 text-green-600" />
                 </div>
               </div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-4">
+              <h1 className="text-2xl font-bold text-[#001525] mb-4">
                 Password Reset Successful!
               </h1>
               <p className="text-gray-600 mb-6">

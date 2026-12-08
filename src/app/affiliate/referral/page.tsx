@@ -389,14 +389,14 @@ export default function AffiliateAccountPage() {
               {/* Avatar overlapping the cover, name and email beside it */}
               <div className="relative z-10 -mt-12 sm:-mt-14 flex items-end gap-4">
                 <div className="flex min-w-0 items-end gap-5 sm:gap-6">
-                  <div className="flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-[#306bea] to-[#1d4ed8] shadow-sm">
+                  <div className="flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-[#155dfc] to-[#1d4ed8] shadow-sm">
                     <span className="text-2xl sm:text-3xl font-semibold uppercase tracking-wide text-white">
                       {(session?.user?.name || session?.user?.email || 'A').trim().charAt(0)}
                     </span>
                   </div>
 
                   <div className="min-w-0 translate-y-5 sm:translate-y-7">
-                    <h1 className="flex items-center gap-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900">
+                    <h1 className="flex items-center gap-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[#001525]">
                       <span className="truncate">{session?.user?.name || 'Affiliate'}</span>
                       <Clock className="h-5 w-5 shrink-0 text-amber-500" />
                     </h1>
@@ -439,7 +439,7 @@ export default function AffiliateAccountPage() {
         <main className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
           <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
             <div className="border-b border-gray-200 px-5 sm:px-7 py-4 sm:py-5">
-              <h2 className="text-base sm:text-lg font-semibold text-gray-900">Affiliate account pending approval</h2>
+              <h2 className="text-base sm:text-lg font-semibold text-[#001525]">Affiliate account pending approval</h2>
               <p className="text-sm text-gray-500">Your affiliate application is currently under review by our admin team</p>
             </div>
 
@@ -526,7 +526,7 @@ export default function AffiliateAccountPage() {
             <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4">
               <XCircle className="h-8 w-8 text-red-600" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Affiliate Application Not Approved</h1>
+            <h1 className="text-3xl font-bold text-[#001525] mb-2">Affiliate Application Not Approved</h1>
             <p className="text-lg text-gray-600 mb-6">
               Unfortunately, your affiliate application was not approved at this time.
             </p>
@@ -616,7 +616,7 @@ export default function AffiliateAccountPage() {
            {/* Customer Referral Information - Two Column Layout */}
             <div>
               <div className="mb-3">
-                <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
+                <h3 className="text-base font-bold text-[#001525] flex items-center gap-2">
                   <div className="h-7 w-7 rounded-md bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
                     <User className="h-3.5 w-3.5 text-white" />
                   </div>
@@ -735,7 +735,7 @@ export default function AffiliateAccountPage() {
                 <div className="h-7 w-7 rounded-md bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center">
                   <Building2 className="h-3.5 w-3.5 text-white" />
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-gray-900">Referral Details</h2>
+                <h2 className="text-base sm:text-lg font-bold text-[#001525]">Referral Details</h2>
               </div>
             </div>
 
@@ -956,7 +956,7 @@ export default function AffiliateAccountPage() {
                 <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center mx-auto mb-3">
                   <Building2 className="h-6 w-6 text-indigo-600" />
                 </div>
-                <h3 className="text-base font-bold text-gray-900 mb-1">No Referrals Yet</h3>
+                <h3 className="text-base font-bold text-[#001525] mb-1">No Referrals Yet</h3>
                 <p className="text-sm text-gray-600">Create your first referral to see details here</p>
               </div>
             </div>

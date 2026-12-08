@@ -91,7 +91,7 @@ const cities = [
 export default function TamilNaduPage() {
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-white bg-dot-pattern">
         {/* Breadcrumb */}
         <div className="container mx-auto px-6 lg:px-8 pt-4">
           <Breadcrumb
@@ -104,6 +104,8 @@ export default function TamilNaduPage() {
 
         {/* Hero Section */}
         <PageHero
+          backgroundImage="/images/pricing-hero-bg.jpg"
+          badge={{ label: 'Power CA in Tamil Nadu' }}
           title={<>CA Software for <span className="text-blue-600">Tamil Nadu</span></>}
           description={
             <>
@@ -147,47 +149,47 @@ export default function TamilNaduPage() {
         {/* Features for Tamil Nadu */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Designed for Tamil Nadu's Business Environment
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Designed for Tamil Nadu's <span className="font-semibold">Business Environment</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Tamil Language Interface</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Tamil Language Interface</h3>
                 <p className="text-gray-600">
                   Complete Tamil language support with localized invoicing, reports, and user interface for seamless adoption.
                 </p>
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">TN State GST Compliance</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">TN State GST Compliance</h3>
                 <p className="text-gray-600">
                   Pre-configured for Tamil Nadu GST requirements with automatic updates for state-specific regulations.
                 </p>
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Industry Specialization</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Industry Specialization</h3>
                 <p className="text-gray-600">
                   Specialized modules for textile, manufacturing, trading, temples, and service sectors prevalent in Tamil Nadu.
                 </p>
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Multi-City Operations</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Multi-City Operations</h3>
                 <p className="text-gray-600">
                   Manage practices across multiple Tamil Nadu cities with location-specific compliance and reporting.
                 </p>
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Local Support Network</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Local Support Network</h3>
                 <p className="text-gray-600">
                   Dedicated support teams across major TN cities with on-site training and assistance available.
                 </p>
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Export-Import Features</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Export-Import Features</h3>
                 <p className="text-gray-600">
                   Complete documentation support for TN's thriving export industries including textiles and engineering goods.
                 </p>
@@ -197,10 +199,10 @@ export default function TamilNaduPage() {
         </section>
 
         {/* Cities Grid */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-4 leading-normal">
-              Power CA Across Tamil Nadu Cities
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-4">
+              Power CA Across Tamil <span className="font-semibold">Nadu Cities</span>
             </h2>
             <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
               Select your city to explore location-specific features and local support options
@@ -252,8 +254,8 @@ export default function TamilNaduPage() {
         {/* Industry Coverage */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Industries We Serve Across Tamil Nadu
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Industries We Serve Across <span className="font-semibold">Tamil Nadu</span>
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {[
@@ -279,22 +281,22 @@ export default function TamilNaduPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-blue-600">
+        <section className="mx-3 sm:mx-4 md:mx-6 mb-10 sm:mb-14 rounded-2xl border border-blue-100 bg-gradient-to-b from-[#EAF2FE] to-[#F6F9FE] py-12 sm:py-16">
           <div className="container mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-semibold text-white mb-4 leading-normal">
-              Transform Your Tamil Nadu CA Practice with Power CA
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] mb-4">
+              Transform Your Tamil Nadu CA Practice with <span className="font-semibold">Power CA</span>
             </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-[17px] leading-relaxed text-gray-500 mb-8 max-w-2xl mx-auto">
               Join progressive CAs across Tamil Nadu using Power CA for modern practice management
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/book-demo">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
                   Schedule Demo
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
+                <Button size="lg" variant="outline" className="bg-white text-[#001525] border-gray-200 hover:bg-gray-50">
                   Contact TN Team
                 </Button>
               </Link>

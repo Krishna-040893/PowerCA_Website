@@ -165,7 +165,7 @@ export default function ToolsPage() {
                 <Reveal key={calc.title} delay={(index % 3) * 0.05}>
                 <Card className="relative h-full overflow-hidden hover:shadow-xl transition-shadow">
                   {calc.popular && (
-                    <div className="absolute top-0 right-0 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                    <div className="absolute top-0 right-0 bg-orange-700 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
                       POPULAR
                     </div>
                   )}
@@ -173,7 +173,7 @@ export default function ToolsPage() {
                     <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg ${calc.color} text-white mb-4`}>
                       <Icon className="h-6 w-6" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">{calc.title}</h3>
+                    <h3 className="text-xl font-bold text-[#001525] mb-2">{calc.title}</h3>
                     <p className="text-gray-600 mb-4">{calc.description}</p>
 
                     <div className="mb-6">
@@ -217,7 +217,7 @@ export default function ToolsPage() {
                     <Icon className="h-8 w-8" />
                   </div>
                   <p className="text-sm font-medium text-gray-600">{calc.name}</p>
-                  <p className="text-xs text-gray-400 mt-1">Coming Soon</p>
+                  <p className="text-xs text-gray-500 mt-1">Coming Soon</p>
                 </div>
               )
             })}
@@ -236,7 +236,7 @@ export default function ToolsPage() {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 mb-4">
                 <Calculator className="h-8 w-8" />
               </div>
-              <h3 className="font-semibold mb-2">100% Accurate</h3>
+              <h3 className="font-semibold mb-2 text-[#001525]">100% Accurate</h3>
               <p className="text-sm text-gray-600">
                 Calculations based on latest tax laws and government notifications
               </p>
@@ -246,7 +246,7 @@ export default function ToolsPage() {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-600 mb-4">
                 <Shield className="h-8 w-8" />
               </div>
-              <h3 className="font-semibold mb-2">Secure & Private</h3>
+              <h3 className="font-semibold mb-2 text-[#001525]">Secure & Private</h3>
               <p className="text-sm text-gray-600">
                 No data stored. All calculations happen in your browser
               </p>
@@ -256,7 +256,7 @@ export default function ToolsPage() {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-100 text-purple-600 mb-4">
                 <FileText className="h-8 w-8" />
               </div>
-              <h3 className="font-semibold mb-2">Download Results</h3>
+              <h3 className="font-semibold mb-2 text-[#001525]">Download Results</h3>
               <p className="text-sm text-gray-600">
                 Export calculation results for client records and filing
               </p>
@@ -266,7 +266,7 @@ export default function ToolsPage() {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-orange-100 text-orange-600 mb-4">
                 <TrendingUp className="h-8 w-8" />
               </div>
-              <h3 className="font-semibold mb-2">Always Updated</h3>
+              <h3 className="font-semibold mb-2 text-[#001525]">Always Updated</h3>
               <p className="text-sm text-gray-600">
                 Regularly updated with latest tax slabs and rates
               </p>
@@ -281,7 +281,7 @@ export default function ToolsPage() {
           <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-white font-inter mb-4">
             Need More Than Just Calculators?
           </h2>
-          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-50 mb-8 max-w-2xl mx-auto">
             Power CA offers complete practice management software with automated compliance, client management, and billing.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

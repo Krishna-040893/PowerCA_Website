@@ -32,7 +32,7 @@ export function AdminHeader({ title, adminUser, onLogout }: AdminHeaderProps) {
                   <span>Back to Dashboard</span>
                 </Button>
                 <div className="border-l pl-4">
-                  <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+                  <h1 className="text-2xl font-bold text-[#001525]">{title}</h1>
                   <p className="text-sm text-gray-600">Welcome back, {adminUser?.username}</p>
                 </div>
               </>
@@ -41,7 +41,7 @@ export function AdminHeader({ title, adminUser, onLogout }: AdminHeaderProps) {
               <div className="flex items-center space-x-4">
                 <LayoutDashboard className="h-8 w-8 text-primary-600" />
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+                  <h1 className="text-2xl font-bold text-[#001525]">{title}</h1>
                   <p className="text-sm text-gray-600">Welcome back, {adminUser?.username}</p>
                 </div>
               </div>

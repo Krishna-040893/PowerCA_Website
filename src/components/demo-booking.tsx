@@ -267,7 +267,7 @@ export function DemoBooking() {
                 className="mx-auto h-10 w-auto lg:mx-0"
               />
 
-              <p className="mt-7 text-[11px] font-medium uppercase tracking-[0.14em] text-gray-400">
+              <p className="mt-7 text-[11px] font-medium uppercase tracking-[0.14em] text-gray-500">
                 Practice management for Chartered Accountants
               </p>
 
@@ -404,7 +404,7 @@ export function DemoBooking() {
                           text-transform: uppercase;
                           font-size: 10px;
                           font-weight: 600;
-                          color: #9ca3af;
+                          color: #6b7280;
                           padding-bottom: 8px;
                         }
                         .react-calendar__month-view__weekdays abbr {
@@ -677,7 +677,7 @@ export function DemoBooking() {
                 <div className="mx-auto w-14 h-14 sm:w-16 sm:h-16 bg-green-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
                   <CheckCircle className="w-7 h-7 sm:w-8 sm:h-8 text-green-600" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#001525] mb-2">
                   Booking Confirmed!
                 </h3>
                 <p className="text-gray-600 text-sm sm:text-base mb-5 sm:mb-6 px-2">

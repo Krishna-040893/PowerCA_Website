@@ -248,7 +248,7 @@ export default function AdminPage() {
         {/* Overview */}
         <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-lg font-semibold text-gray-900 sm:text-xl">Overview</h1>
+            <h1 className="text-lg font-semibold text-[#001525] sm:text-xl">Overview</h1>
             <ToolbarButton onClick={refreshData} disabled={refreshing}>
               {refreshing
                 ? <Loader2 className="animate-spin" />
@@ -485,7 +485,7 @@ export default function AdminPage() {
           transition={{ duration: 0.4, delay: 0.4 }}
         >
           <DataTablePanel>
-            <h2 className="mb-4 text-lg font-semibold text-gray-900 sm:text-xl">Recent registrations</h2>
+            <h2 className="mb-4 text-lg font-semibold text-[#001525] sm:text-xl">Recent registrations</h2>
             <DataTableToolbar
               searchValue={searchTerm}
               onSearchChange={(value) => {
@@ -630,7 +630,7 @@ function Panel({ className, children }: { className?: string; children: React.Re
 function PanelTitle({ title, description }: { title: string; description: string }) {
   return (
     <div className="px-5 pt-5">
-      <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+      <h3 className="text-sm font-semibold text-[#001525]">{title}</h3>
       <p className="mt-0.5 text-xs text-gray-500">{description}</p>
     </div>
   )

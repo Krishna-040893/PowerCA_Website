@@ -32,7 +32,7 @@ export default function NotFound() {
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl font-bold text-[#001525] mb-4">
             Page Not Found
           </h1>
 
@@ -63,7 +63,7 @@ export default function NotFound() {
 
           {/* Popular Pages */}
           <div className="border-t border-gray-200 pt-8">
-            <h2 className="text-lg font-medium text-gray-900 mb-4">
+            <h2 className="text-lg font-medium text-[#001525] mb-4">
               Popular Pages
             </h2>
             <div className="grid grid-cols-2 gap-4 text-sm">
