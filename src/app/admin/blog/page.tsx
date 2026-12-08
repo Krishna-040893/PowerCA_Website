@@ -734,7 +734,7 @@ export default function AdminBlogPage() {
                           </div>
                           <div className="flex flex-col gap-1 flex-shrink-0">
                             {post.is_published ? (
-                              <Badge className="bg-green-500 text-white text-xs">Published</Badge>
+                              <Badge className="bg-green-700 text-white text-xs">Published</Badge>
                             ) : (
                               <Badge variant="secondary" className="text-xs">Draft</Badge>
                             )}

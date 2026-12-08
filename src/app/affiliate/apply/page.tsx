@@ -100,7 +100,7 @@ export default function AffiliateApplicationPage() {
               <Star className="h-8 w-8 text-purple-600" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Become a Power CA Affiliate</h1>
+          <h1 className="text-3xl font-bold text-[#001525]">Become a Power CA Affiliate</h1>
           <p className="mt-2 text-lg text-gray-600">
             Join our affiliate program and earn commissions by promoting Power CA services
           </p>
@@ -222,7 +222,7 @@ export default function AffiliateApplicationPage() {
               </div>
 
               <div className="bg-gray-50 p-4 rounded-lg">
-                <h4 className="font-semibold text-gray-900 mb-2">Terms & Conditions</h4>
+                <h4 className="font-semibold text-[#001525] mb-2">Terms & Conditions</h4>
                 <p className="text-sm text-gray-600 mb-3">
                   Please review the detailed step-by-step affiliate requirements in our Terms &amp; Conditions PDF before
                   submitting your application.

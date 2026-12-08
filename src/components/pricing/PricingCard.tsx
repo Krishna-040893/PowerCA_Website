@@ -46,7 +46,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({
       )}
 
       <div className="text-center mb-6">
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">{title}</h3>
+        <h3 className="text-2xl font-bold text-[#001525] mb-2">{title}</h3>
         {subtitle && (
           <p className="text-gray-600">{subtitle}</p>
         )}

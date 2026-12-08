@@ -294,7 +294,7 @@ function RegisterContent() {
               </button>
               <Link
                 href={callbackUrl ? `/register/student?callbackUrl=${encodeURIComponent(callbackUrl)}` : '/register/student'}
-                className="px-3 sm:px-6 py-2 rounded-full font-medium text-xs sm:text-sm transition-all duration-200 text-gray-500 hover:bg-gray-100 flex items-center"
+                className="px-3 sm:px-6 py-2 rounded-full font-medium text-xs sm:text-sm transition-all duration-200 text-gray-600 hover:bg-gray-100 flex items-center"
               >
                 <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                 Student

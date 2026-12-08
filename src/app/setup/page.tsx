@@ -164,7 +164,7 @@ export default function SetupPage() {
               <Shield className="h-9 w-9 text-white" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">System Setup</h1>
+          <h1 className="text-3xl font-bold text-[#001525] mb-2">System Setup</h1>
           <p className="text-gray-600">Create your admin account to get started</p>
         </div>
 

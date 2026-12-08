@@ -67,7 +67,7 @@ function DownloadErrorContent() {
         </div>
 
         {/* Title */}
-        <h1 className="text-2xl font-bold text-gray-900 mb-3">
+        <h1 className="text-2xl font-bold text-[#001525] mb-3">
           {errorInfo.title}
         </h1>
 

@@ -98,7 +98,7 @@ export function FAQSection() {
             <HelpCircle className="w-3 h-3 mr-1" />
             Frequently Asked Questions
           </Badge>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#001525] mb-4">
             Everything You Need to Know
           </h2>
           <p className="text-xl text-gray-600">
@@ -158,7 +158,7 @@ export function FAQSection() {
         >
           <div className="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-8 lg:p-12 text-center">
             <MessageCircle className="w-12 h-12 text-primary-600 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">
+            <h3 className="text-2xl font-bold text-[#001525] mb-2">
               Still Have Questions?
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">

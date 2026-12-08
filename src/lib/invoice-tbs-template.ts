@@ -8,8 +8,9 @@ export function generateTBSInvoiceHTML(data: InvoiceData & { isTestMode?: boolea
     if (!date || !(date instanceof Date) || isNaN(date.getTime())) {
       return 'Invalid Date'
     }
-    const datePart = date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
-    const timePart = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })
+    // Always India time: the server runs in UTC, which put receipt times 5.5 hours behind.
+    const datePart = date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
+    const timePart = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })
     return `${datePart} ${timePart}`
   }
 

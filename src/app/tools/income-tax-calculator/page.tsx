@@ -270,7 +270,7 @@ https://powerca.in/tools/income-tax-calculator`
               {/* Deductions (Only for Old Regime) */}
               {regime === 'old' && (
                 <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
-                  <h3 className="font-semibold text-gray-900">Deductions (Old Regime)</h3>
+                  <h3 className="font-semibold text-[#001525]">Deductions (Old Regime)</h3>
 
                   <div>
                     <Label htmlFor="80c" className="text-sm">
@@ -426,7 +426,7 @@ https://powerca.in/tools/income-tax-calculator`
             <h3 className="text-xl font-semibold mb-4">Tax Saving Tips</h3>
             <div className="grid md:grid-cols-2 gap-6 text-sm text-gray-600">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2">New Tax Regime Benefits:</h4>
+                <h4 className="font-semibold text-[#001525] mb-2">New Tax Regime Benefits:</h4>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Lower tax rates</li>
                   <li>Standard deduction of ₹75,000</li>
@@ -435,7 +435,7 @@ https://powerca.in/tools/income-tax-calculator`
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Old Regime Benefits:</h4>
+                <h4 className="font-semibold text-[#001525] mb-2">Old Regime Benefits:</h4>
                 <ul className="list-disc pl-5 space-y-1">
                   <li>Section 80C deduction up to ₹1.5 lakh</li>
                   <li>Home loan interest deduction</li>

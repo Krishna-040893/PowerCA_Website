@@ -87,7 +87,7 @@ export function BookingTable({ bookings, isLoading, onStatusUpdate }: BookingTab
     return (
       <div className="text-center py-12">
         <Calendar className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-        <h3 className="text-lg font-medium text-gray-900 mb-2">No bookings found</h3>
+        <h3 className="text-lg font-medium text-[#001525] mb-2">No bookings found</h3>
         <p className="text-gray-500">No bookings match your current filters.</p>
       </div>
     )

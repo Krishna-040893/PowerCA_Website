@@ -58,7 +58,7 @@ export default function EnvDebugPage() {
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Environment Variables Debug</h1>
+          <h1 className="text-3xl font-bold text-[#001525] mb-2">Environment Variables Debug</h1>
           <p className="text-gray-600">Check if all required environment variables are properly set on Vercel</p>
           <Alert className="mt-4 bg-yellow-50 border-yellow-200">
             <AlertTriangle className="h-4 w-4 text-yellow-600" />

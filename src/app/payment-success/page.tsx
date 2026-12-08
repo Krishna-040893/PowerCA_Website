@@ -10,6 +10,7 @@ import Link from 'next/link'
 import confetti from 'canvas-confetti'
 import { trackPurchase } from '@/components/google-analytics'
 import { trackGTMPurchase } from '@/components/google-tag-manager'
+import { receiptFileName } from '@/lib/receipt-file-name'
 
 interface ReceiptData {
   invoice_number: string  // Keep field name for API compatibility
@@ -128,7 +129,7 @@ function PaymentSuccessContent() {
       const url = window.URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `PowerCA-Receipt-${receiptData.invoice_number}.pdf`
+      a.download = receiptFileName(receiptData.invoice_number, receiptData.user_info?.plan_type || searchParams.get('planType'))
       document.body.appendChild(a)
       a.click()
       window.URL.revokeObjectURL(url)
@@ -208,7 +209,7 @@ function PaymentSuccessContent() {
                   <Loader2 className="w-16 h-16 text-blue-600 mx-auto relative drop-shadow-lg animate-spin" strokeWidth={2} />
                 )}
               </div>
-              <CardTitle className="text-4xl font-bold text-gray-900 mb-2">
+              <CardTitle className="text-4xl font-bold text-[#001525] mb-2">
                 {paymentStatus === 'cancelled' && 'Payment Cancelled'}
                 {paymentStatus === 'failed' && 'Payment Failed'}
                 {paymentStatus === 'pending' && 'Payment Pending'}
@@ -225,7 +226,7 @@ function PaymentSuccessContent() {
                 <div className="absolute inset-0 bg-green-400 rounded-full blur-2xl opacity-20 animate-pulse"></div>
                 <CheckCircle className="w-16 h-16 text-green-600 mx-auto relative drop-shadow-lg" strokeWidth={2} />
               </div>
-              <CardTitle className="text-4xl font-bold text-gray-900">
+              <CardTitle className="text-4xl font-bold text-[#001525]">
                 Payment Successfully
               </CardTitle>
             </CardHeader>
