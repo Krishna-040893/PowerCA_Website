@@ -3,6 +3,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { generateInvoicePDF, calculateGST } from '@/lib/invoice-generator'
 import { downloadInvoiceFromStorage, uploadInvoiceToStorage } from '@/lib/invoice-storage'
 import { logger } from '@/lib/logger'
+import { receiptFileName } from '@/lib/receipt-file-name'
 
 export async function GET(
   request: NextRequest,
@@ -34,7 +35,9 @@ export async function GET(
         return new NextResponse(new Uint8Array(cachedPDF), {
           headers: {
             'Content-Type': 'application/pdf',
-            'Content-Disposition': `attachment; filename="PowerCA-Receipt-${invoiceNumber}.pdf"`,
+            // The plan isn't looked up on this fast path, so the generic name is used;
+            // the site's own Receipt buttons pass ?regenerate=true and name it by plan.
+            'Content-Disposition': `attachment; filename="${receiptFileName(invoiceNumber)}"`,
             'Cache-Control': 'public, max-age=31536000, immutable',
           },
         })
@@ -185,7 +188,7 @@ export async function GET(
     return new NextResponse(new Uint8Array(pdfBuffer), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="PowerCA-Receipt-${invoiceNumber}.pdf"`,
+        'Content-Disposition': `attachment; filename="${receiptFileName(invoiceNumber, userInfo.plan_type)}"`,
         'Cache-Control': 'public, max-age=31536000, immutable',
       },
     })

@@ -465,7 +465,7 @@ export default function AdminAffiliatesPage() {
                                 <div className="space-y-6 max-h-[600px] overflow-y-auto">
                                   {/* Personal Information */}
                                   <div className="bg-gray-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Personal Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Personal Information</h3>
                                     <div className="grid grid-cols-2 gap-4">
                                       <div>
                                         <label className="text-xs font-medium text-gray-500">Full Name</label>
@@ -488,7 +488,7 @@ export default function AdminAffiliatesPage() {
 
                                   {/* Business Information */}
                                   <div className="bg-blue-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Business Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Business Information</h3>
                                     <div className="grid grid-cols-2 gap-4">
                                       <div>
                                         <label className="text-xs font-medium text-gray-500">Business Type</label>
@@ -517,7 +517,7 @@ export default function AdminAffiliatesPage() {
 
                                   {/* Affiliate Information */}
                                   <div className="bg-green-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Affiliate Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Affiliate Information</h3>
                                     <div className="space-y-3">
                                       <div>
                                         <label className="text-xs font-medium text-gray-500">Promotion Method</label>
@@ -542,7 +542,7 @@ export default function AdminAffiliatesPage() {
 
                                   {/* Payment Information */}
                                   <div className="bg-purple-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Payment Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Payment Information</h3>
                                     <div className="grid grid-cols-2 gap-4">
                                       {selectedApp.account_number && (
                                         <div>
@@ -574,7 +574,7 @@ export default function AdminAffiliatesPage() {
                                   {/* Status Information */}
                                   {selectedApp.referral_code && (
                                     <div className="bg-yellow-50 p-4 rounded-xl">
-                                      <h3 className="text-sm font-semibold text-gray-900 mb-3">Referral Code</h3>
+                                      <h3 className="text-sm font-semibold text-[#001525] mb-3">Referral Code</h3>
                                       <code className="bg-green-100 text-green-800 px-3 py-2 rounded font-mono text-lg">
                                         {selectedApp.referral_code}
                                       </code>
@@ -708,7 +708,7 @@ export default function AdminAffiliatesPage() {
                                 <div className="space-y-6 max-h-[600px] overflow-y-auto">
                                   {/* Personal Information */}
                                   <div className="bg-gray-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Personal Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Personal Information</h3>
                                     <div className="grid grid-cols-2 gap-4">
                                       <div>
                                         <label className="text-xs font-medium text-gray-500">Full Name</label>
@@ -731,7 +731,7 @@ export default function AdminAffiliatesPage() {
 
                                   {/* Business Information */}
                                   <div className="bg-blue-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Business Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Business Information</h3>
                                     <div className="grid grid-cols-2 gap-4">
                                       <div>
                                         <label className="text-xs font-medium text-gray-500">Business Type</label>
@@ -760,7 +760,7 @@ export default function AdminAffiliatesPage() {
 
                                   {/* Affiliate Information */}
                                   <div className="bg-green-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Affiliate Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Affiliate Information</h3>
                                     <div className="space-y-3">
                                       <div>
                                         <label className="text-xs font-medium text-gray-500">Promotion Method</label>
@@ -785,7 +785,7 @@ export default function AdminAffiliatesPage() {
 
                                   {/* Payment Information */}
                                   <div className="bg-purple-50 p-4 rounded-xl">
-                                    <h3 className="text-sm font-semibold text-gray-900 mb-3">Payment Information</h3>
+                                    <h3 className="text-sm font-semibold text-[#001525] mb-3">Payment Information</h3>
                                     <div className="grid grid-cols-2 gap-4">
                                       {selectedApp.account_number && (
                                         <div>
@@ -817,7 +817,7 @@ export default function AdminAffiliatesPage() {
                                   {/* Status Information */}
                                   {selectedApp.referral_code && (
                                     <div className="bg-yellow-50 p-4 rounded-xl">
-                                      <h3 className="text-sm font-semibold text-gray-900 mb-3">Referral Code</h3>
+                                      <h3 className="text-sm font-semibold text-[#001525] mb-3">Referral Code</h3>
                                       <code className="bg-green-100 text-green-800 px-3 py-2 rounded font-mono text-lg">
                                         {selectedApp.referral_code}
                                       </code>

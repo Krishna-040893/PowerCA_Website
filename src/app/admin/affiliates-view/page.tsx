@@ -172,7 +172,7 @@ export default function AdminAffiliatesViewPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Affiliate Management</h1>
+          <h1 className="text-3xl font-bold text-[#001525]">Affiliate Management</h1>
           <p className="mt-2 text-gray-600">View and manage affiliate partners and their referrals</p>
         </div>
 
@@ -224,7 +224,7 @@ export default function AdminAffiliatesViewPage() {
             </div>
             <button
               onClick={exportToCSV}
-              className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors"
             >
               <Download className="h-4 w-4" />
               Export CSV
@@ -310,7 +310,7 @@ export default function AdminAffiliatesViewPage() {
                       <tr>
                         <td colSpan={5} className="px-6 py-4 bg-gray-50">
                           <div>
-                            <h4 className="font-semibold text-gray-900 mb-3">
+                            <h4 className="font-semibold text-[#001525] mb-3">
                               Referrals ({affiliate.referrals?.length || 0})
                             </h4>
                             {affiliate.referrals && affiliate.referrals.length > 0 ? (

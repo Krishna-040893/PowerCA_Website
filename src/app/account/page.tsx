@@ -39,6 +39,7 @@ import { Badge } from '@/components/ui/badge'
 import Link from 'next/link'
 import ProfilePhotoUpload from '@/components/profile-photo-upload'
 import { PageErrorBoundary } from '@/components/error-boundary'
+import { receiptFileName } from '@/lib/receipt-file-name'
 
 interface BillingAddress {
   name: string
@@ -410,6 +411,10 @@ function AccountPageContent() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const searchParams = useSearchParams()
+  // Local testing only: /account?tab=orders&testRenewal=1 on `npm run dev` enables a
+  // Server Installation order's Pay Now before 1 April, to try the renewal flow.
+  // Never active in a production build, so customers can't renew early.
+  const allowEarlyRenewalTest = process.env.NODE_ENV !== 'production' && searchParams.get('testRenewal') === '1'
   const [, setIsDeleting] = useState(false)
   const [userData, setUserData] = useState<UserData | null>(null)
   const [isLoadingData, setIsLoadingData] = useState(true)
@@ -1011,7 +1016,7 @@ function AccountPageContent() {
     }
   }
 
-  const handleDownloadInvoice = async (invoiceNumber: string) => {
+  const handleDownloadInvoice = async (invoiceNumber: string, planType?: string) => {
     try {
       const response = await fetch(`/api/invoice/download/${invoiceNumber}?regenerate=true`)
 
@@ -1023,7 +1028,7 @@ function AccountPageContent() {
       const url = window.URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `PowerCA-Receipt-${invoiceNumber}.pdf`
+      a.download = receiptFileName(invoiceNumber, planType)
       document.body.appendChild(a)
       a.click()
       window.URL.revokeObjectURL(url)
@@ -1150,7 +1155,7 @@ function AccountPageContent() {
   return (
     <div className="min-h-screen bg-white bg-dot-pattern">
       {/* Profile hero - contained card with rounded cover */}
-      <section className={`container mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 ${showAddressForm ? 'max-w-6xl' : 'max-w-4xl'}`}>
+      <section className={`container mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 ${showAddressForm ? 'max-w-7xl' : 'max-w-6xl'}`}>
         <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
           {/* Cover image */}
           <div className="relative h-24 sm:h-32 w-full">
@@ -1179,7 +1184,7 @@ function AccountPageContent() {
 
               {/* Name and email */}
               <div className="min-w-0 translate-y-5 sm:translate-y-7">
-                <h1 className="flex items-center gap-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900">
+                <h1 className="flex items-center gap-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[#001525]">
                   <span className="truncate">{session.user?.name || 'Welcome'}</span>
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-blue-500" />
                 </h1>
@@ -1215,7 +1220,7 @@ function AccountPageContent() {
         </div>
       </section>
 
-      <main className={`container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 ${showAddressForm ? 'max-w-6xl' : 'max-w-4xl'}`}>
+      <main className={`container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 ${showAddressForm ? 'max-w-7xl' : 'max-w-6xl'}`}>
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-5">
           {/* Section tabs - below the profile details */}
           <TabsList className="flex w-full gap-1 h-auto overflow-x-auto rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm justify-start">
@@ -1276,7 +1281,7 @@ function AccountPageContent() {
 
             <Card className="border border-gray-200 bg-white shadow-sm rounded-2xl overflow-hidden p-0 py-0 gap-0">
               <CardHeader className="border-b border-gray-200 bg-white px-5 sm:px-7 py-4 sm:py-5">
-                <CardTitle className="text-base sm:text-lg font-semibold text-gray-900">Account information</CardTitle>
+                <CardTitle className="text-base sm:text-lg font-semibold text-[#001525]">Account information</CardTitle>
                 <CardDescription className="text-sm text-gray-500">Your personal details and account information</CardDescription>
               </CardHeader>
               <CardContent className="pt-0 px-5 sm:px-7">
@@ -1631,7 +1636,7 @@ function AccountPageContent() {
                 <CardHeader className="border-b border-gray-200 bg-white px-5 sm:px-7 py-4 sm:py-5">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <CardTitle className="flex items-center gap-2 text-base sm:text-lg font-semibold text-gray-900">
+                      <CardTitle className="flex items-center gap-2 text-base sm:text-lg font-semibold text-[#001525]">
                         <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-blue-600" />
                         Saved Billing Addresses
                       </CardTitle>
@@ -1769,7 +1774,7 @@ function AccountPageContent() {
                                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                         {/* Left - Firm Name & Status */}
                                         <div className="flex items-center gap-2 min-w-0 flex-wrap">
-                                          <h3 className="font-bold text-gray-900 text-lg truncate">{address.firm_name || address.full_name}</h3>
+                                          <h3 className="font-bold text-[#001525] text-lg truncate">{address.firm_name || address.full_name}</h3>
                                           {hasInitialPayment ? (
                                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700 border border-green-200 shrink-0">
                                               <CheckCircle className="w-3 h-3" />
@@ -1908,7 +1913,7 @@ function AccountPageContent() {
                 <CardHeader className="border-b border-gray-200 bg-white px-5 sm:px-7 py-4 sm:py-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle className="flex items-center gap-2 text-base sm:text-lg font-semibold text-gray-900">
+                    <CardTitle className="flex items-center gap-2 text-base sm:text-lg font-semibold text-[#001525]">
                       {editingAddressId ? (
                         <Pencil className="h-4 w-4 text-blue-600" />
                       ) : (
@@ -2129,7 +2134,7 @@ function AccountPageContent() {
               <CardHeader className="border-b border-gray-200 bg-white px-5 sm:px-7 py-4 sm:py-5">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                   <div>
-                    <CardTitle className="flex items-center gap-2 text-base sm:text-lg font-semibold text-gray-900">
+                    <CardTitle className="flex items-center gap-2 text-base sm:text-lg font-semibold text-[#001525]">
                       <ShoppingBag className="h-4 w-4 text-green-600" />
                       Order History
                     </CardTitle>
@@ -2169,33 +2174,36 @@ function AccountPageContent() {
                             return (
                               <div key={location} className="border border-gray-200 rounded-lg bg-white overflow-hidden">
                                 {/* Location Header */}
-                                <div className="bg-blue-50 px-3 py-2 border-b border-gray-100 flex items-center justify-between">
+                                <div className="bg-blue-50/60 px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
                                   <div className="flex items-center gap-2">
                                     <MapPin className="h-4 w-4 text-blue-600" />
-                                    <span className="font-semibold text-blue-800">{location}</span>
+                                    <span className="text-sm font-semibold text-[#001525]">{location}</span>
                                     <span className="text-xs text-gray-500">({orders.length})</span>
                                   </div>
                                   <div className="flex items-center gap-3">
-                                    {orders.some(o => o.planType !== 'onetime') && (
+                                    {/* Not for the 2 Years Pack or the one-time Server Installation plan */}
+                                    {orders.some(o => !['onetime', 'server'].includes(o.planType)) && (
                                       <span className="flex items-center gap-1 text-[11px] text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
                                         <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                                         Renewal available 15 days before expiry
                                       </span>
                                     )}
-                                    <span className="text-green-700 font-semibold text-sm">₹{formatCurrency(locationTotal).replace('₹', '')}</span>
+                                    <span className="text-green-700 font-semibold text-sm tabular-nums">₹{formatCurrency(locationTotal).replace('₹', '')}</span>
                                   </div>
                                 </div>
 
                                 {/* Orders Table */}
                                 <table className="w-full text-sm table-fixed">
-                                  <thead className="bg-gray-50 text-xs text-gray-600">
+                                  {/* One type scale: small caps-style labels, text-sm cells */}
+                                  <thead className="bg-gray-50/80 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
                                     <tr>
-                                      <th className="text-left px-3 py-1.5 font-medium w-[22%]">Firm</th>
-                                      <th className="text-left px-3 py-1.5 font-medium w-[10%]">Plan</th>
-                                      <th className="text-center px-3 py-1.5 font-medium hidden sm:table-cell w-[8%]">Users</th>
-                                      <th className="text-left px-3 py-1.5 font-medium hidden sm:table-cell w-[14%]">Subscription Date</th>
-                                      <th className="text-left px-3 py-1.5 font-medium hidden sm:table-cell w-[14%]">Valid up to</th>
-                                      <th className="text-center px-3 py-1.5 font-medium w-[32%]"></th>
+                                      <th className="text-left px-4 py-2 w-[17%]">Firm</th>
+                                      <th className="text-left px-4 py-2 w-[17%]">Plan</th>
+                                      <th className="text-center px-4 py-2 hidden sm:table-cell w-[7%]">Users</th>
+                                      <th className="text-left px-4 py-2 hidden sm:table-cell w-[13%]">Subscribed</th>
+                                      <th className="text-left px-4 py-2 hidden sm:table-cell w-[13%]">Valid up to</th>
+                                      <th className="text-right px-4 py-2 hidden sm:table-cell w-[13%]" title="Including GST">Amount</th>
+                                      <th className="px-4 py-2 w-[20%]"><span className="sr-only">Actions</span></th>
                                     </tr>
                                   </thead>
                                   <tbody className="divide-y divide-gray-100">
@@ -2209,43 +2217,68 @@ function AccountPageContent() {
 
                                       return (
                                         <tr key={order.invoiceNumber} className="hover:bg-gray-50/50">
-                                          <td className="px-3 py-2 w-[22%]">
-                                            <span className="font-medium text-gray-900 truncate block">{order.firmName || '-'}</span>
-                                            <span className="sm:hidden block text-xs text-gray-500 mt-0.5">{formatDate(order.paidAt)}</span>
-                                            <span className="sm:hidden block text-xs text-purple-600 mt-0.5">{order.userCount} users</span>
+                                          <td className="px-4 py-3 w-[17%]">
+                                            <span className="font-medium text-[#001525] truncate block">{order.firmName || '-'}</span>
+                                            <span className="sm:hidden block text-xs font-semibold text-[#001525] mt-0.5 tabular-nums">{formatCurrency(order.total)}</span>
+                                            <span className="sm:hidden block text-xs text-gray-500 mt-0.5 tabular-nums">{formatDate(order.paidAt)}</span>
+                                            {order.planType !== 'server' && (
+                                              <span className="sm:hidden block text-xs text-gray-500 mt-0.5">{order.userCount} users</span>
+                                            )}
                                           </td>
-                                          <td className="px-3 py-2 w-[10%]">
-                                            <span className="text-xs px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">
+                                          <td className="px-4 py-3 w-[17%]">
+                                            <span className="inline-block whitespace-nowrap rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
                                               {order.planType === 'annual' && 'Annual'}
                                               {order.planType === 'onetime' && '2 Years'}
                                               {order.planType === 'server' && 'Server Installation'}
                                               {!['annual', 'onetime', 'server'].includes(order.planType) && 'Annual'}
                                             </span>
                                           </td>
-                                          <td className="px-3 py-2 text-center text-gray-600 hidden sm:table-cell w-[8%]">
-                                            <span className="text-xs px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 font-medium">{order.userCount}</span>
+                                          <td className="px-4 py-3 text-center text-gray-700 tabular-nums hidden sm:table-cell w-[7%]">
+                                            {/* The Server Installation plan isn't priced per user */}
+                                            {order.planType === 'server' ? <span className="text-gray-400">—</span> : order.userCount}
                                           </td>
-                                          <td className="px-3 py-2 text-gray-600 hidden sm:table-cell w-[14%]">{formatDate(order.paidAt)}</td>
-                                          <td className="px-3 py-2 text-gray-600 hidden sm:table-cell w-[14%]">
+                                          <td className="px-4 py-3 text-gray-600 tabular-nums whitespace-nowrap hidden sm:table-cell w-[13%]">{formatDate(order.paidAt)}</td>
+                                          <td className="px-4 py-3 text-gray-600 tabular-nums whitespace-nowrap hidden sm:table-cell w-[13%]">
                                             {order.planType === 'onetime' ? (
-                                              <span className="text-xs px-1.5 py-0.5 rounded bg-green-100 text-green-700 font-medium">2 Years</span>
+                                              <span className="inline-block whitespace-nowrap rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-700">2 Years</span>
                                             ) : order.renewalDate ? (
-                                              <span className="text-xs">{formatDate(order.renewalDate)}</span>
+                                              formatDate(order.renewalDate)
                                             ) : (
-                                              <span className="text-gray-400">-</span>
+                                              <span className="text-gray-400">—</span>
                                             )}
                                           </td>
-                                          <td className="px-3 py-2 text-right w-[32%]">
+                                          {/* What this order cost, GST included - the location total above adds these up */}
+                                          <td className="px-4 py-3 text-right font-semibold text-[#001525] tabular-nums whitespace-nowrap hidden sm:table-cell w-[13%]">
+                                            {formatCurrency(order.total)}
+                                          </td>
+                                          <td className="px-4 py-3 text-right w-[20%]">
                                             <div className="flex items-center justify-end gap-2">
                                               <button
-                                                onClick={() => handleDownloadInvoice(order.invoiceNumber)}
+                                                onClick={() => handleDownloadInvoice(order.invoiceNumber, order.planType)}
                                                 className="inline-flex items-center gap-1 text-xs px-2 py-1.5 rounded-md bg-green-50 text-green-700 hover:bg-green-100 border border-green-200 font-medium transition-colors"
                                               >
                                                 <Download className="h-3.5 w-3.5" />
                                                 <span className="hidden sm:inline">Receipt</span>
                                               </button>
                                               {matchingAddress && order.planType !== 'onetime' && (() => {
-                                                const isWithinRenewalWindow = order.renewalDate
+                                                // Server Installation plan: free until its offer ends (31 March), so
+                                                // its Pay Now is shown disabled until then and enabled from 1 April.
+                                                // Once the address has been renewed by a later order it is hidden.
+                                                const isServerOrder = order.planType === 'server'
+                                                if (isServerOrder) {
+                                                  const renewedSince = orders.some(o =>
+                                                    o.invoiceNumber !== order.invoiceNumber &&
+                                                    (o.addressId ? o.addressId === order.addressId : o.firmName === order.firmName) &&
+                                                    new Date(o.paidAt) > new Date(order.paidAt)
+                                                  )
+                                                  if (renewedSince) return null
+                                                }
+                                                const disabledTitle = isServerOrder
+                                                  ? 'Renewal available from 1 April 2027'
+                                                  : 'Renewal available 15 days before expiry'
+                                                const isWithinRenewalWindow = isServerOrder
+                                                  ? allowEarlyRenewalTest || (order.renewalDate ? new Date() > new Date(order.renewalDate) : false)
+                                                  : order.renewalDate
                                                   ? (() => {
                                                       const renewal = new Date(order.renewalDate)
                                                       const now = new Date()
@@ -2259,8 +2292,10 @@ function AccountPageContent() {
                                                       sessionStorage.setItem('checkoutAddressId', matchingAddress.id)
                                                       localStorage.setItem('checkoutAddressId', matchingAddress.id)
                                                       const renewPlanPrice = 1500
-                                                      const renewUserCount = order.userCount || 5
-                                                      router.push(`/checkout?addressId=${matchingAddress.id}&planType=annual&planPrice=${renewPlanPrice}&userCount=${renewUserCount}`)
+                                                      // Minimum 5 users; a server order is stored with 1
+                                                      const renewUserCount = Math.max(order.userCount || 0, 5)
+                                                      // renewal=1: checkout must not add the one-time Server Installation charge
+                                                      router.push(`/checkout?addressId=${matchingAddress.id}&planType=annual&planPrice=${renewPlanPrice}&userCount=${renewUserCount}&renewal=1`)
                                                     }}
                                                     disabled={!isWithinRenewalWindow}
                                                     className={`inline-flex items-center gap-1 text-xs px-2 py-1.5 rounded-md font-medium transition-colors ${
@@ -2268,7 +2303,7 @@ function AccountPageContent() {
                                                         ? 'bg-blue-600 text-white hover:bg-blue-700 cursor-pointer'
                                                         : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                                     }`}
-                                                    title={!isWithinRenewalWindow ? 'Renewal available 15 days before expiry' : 'Renew your subscription'}
+                                                    title={!isWithinRenewalWindow ? disabledTitle : 'Renew your subscription'}
                                                   >
                                                     <CreditCard className="h-3.5 w-3.5" />
                                                     <span className="hidden sm:inline">Pay Now</span>

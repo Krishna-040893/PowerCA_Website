@@ -107,9 +107,13 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
   
-  .bg-dot-pattern {
-    background-image: radial-gradient(circle, rgb(191, 219, 254) 1.5px, transparent 1.5px);
-    background-size: 26px 26px;
+  /* Page background (formerly a dot grid): a soft off-white, so white cards are set
+     apart by their border and shadow. Doubled selector so it wins over the `bg-white`
+     it is always paired with. */
+  .bg-dot-pattern,
+  .bg-white.bg-dot-pattern {
+    background-color: #f8f9fb;
+    background-image: none;
   }
 
   /* Mobile-safe viewport height */
@@ -313,10 +317,10 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #1D91EB;
+  --primary: #155dfc; /* kept in step with tailwind.config.js */
   --primary-foreground: #FFFFFF;
-  --secondary: #1BAF69;
-  --secondary-foreground: #FFFFFF;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #001525;
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: #F59E0B;
@@ -458,3 +462,27 @@
   scrollbar-color: rgba(148, 163, 184, 0.5) rgba(51, 65, 85, 0.3);
 }
 
+
+/* Visitor welcome popup: drops from the top, settles in the centre, slides back up on close */
+@keyframes visitor-popup-drop {
+  0% { opacity: 0; transform: translateY(-110vh); }
+  60% { opacity: 1; transform: translateY(18px); }
+  80% { transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes visitor-popup-lift {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-110vh); }
+}
+@keyframes visitor-popup-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes visitor-popup-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.visitor-popup-card[data-state='open'] { animation: visitor-popup-drop 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.visitor-popup-card[data-state='closed'] { animation: visitor-popup-lift 400ms cubic-bezier(0.55, 0, 1, 0.45) both; }
+.visitor-popup-overlay[data-state='open'] { animation: visitor-popup-fade-in 300ms ease-out both; }
+.visitor-popup-overlay[data-state='closed'] { animation: visitor-popup-fade-out 400ms ease-in both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .visitor-popup-card[data-state='open'],
+  .visitor-popup-card[data-state='closed'] { animation-duration: 1ms; }
+}

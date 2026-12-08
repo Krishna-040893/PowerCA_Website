@@ -12,7 +12,7 @@ export function TestimonialsSection() {
         <div className="grid lg:grid-cols-12 gap-8 items-center mb-16">
           {/* Left Content - Title */}
           <div className="lg:col-span-5">
-            <h2 className="text-4xl md:text-5xl font-semibold font-inter leading-tight text-gray-900">
+            <h2 className="text-4xl md:text-5xl font-semibold font-inter leading-tight text-[#001525]">
               What Practicing Chartered Accountants Say
             </h2>
           </div>

@@ -47,7 +47,7 @@ export default function CoimbatorePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-white bg-dot-pattern">
         {/* Breadcrumb */}
         <div className="container mx-auto px-6 lg:px-8 pt-4">
           <Breadcrumb
@@ -61,6 +61,8 @@ export default function CoimbatorePage() {
 
         {/* Hero Section */}
         <PageHero
+          backgroundImage="/images/pricing-hero-bg.jpg"
+          badge={{ label: 'Power CA in Coimbatore' }}
           title={<>CA Software for <span className="text-blue-600">Coimbatore's</span> Manchester of South India</>}
           description={<>Power CA - Designed for Chartered Accountants serving Coimbatore's textile, manufacturing, and engineering industries. Complete Tamil language support included.</>}
         >
@@ -97,12 +99,12 @@ export default function CoimbatorePage() {
         {/* Local Features Section */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Tailored for Coimbatore's Business Landscape
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Tailored for Coimbatore's <span className="font-semibold">Business Landscape</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Textile Industry Specialization</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Textile Industry Specialization</h3>
                 <p className="text-gray-600 mb-4">
                   Complete features for Coimbatore's textile mills, garment exporters, and yarn manufacturers
                 </p>
@@ -127,7 +129,7 @@ export default function CoimbatorePage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Engineering & Pump Industry</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Engineering & Pump Industry</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized modules for Coimbatore's pump, motor, and foundry industries
                 </p>
@@ -152,7 +154,7 @@ export default function CoimbatorePage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Tamil Language Interface</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Tamil Language Interface</h3>
                 <p className="text-gray-600 mb-4">
                   Complete Tamil language support for seamless adoption across your team
                 </p>
@@ -180,10 +182,10 @@ export default function CoimbatorePage() {
         </section>
 
         {/* Industry Focus Section */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Serving Coimbatore's Key Industries
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Serving Coimbatore's <span className="font-semibold">Key Industries</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card className="p-6 text-center">
@@ -224,8 +226,8 @@ export default function CoimbatorePage() {
         {/* Benefits Section */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Why Coimbatore CAs Choose Power CA
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Why Coimbatore CAs Choose <span className="font-semibold">Power CA</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
@@ -271,10 +273,10 @@ export default function CoimbatorePage() {
         </section>
 
         {/* Local Areas Coverage */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Serving All Areas of Coimbatore
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Serving All Areas <span className="font-semibold">of Coimbatore</span>
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {[
@@ -300,22 +302,22 @@ export default function CoimbatorePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-blue-600">
+        <section className="mx-3 sm:mx-4 md:mx-6 mb-10 sm:mb-14 rounded-2xl border border-blue-100 bg-gradient-to-b from-[#EAF2FE] to-[#F6F9FE] py-12 sm:py-16">
           <div className="container mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-semibold text-white mb-4 leading-normal">
-              Transform Your Coimbatore CA Practice Today
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] mb-4">
+              Transform Your Coimbatore CA <span className="font-semibold">Practice Today</span>
             </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-[17px] leading-relaxed text-gray-500 mb-8 max-w-2xl mx-auto">
               Join progressive CAs in Coimbatore using Power CA for modern practice management
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/book-demo">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
                   Schedule Coimbatore Demo
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
+                <Button size="lg" variant="outline" className="bg-white text-[#001525] border-gray-200 hover:bg-gray-50">
                   Call Coimbatore Team
                 </Button>
               </Link>

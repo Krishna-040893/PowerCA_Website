@@ -46,9 +46,11 @@ export default function BangalorePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      <div className="min-h-screen bg-white bg-dot-pattern">
         {/* Hero Section */}
         <PageHero
+          backgroundImage="/images/pricing-hero-bg.jpg"
+          badge={{ label: 'Power CA in Bangalore' }}
           title={<>CA Software Built for <span className="text-blue-600">Bangalore's</span> Tech Economy</>}
           description={<>Designed specifically for Chartered Accountants in India's Silicon Valley. Perfect for startup compliance and IT company accounting</>}
         >
@@ -85,12 +87,12 @@ export default function BangalorePage() {
         {/* Local Features Section */}
         <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              Built for Bangalore's Startup Ecosystem
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              Built for Bangalore's <span className="font-semibold">Startup Ecosystem</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Startup Compliance Suite</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Startup Compliance Suite</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized features for startups, IT companies, and tech businesses in Bangalore
                 </p>
@@ -111,7 +113,7 @@ export default function BangalorePage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Karnataka Tax Integration</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Karnataka Tax Integration</h3>
                 <p className="text-gray-600 mb-4">
                   Seamless Karnataka GST compliance with automated e-filing and reconciliation
                 </p>
@@ -132,7 +134,7 @@ export default function BangalorePage() {
               </Card>
 
               <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3">Tech Hub Support</h3>
+                <h3 className="text-xl font-semibold mb-3 text-[#001525]">Tech Hub Support</h3>
                 <p className="text-gray-600 mb-4">
                   Tech-savvy support team understanding Bangalore's unique business environment
                 </p>
@@ -156,10 +158,10 @@ export default function BangalorePage() {
         </section>
 
         {/* Success Stories */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-white bg-dot-pattern">
           <div className="container mx-auto px-6 lg:px-8">
-            <h2 className="text-3xl font-semibold text-center mb-12 leading-normal">
-              What Bangalore CAs Can Achieve
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] text-center mb-12">
+              What Bangalore CAs <span className="font-semibold">Can Achieve</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <Card className="p-6">
@@ -205,22 +207,22 @@ export default function BangalorePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-blue-600">
+        <section className="mx-3 sm:mx-4 md:mx-6 mb-10 sm:mb-14 rounded-2xl border border-blue-100 bg-gradient-to-b from-[#EAF2FE] to-[#F6F9FE] py-12 sm:py-16">
           <div className="container mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-semibold text-white mb-4 leading-normal">
-              Power Your Bangalore Practice with Power CA
+            <h2 className="text-2xl sm:text-4xl lg:text-[40px] font-normal tracking-tight leading-[1.15] text-[#001525] mb-4">
+              Power Your Bangalore Practice with <span className="font-semibold">Power CA</span>
             </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-[15px] sm:text-[17px] leading-relaxed text-gray-500 mb-8 max-w-2xl mx-auto">
               Start your free trial and experience modern practice management designed for tech-savvy CAs
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/book-demo">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
                   Book Bangalore Demo
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
+                <Button size="lg" variant="outline" className="bg-white text-[#001525] border-gray-200 hover:bg-gray-50">
                   Talk to Tech Team
                 </Button>
               </Link>

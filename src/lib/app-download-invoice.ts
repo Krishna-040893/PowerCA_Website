@@ -23,7 +23,7 @@ function generateAppDownloadInvoiceHTML(data: AppDownloadInvoiceData, headerLogo
     if (!date || !(date instanceof Date) || isNaN(date.getTime())) {
       return 'Invalid Date'
     }
-    return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+    return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
   }
 
   return `

@@ -136,7 +136,7 @@ export default function AffiliateDashboard() {
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
             <Building2 className="h-8 w-8 text-blue-600" />
-            <h1 className="text-3xl font-bold text-gray-900">Affiliate Referral</h1>
+            <h1 className="text-3xl font-bold text-[#001525]">Affiliate Referral</h1>
           </div>
           <p className="text-gray-600">
             Welcome back, {affiliateData?.affiliateDetails?.firm_name || session?.user?.name}

@@ -335,7 +335,7 @@ export function TermsConditionsContent() {
 function SectionHeading({ number, title }: { number: string; title: string }) {
   return (
     <h3 className="flex items-center gap-2 text-base font-semibold text-[#001525] font-inter mt-6 mb-2">
-      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-500 text-xs flex items-center justify-center font-bold">{number}</span>
+      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-600 text-xs flex items-center justify-center font-bold">{number}</span>
       {title}
     </h3>
   )
@@ -343,7 +343,7 @@ function SectionHeading({ number, title }: { number: string; title: string }) {
 
 function SubHeading({ title }: { title: string }) {
   return (
-    <h4 className="text-sm font-semibold text-gray-800 mt-4 mb-1">{title}</h4>
+    <h4 className="text-sm font-semibold text-[#001525] mt-4 mb-1">{title}</h4>
   )
 }
 

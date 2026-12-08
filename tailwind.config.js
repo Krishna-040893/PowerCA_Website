@@ -24,13 +24,25 @@ module.exports = {
         mono: ['Geist Mono', ...defaultTheme.fontFamily.mono],
       },
       colors: {
+        // One brand blue across the site: blue-600 (used for most links, icons and
+        // buttons) is the Power CA blue rather than Tailwind's #2563eb, and
+        // blue-700 is its hover shade.
+        blue: {
+          600: '#155dfc',
+          700: '#0f4fd8',
+        },
         // globals.css defines the neutral surface tokens as oklch()/hex, not
         // bare HSL channels, so wrapping them in hsl() produced invalid CSS and
         // the browser dropped the declaration - outline buttons, borders and
         // popovers rendered with no surface. These pass the variable through.
-        // primary/secondary/accent/destructive still use hsl() on purpose: this
-        // project gives accent and secondary brand colours (amber, green), which
-        // would repaint every hover and badge the UI kit keys off them.
+        // primary and secondary are plain hex so the UI kit (Button, Badge,
+        // Checkbox, Switch, Tooltip...) gets real colours: wrapped in hsl() they
+        // were invalid, which left default buttons with black text and secondary
+        // buttons with no surface. Primary is the brand blue; secondary is a
+        // neutral surface with navy text. Hex (not var()) so /90-style opacity
+        // modifiers keep working.
+        // accent/destructive still use hsl() on purpose: accent is amber here,
+        // and making it valid would repaint every hover the UI kit keys off it.
         border: 'var(--border)',
         input: 'var(--input)',
         'input-background': 'var(--input)',
@@ -38,8 +50,8 @@ module.exports = {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+          DEFAULT: '#155dfc',
+          foreground: '#ffffff',
           50: '#eff6ff',
           100: '#dbeafe',
           200: '#bfdbfe',
@@ -52,8 +64,8 @@ module.exports = {
           900: '#1e3a8a',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+          DEFAULT: '#f1f5f9',
+          foreground: '#001525',
         },
         muted: {
           DEFAULT: 'var(--muted)',

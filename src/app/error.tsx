@@ -53,7 +53,7 @@ export default function Error({
             </div>
 
             {/* Title */}
-            <h1 className="mt-4 text-2xl font-bold text-gray-900">
+            <h1 className="mt-4 text-2xl font-bold text-[#001525]">
               Oops! Something went wrong
             </h1>
 

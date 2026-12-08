@@ -168,11 +168,11 @@ function ContactForm() {
   }
 
   const fieldClass =
-    'w-full h-12 rounded-lg border border-gray-200 bg-white px-4 text-sm text-[#001525] placeholder:text-gray-400 outline-none transition-all focus:border-[#306bea] focus:ring-2 focus:ring-[#306bea]/15 disabled:opacity-50'
+    'w-full h-12 rounded-lg border border-gray-200 bg-white px-4 text-sm text-[#001525] placeholder:text-gray-400 outline-none transition-all focus:border-[#155dfc] focus:ring-2 focus:ring-[#155dfc]/15 disabled:opacity-50'
   const labelClass = 'block text-[13px] font-medium text-[#001525] mb-1.5'
 
   return (
-    <div className="w-full rounded-2xl border border-gray-100 bg-gray-50 p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-24px_rgba(16,24,40,0.18)]">
+    <div className="w-full rounded-2xl border border-gray-100 bg-white p-6 sm:p-8 lg:p-10 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-24px_rgba(16,24,40,0.18)]">
       <div className="mb-6">
         <h3 className="text-lg sm:text-xl font-semibold text-[#001525] font-inter">Send us a message</h3>
         <p className="mt-1 text-sm text-gray-500">We usually reply within one working day.</p>
@@ -233,7 +233,7 @@ function ContactForm() {
             value={formData.phone}
             onChange={handlePhoneChange}
             disabled={isSubmitting}
-            className="flex gap-0 [&>input]:h-12 [&>input]:flex-1 [&>input]:rounded-r-lg [&>input]:border [&>input]:border-gray-200 [&>input]:bg-white [&>input]:px-4 [&>input]:text-sm [&>input]:text-[#001525] [&>input]:outline-none [&>input]:transition-colors [&>input]:placeholder:text-gray-400 [&>input]:focus:border-[#306bea] [&>input]:focus:ring-2 [&>input]:focus:ring-[#306bea]/15 [&>input]:disabled:opacity-50 [&>.PhoneInputCountry]:h-12 [&>.PhoneInputCountry]:rounded-l-lg [&>.PhoneInputCountry]:border [&>.PhoneInputCountry]:border-r-0 [&>.PhoneInputCountry]:border-gray-200 [&>.PhoneInputCountry]:bg-white [&>.PhoneInputCountry]:px-3 [&>.PhoneInputCountry]:flex [&>.PhoneInputCountry]:items-center [&>.PhoneInputCountry]:gap-2 [&_.PhoneInputCountryIcon]:h-5 [&_.PhoneInputCountryIcon]:w-5 [&_.PhoneInputCountryIcon]:shadow-none [&_.PhoneInputCountrySelectArrow]:opacity-50"
+            className="flex gap-0 [&>input]:h-12 [&>input]:flex-1 [&>input]:rounded-r-lg [&>input]:border [&>input]:border-gray-200 [&>input]:bg-white [&>input]:px-4 [&>input]:text-sm [&>input]:text-[#001525] [&>input]:outline-none [&>input]:transition-colors [&>input]:placeholder:text-gray-400 [&>input]:focus:border-[#155dfc] [&>input]:focus:ring-2 [&>input]:focus:ring-[#155dfc]/15 [&>input]:disabled:opacity-50 [&>.PhoneInputCountry]:h-12 [&>.PhoneInputCountry]:rounded-l-lg [&>.PhoneInputCountry]:border [&>.PhoneInputCountry]:border-r-0 [&>.PhoneInputCountry]:border-gray-200 [&>.PhoneInputCountry]:bg-white [&>.PhoneInputCountry]:px-3 [&>.PhoneInputCountry]:flex [&>.PhoneInputCountry]:items-center [&>.PhoneInputCountry]:gap-2 [&_.PhoneInputCountryIcon]:h-5 [&_.PhoneInputCountryIcon]:w-5 [&_.PhoneInputCountryIcon]:shadow-none [&_.PhoneInputCountrySelectArrow]:opacity-50"
             placeholder="+91 98765 43210"
           />
         </div>
@@ -249,7 +249,7 @@ function ContactForm() {
             required
             disabled={isSubmitting}
             rows={4}
-            className="w-full resize-none rounded-lg border border-gray-200 bg-white p-4 text-sm text-[#001525] placeholder:text-gray-400 outline-none transition-all focus:border-[#306bea] focus:ring-2 focus:ring-[#306bea]/15 disabled:opacity-50"
+            className="w-full resize-none rounded-lg border border-gray-200 bg-white p-4 text-sm text-[#001525] placeholder:text-gray-400 outline-none transition-all focus:border-[#155dfc] focus:ring-2 focus:ring-[#155dfc]/15 disabled:opacity-50"
           />
         </div>
 

@@ -22,7 +22,7 @@ export function HeroSection() {
               Trusted by 5000+ CA Professionals
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#001525] leading-tight mb-6">
               Practice Management Solution for
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-green-600"> Professionals</span>
               <span className="text-gray-700"> Chartered Accountants</span>
@@ -87,7 +87,7 @@ export function HeroSection() {
                 {/* Mock Dashboard UI */}
                 <div className="bg-white rounded-lg shadow-sm p-4 mb-4">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold text-gray-900">Client Overview</h3>
+                    <h3 className="font-semibold text-[#001525]">Client Overview</h3>
                     <span className="text-sm text-gray-500">This Month</span>
                   </div>
                   <div className="grid grid-cols-3 gap-4">
@@ -108,7 +108,7 @@ export function HeroSection() {
 
                 {/* Task List */}
                 <div className="bg-white rounded-lg shadow-sm p-4">
-                  <h4 className="font-semibold text-gray-900 mb-3">Today's Tasks</h4>
+                  <h4 className="font-semibold text-[#001525] mb-3">Today's Tasks</h4>
                   <div className="space-y-2">
                     <div className="flex items-center p-2 bg-blue-50 rounded">
                       <div className="w-2 h-2 bg-blue-600 rounded-full mr-3" />

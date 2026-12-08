@@ -244,7 +244,10 @@ function CheckoutContent() {
   const totalDiscountDisplay = totalDiscountAmount * quantity
   // Server Installation & Configuration charge - only for first purchase of an address
   // Renewals (same address purchased again) don't include this charge
-  const isRenewal = selectedAddressId ? purchasedAddressIds.includes(selectedAddressId) : false
+  // The account page's Pay Now link says renewal=1 itself, so the charge never shows
+  // while the purchased addresses are still loading.
+  const isRenewalLink = searchParams.get('renewal') === '1'
+  const isRenewal = isRenewalLink || (selectedAddressId ? purchasedAddressIds.includes(selectedAddressId) : false)
   // The 'server' plan is itself the server installation charge, so don't add it again
   const implementationCharge = !isRenewal && !isFinalSettlement && planType !== 'server' ? SERVER_INSTALLATION_CHARGE : 0
   const subtotalWithImplementation = subtotal + implementationCharge
@@ -1004,9 +1007,9 @@ function CheckoutContent() {
                   </Button>
                 </div>
               ) : selectedAddressId ? (
-                <div className="h-full">
+                <div className="h-full bg-white border-2 border-gray-200 rounded-xl p-4 sm:p-6 shadow-sm">
                   <div className="flex items-center justify-between mb-4 sm:mb-6">
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Billing Details</h2>
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#001525]">Billing Details</h2>
                     {savedAddresses.find(a => a.id === selectedAddressId)?.label && (
                       <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-500 text-white">
                         <MapPin className="w-3 h-3 mr-1" />
@@ -1138,7 +1141,7 @@ function CheckoutContent() {
               {/* Apply Coupon - not offered for the Server Installation plan */}
               {!isFinalSettlement && !isServerPlan && (
                 <div className="bg-white border-2 border-gray-200 rounded-xl p-4 sm:p-6 shadow-sm">
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#001525] mb-3 sm:mb-4 flex items-center gap-2">
                     <Tag className="w-5 h-5 text-purple-600" />
                     Apply Coupon
                   </h3>
@@ -1214,7 +1217,7 @@ function CheckoutContent() {
 
               {/* Purchase Plan */}
               <div className="bg-white border-2 border-gray-200 rounded-xl p-4 sm:p-6 shadow-sm">
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">{isServerPlan ? 'Server Installation & Configuration' : 'Subscription Plan'}</h3>
+                <h3 className="text-base sm:text-lg font-bold text-[#001525] mb-3 sm:mb-4">{isServerPlan ? 'Server Installation & Configuration' : 'Subscription Plan'}</h3>
 
                 {/* Product Info */}
                 <div className="flex items-center gap-3 sm:gap-4 mb-4">
@@ -1229,7 +1232,7 @@ function CheckoutContent() {
                     />
                   </div>
                   <div className="flex-1">
-                    <h4 className="font-semibold text-sm sm:text-base text-gray-900">
+                    <h4 className="font-semibold text-sm sm:text-base text-[#001525]">
                       {isFinalSettlement ? 'Power CA Final Settlement' : 'Power CA Software'}
                     </h4>
                     <p className="text-xs sm:text-sm text-gray-600">{productDescription}</p>
@@ -1341,7 +1344,7 @@ function CheckoutContent() {
 
               {/* Payment Method */}
               <div className="bg-white border-2 border-gray-200 rounded-xl p-4 sm:p-6 shadow-sm">
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-4">
+                <h3 className="text-base sm:text-lg font-bold text-[#001525] mb-4">
                   Payment Gateway
                 </h3>
 

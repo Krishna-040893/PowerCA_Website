@@ -144,7 +144,7 @@ export default function RegistrationsTable() {
       <div className="min-h-screen bg-gray-50 p-8">
         <div className="max-w-7xl mx-auto">
           <div className="bg-white rounded-lg shadow p-6">
-            <h1 className="text-2xl font-bold text-gray-900 mb-6">Registrations</h1>
+            <h1 className="text-2xl font-bold text-[#001525] mb-6">Registrations</h1>
             <div className="text-center py-12">
               <svg
                 className="mx-auto h-12 w-12 text-gray-400"
@@ -159,7 +159,7 @@ export default function RegistrationsTable() {
                   d="M12 6v6m0 0v6m0-6h6m-6 0H6"
                 />
               </svg>
-              <h3 className="mt-2 text-sm font-medium text-gray-900">No registrations</h3>
+              <h3 className="mt-2 text-sm font-medium text-[#001525]">No registrations</h3>
               <p className="mt-1 text-sm text-gray-500">
                 No users have registered yet. They will appear here once they sign up.
               </p>
@@ -184,7 +184,7 @@ export default function RegistrationsTable() {
           {/* Header */}
           <div className="px-6 py-4 border-b border-gray-200">
             <div className="flex items-center justify-between">
-              <h1 className="text-2xl font-bold text-gray-900">Registrations</h1>
+              <h1 className="text-2xl font-bold text-[#001525]">Registrations</h1>
               <div className="flex gap-4">
                 <span className="text-sm text-gray-500">
                   Total: {registrations.length} users

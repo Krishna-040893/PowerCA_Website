@@ -10,6 +10,7 @@ import {FacebookPixel, FacebookPixelNoscript  } from '@/components/facebook-pixe
 import { GlobalErrorBoundary } from '@/components/error-boundary'
 import { MonitoringProvider } from '@/components/monitoring-provider'
 import { BrowserCheck } from '@/components/browser-check'
+import { VisitorLeadPopup } from '@/components/visitor-lead-popup'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -98,6 +99,7 @@ export default function RootLayout({
               <ConditionalLayoutWrapper>
                 {children}
               </ConditionalLayoutWrapper>
+              <VisitorLeadPopup />
               <Toaster />
             </MonitoringProvider>
           </SessionProvider>

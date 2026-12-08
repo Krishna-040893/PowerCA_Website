@@ -80,7 +80,7 @@ export function PageHero({
             </div>
           )}
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight text-[#001525] leading-[1.2] mb-4 sm:mb-5 lg:mb-6 px-2 font-inter">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight text-[#001525] leading-[1.2] sm:leading-[1.2] md:leading-[1.2] mb-4 sm:mb-5 lg:mb-6 px-2 font-inter">
             {title}
             {accent && (
               <span className={cn('mt-3 sm:mt-4 block text-blue-600', accentClassName)}>{accent}</span>

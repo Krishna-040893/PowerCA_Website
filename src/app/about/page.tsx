@@ -194,7 +194,7 @@ export default function AboutPage() {
                 className="group h-full overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]"
               >
                 <div className="flex items-center gap-3.5 border-b border-gray-100 px-5 py-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D6FB8]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#155dfc]">
                     <department.icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
@@ -211,8 +211,8 @@ export default function AboutPage() {
                       <span
                         className={
                           member.lead
-                            ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1D91EB] text-xs font-semibold text-white'
-                            : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#1D6FB8]'
+                            ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#155dfc] text-xs font-semibold text-white'
+                            : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#155dfc]'
                         }
                       >
                         {initials(member.name)}
@@ -222,7 +222,7 @@ export default function AboutPage() {
                         <p className="flex items-center gap-1.5 text-xs sm:text-sm text-gray-500">
                           <span className="truncate">{member.role}</span>
                           {member.lead && (
-                            <span className="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#1D6FB8]">
+                            <span className="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#155dfc]">
                               Lead
                             </span>
                           )}
