@@ -38,6 +38,7 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import Link from 'next/link'
 import ProfilePhotoUpload from '@/components/profile-photo-upload'
+import ChangePasswordForm from '@/components/account/change-password-form'
 import { PageErrorBoundary } from '@/components/error-boundary'
 import { receiptFileName } from '@/lib/receipt-file-name'
 
@@ -1343,6 +1344,11 @@ function AccountPageContent() {
                     </div>
                     <p className="text-xs text-gray-400">For account and support contact</p>
                   </div>
+                </div>
+
+                {/* Change password */}
+                <div className="-mx-5 sm:-mx-7 mt-6 sm:mt-8 border-t border-gray-200 px-5 sm:px-7 pt-6 sm:pt-7">
+                  <ChangePasswordForm />
                 </div>
 
                 {/* Pricing Agreement Section - affiliate register form style */}
