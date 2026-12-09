@@ -38,6 +38,7 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import Link from 'next/link'
 import ProfilePhotoUpload from '@/components/profile-photo-upload'
+import ChangePasswordForm from '@/components/account/change-password-form'
 import { PageErrorBoundary } from '@/components/error-boundary'
 import { receiptFileName } from '@/lib/receipt-file-name'
 
@@ -1345,6 +1346,11 @@ function AccountPageContent() {
                   </div>
                 </div>
 
+                {/* Change password */}
+                <div className="-mx-5 sm:-mx-7 mt-6 sm:mt-8 border-t border-gray-200 px-5 sm:px-7 pt-6 sm:pt-7">
+                  <ChangePasswordForm />
+                </div>
+
                 {/* Pricing Agreement Section - affiliate register form style */}
                 <div className="-mx-5 sm:-mx-7 mt-6 sm:mt-8 border-t border-gray-200">
                   <div className="px-6 pb-6 pt-8 text-center sm:px-8">
@@ -1852,7 +1858,7 @@ function AccountPageContent() {
                                                   <span className="text-gray-500 ml-1">
                                                     {addressPlanType === 'annual' && '₹1,500/user/yr'}
                                                     {addressPlanType === 'onetime' && '₹6,000/user/5yrs'}
-                                                    {addressPlanType === 'server' && '₹10 one time'}
+                                                    {addressPlanType === 'server' && '₹10,000 one time'}
                                                     {!['annual', 'onetime', 'server'].includes(addressPlanType) && '₹1,500/user/yr'}
                                                   </span>
                                                 </span>
