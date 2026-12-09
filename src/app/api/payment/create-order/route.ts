@@ -3,6 +3,7 @@ import {getServerSession  } from 'next-auth'
 import {authOptions  } from '@/lib/auth'
 import {createAdminClient  } from '@/lib/supabase/admin'
 import {logger  } from '@/lib/logger'
+import { hasPaidServerInstallation } from '@/lib/server-installation'
 import {createErrorResponse, ErrorType, handleConfigurationError, isServiceConfigured  } from '@/lib/error-handler'
 import Razorpay from 'razorpay'
 
@@ -85,6 +86,18 @@ export async function POST(req: NextRequest) {
         { success: false, error: 'Invalid payment amount' },
         { status: 400 }
       )
+    }
+
+    // The Server Installation & Configuration can be bought only once per client -
+    // alone (server plan) or bundled with their first plan purchase
+    if (planType === 'server' && session.user.id) {
+      const alreadyPaid = await hasPaidServerInstallation(createAdminClient(), session.user.id)
+      if (alreadyPaid) {
+        return NextResponse.json(
+          { success: false, error: 'You have already purchased the Server Installation & Configuration. It can be bought only once.' },
+          { status: 409 }
+        )
+      }
     }
 
     logger.info('Processing payment', {

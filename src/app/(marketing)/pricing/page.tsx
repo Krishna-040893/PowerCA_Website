@@ -21,6 +21,9 @@ function PricingContent() {
   // Paid for the Server Installation & Configuration plan: the other plans' buttons
   // are disabled, since the customer pays no subscription until 31 March 2027.
   const [hasServerPlan, setHasServerPlan] = useState(false)
+  // Server installation is paid once per client - alone (server plan) or bundled with the
+  // first plan purchase. Once paid, the Server Installation card can't be bought again.
+  const [hasServerInstallation, setHasServerInstallation] = useState(false)
 
   // Enterprise inquiry modal state
   const [showEnterpriseModal, setShowEnterpriseModal] = useState(false)
@@ -45,10 +48,16 @@ function PricingContent() {
       if (session?.user) {
         try {
           setLoadingSubscription(true)
-          const [response, ordersResponse] = await Promise.all([
+          const [response, ordersResponse, purchasedResponse] = await Promise.all([
             fetch('/api/subscriptions/status'),
             fetch('/api/user/data', { cache: 'no-store' }),
+            fetch('/api/user/purchased-addresses', { cache: 'no-store' }),
           ])
+
+          if (purchasedResponse.ok) {
+            const purchased = await purchasedResponse.json()
+            setHasServerInstallation(!!purchased?.hasServerInstallation)
+          }
           const data = await response.json()
 
           if (ordersResponse.ok) {
@@ -265,14 +274,15 @@ function PricingContent() {
                   <div className="w-full mt-6">
                     <button
                       onClick={() => handleOrderClick('server', 10000)}
-                      disabled={loadingPlan === 'server'}
+                      disabled={loadingPlan === 'server' || hasServerInstallation}
+                      title={hasServerInstallation ? 'You have already purchased the Server Installation & Configuration' : undefined}
                       className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        loadingPlan === 'server'
+                        loadingPlan === 'server' || hasServerInstallation
                           ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                           : 'bg-[#155dfc] text-white hover:bg-[#0f4fd8] cursor-pointer'
                       }`}
                     >
-                      {loadingPlan === 'server' ? 'Please wait...' : 'Unlock Now'}
+                      {loadingPlan === 'server' ? 'Please wait...' : hasServerInstallation ? 'Already Purchased' : 'Unlock Now'}
                     </button>
                     {!session && (
                       <p className="text-sm text-center mt-2 text-gray-500">
