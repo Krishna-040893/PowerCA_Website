@@ -86,7 +86,7 @@ export default function AffiliateReferralDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-full flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
       </div>
     )
@@ -99,7 +99,7 @@ export default function AffiliateReferralDashboard() {
     : null
 
   return (
-    <div className="min-h-screen bg-white bg-dot-pattern py-12 px-4">
+    <div className="min-h-full bg-white bg-dot-pattern py-12 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
