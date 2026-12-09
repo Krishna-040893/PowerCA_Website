@@ -5,7 +5,7 @@ import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { CheckCircle, ArrowLeft, Download, AlertCircle, Loader2 } from 'lucide-react'
+import { Check, ArrowLeft, Download, AlertCircle, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import confetti from 'canvas-confetti'
 import { trackPurchase } from '@/components/google-analytics'
@@ -169,9 +169,24 @@ function PaymentSuccessContent() {
     })
   }
 
+  const isProblemStatus = paymentStatus === 'cancelled' || paymentStatus === 'failed' || paymentStatus === 'pending'
+
+  const userCount = receiptData?.user_info?.user_count || parseInt(searchParams.get('userCount') || '0')
+
+  const getPlanName = (planType: string | null | undefined) => {
+    switch (planType) {
+      case 'monthly': return 'Monthly Subscription'
+      case 'annual': return 'Annual Subscription'
+      case 'onetime': return '2 Year Pack'
+      case 'server': return 'Server Installation & Configuration'
+      default: return 'Power CA Implementation'
+    }
+  }
+  const planName = getPlanName(receiptData?.user_info?.plan_type || searchParams.get('planType'))
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 py-12">
-      <div className="container mx-auto px-4 max-w-4xl">
+    <div className="bg-gray-100 py-12 sm:py-20">
+      <div className="container mx-auto px-4 max-w-5xl">
         {/* Test Mode Banner */}
         {isTestMode && (
           <div className="mb-6 bg-yellow-50 border-2 border-yellow-300 rounded-lg p-4 flex items-center gap-3">
@@ -185,9 +200,8 @@ function PaymentSuccessContent() {
           </div>
         )}
 
+        {isProblemStatus ? (
         <Card className="shadow-2xl border-0 overflow-hidden">
-          {/* Show different headers based on payment status */}
-          {paymentStatus === 'cancelled' || paymentStatus === 'failed' || paymentStatus === 'pending' ? (
             <CardHeader className={`text-center border-b pb-8 ${
               paymentStatus === 'cancelled' ? 'bg-gradient-to-br from-orange-50 via-yellow-50 to-amber-50 border-orange-100' :
               paymentStatus === 'failed' ? 'bg-gradient-to-br from-red-50 via-pink-50 to-rose-50 border-red-100' :
@@ -220,25 +234,8 @@ function PaymentSuccessContent() {
                 {paymentStatus === 'pending' && 'Your payment is being verified'}
               </CardDescription>
             </CardHeader>
-          ) : (
-            <CardHeader className="text-center bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 border-b border-green-100 pb-4">
-              <div className="mx-auto mb-2 relative">
-                <div className="absolute inset-0 bg-green-400 rounded-full blur-2xl opacity-20 animate-pulse"></div>
-                <CheckCircle className="w-16 h-16 text-green-600 mx-auto relative drop-shadow-lg" strokeWidth={2} />
-              </div>
-              <CardTitle className="text-4xl font-bold text-[#001525]">
-                Payment Successfully
-              </CardTitle>
-            </CardHeader>
-          )}
 
           <CardContent className="space-y-6 pt-4">
-            {isLoading ? (
-              <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-primary-600" />
-                <span className="ml-3 text-gray-600">Loading receipt details...</span>
-              </div>
-            ) : paymentStatus === 'cancelled' || paymentStatus === 'failed' || paymentStatus === 'pending' ? (
               <div className={`rounded-lg p-6 ${
                 paymentStatus === 'cancelled' ? 'bg-orange-50 border border-orange-200' :
                 paymentStatus === 'failed' ? 'bg-red-50 border border-red-200' :
@@ -288,88 +285,29 @@ function PaymentSuccessContent() {
                   </div>
                 )}
               </div>
-            ) : receiptData ? (
-              <>
-                {/* Amount Paid */}
-                <div className="text-center py-4">
-                  <p className="text-sm text-gray-500 uppercase tracking-wider font-medium mb-1">Amount Paid</p>
-                  <p className="text-5xl font-bold text-green-700">{formatCurrency(receiptData.total)}</p>
-                  <span className="inline-flex items-center px-3 py-1 mt-3 rounded-full text-sm font-medium bg-green-100 text-green-800">
-                    ✓ Payment Confirmed
-                  </span>
-                </div>
-
-                {/* Payment Details */}
-                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
-                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Payment Details</h3>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Receipt No</span>
-                      <span className="text-sm font-semibold text-gray-900">{receiptData.invoice_number}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Date</span>
-                      <span className="text-sm font-semibold text-gray-900">{formatDate(receiptData.issued_at)}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Order ID</span>
-                      <span className="text-sm font-mono text-gray-900">{receiptData.payment.order_id}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Payment ID</span>
-                      <span className="text-sm font-mono text-gray-900">{receiptData.payment.payment_id}</span>
-                    </div>
-                    <div className="border-t border-gray-200 pt-3 flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Paid by</span>
-                      <span className="text-sm font-semibold text-gray-900">{receiptData.payment.name}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600">Email</span>
-                      <span className="text-sm text-gray-900">{receiptData.payment.email}</span>
-                    </div>
-                    {(() => {
-                      const userCountVal = receiptData.user_info?.user_count || parseInt(searchParams.get('userCount') || '0')
-                      return userCountVal > 1 ? (
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600">Users</span>
-                          <span className="text-sm font-semibold text-gray-900">{userCountVal} users</span>
-                        </div>
-                      ) : null
-                    })()}
-                    {(() => {
-                      const planTypeVal = receiptData.user_info?.plan_type || searchParams.get('planType')
-                      const getPlanName = (pt: string | null) => {
-                        switch (pt) {
-                          case 'monthly': return 'Monthly Subscription'
-                          case 'annual': return 'Annual Subscription'
-                          case 'onetime': return '2 Year Pack'
-                          case 'server': return 'Server Installation & Configuration'
-                          default: return 'Power CA Implementation'
-                        }
-                      }
-                      return (
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm text-gray-600">Plan</span>
-                          <span className="text-sm font-semibold text-gray-900">{getPlanName(planTypeVal)}</span>
-                        </div>
-                      )
-                    })()}
-                  </div>
-                </div>
-
-              </>
-            ) : (
-              <div className="bg-blue-50 rounded-lg p-6">
-                <h3 className="font-semibold text-lg mb-3">Order Confirmed</h3>
-                <p className="text-gray-600">
-                  Your payment has been successfully processed. You will receive a confirmation email with your receipt shortly.
-                </p>
-              </div>
-            )}
           </CardContent>
 
           <CardFooter className="flex flex-col sm:flex-row gap-4 bg-gradient-to-r from-gray-50 to-slate-50 border-t border-gray-100 pt-6">
-            {paymentStatus === 'cancelled' || paymentStatus === 'failed' ? (
+            {paymentStatus === 'pending' ? (
+              <>
+                <Button
+                  className="w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md hover:shadow-lg transition-all duration-200"
+                  onClick={() => window.location.reload()}
+                >
+                  <Loader2 className="mr-2 w-4 h-4 animate-spin" />
+                  Refresh Status
+                </Button>
+                <Button
+                  variant="outline"
+                  className="w-full sm:flex-1 font-semibold border-2 hover:bg-gray-50 transition-all duration-200"
+                  asChild
+                >
+                  <Link href="/contact">
+                    Contact Support
+                  </Link>
+                </Button>
+              </>
+            ) : (
               <>
                 <Button
                   className="w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md hover:shadow-lg transition-all duration-200"
@@ -397,56 +335,124 @@ function PaymentSuccessContent() {
                   Back to Dashboard
                 </Button>
               </>
-            ) : paymentStatus === 'pending' ? (
-              <>
+            )}
+          </CardFooter>
+        </Card>
+        ) : (
+        /* Successful payment: confirmation on the left, receipt summary on the right.
+           Colour roles: green = success status only, brand blue = the primary action,
+           ink (#001525) / gray = content. Type: Inter, 30/18/16/14, weights 400-600. */
+        <div className="relative rounded-[30px] bg-white p-2.5 shadow-[0_24px_60px_-20px_rgba(16,24,40,0.18)] ring-1 ring-gray-100 font-inter">
+          <div className="grid md:grid-cols-2">
+            {/* Left: confirmation + actions */}
+            <div className="flex flex-col items-center justify-center px-6 py-12 sm:px-12 sm:py-16 text-center">
+              <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100/70 shadow-[0_14px_36px_-6px_rgba(16,185,129,0.35)]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 shadow-[0_4px_12px_-2px_rgba(16,185,129,0.5)]">
+                  <Check className="h-7 w-7 text-white" strokeWidth={3} aria-hidden="true" />
+                </div>
+              </div>
+              <h1 className="mt-7 text-2xl sm:text-[30px] sm:leading-9 font-semibold tracking-tight text-[#001525]">
+                Payment Successfully
+              </h1>
+              <p className="mt-2 max-w-xs text-[15px] leading-6 text-gray-500">
+                Your payment has been successfully processed. You will receive a confirmation email with your receipt shortly.
+              </p>
+
+              {/* Same size, shape and type as the header's Book Demo button */}
+              <div className="mt-10 flex w-full max-w-[280px] flex-col items-stretch gap-3">
                 <Button
-                  className="w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md hover:shadow-lg transition-all duration-200"
-                  onClick={() => window.location.reload()}
-                >
-                  <Loader2 className="mr-2 w-4 h-4 animate-spin" />
-                  Refresh Status
-                </Button>
-                <Button
-                  variant="outline"
-                  className="w-full sm:flex-1 font-semibold border-2 hover:bg-gray-50 transition-all duration-200"
-                  asChild
-                >
-                  <Link href="/contact">
-                    Contact Support
-                  </Link>
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button
-                  className="w-full sm:flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md hover:shadow-lg transition-all duration-200"
+                  size="sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white"
                   onClick={handleDownloadReceipt}
                   disabled={isDownloading || !receiptData}
                 >
                   {isDownloading ? (
-                    <>
-                      <Loader2 className="mr-2 w-4 h-4 animate-spin" />
-                      Downloading...
-                    </>
+                    <Loader2 className="animate-spin" aria-hidden="true" />
                   ) : (
-                    <>
-                      <Download className="mr-2 w-4 h-4" />
-                      Download Receipt
-                    </>
+                    <Download aria-hidden="true" />
                   )}
+                  {isDownloading ? 'Downloading...' : 'Download Receipt'}
                 </Button>
                 <Button
+                  size="sm"
                   variant="outline"
-                  className="w-full sm:flex-1 font-semibold border-2 hover:bg-gray-50 transition-all duration-200"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525]"
                   onClick={() => router.push('/account')}
                 >
-                  <ArrowLeft className="mr-2 w-4 h-4" />
+                  <ArrowLeft aria-hidden="true" />
                   Back to Dashboard
                 </Button>
-              </>
-            )}
-          </CardFooter>
-        </Card>
+              </div>
+            </div>
+
+            {/* Right: payment summary */}
+            <div className="flex flex-col rounded-[20px] bg-gray-50 p-7 sm:p-10 shadow-[inset_0_2px_6px_rgba(16,24,40,0.06),inset_0_0_0_1px_rgba(16,24,40,0.04)]">
+              <h2 className="text-lg font-semibold text-[#001525]">Payment Details</h2>
+
+              {isLoading ? (
+                <div className="flex flex-1 items-center justify-center py-16">
+                  <Loader2 className="w-6 h-6 animate-spin text-gray-400" aria-hidden="true" />
+                  <span className="ml-3 text-sm text-gray-500">Loading receipt details...</span>
+                </div>
+              ) : receiptData ? (
+                <>
+                  <dl className="mt-6 space-y-5">
+                    <div>
+                      <dt className="text-sm text-gray-500">Paid by</dt>
+                      <dd className="mt-1 text-base font-medium text-[#001525]">{receiptData.payment.name}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm text-gray-500">Plan</dt>
+                      <dd className="mt-1 text-base font-medium text-[#001525]">{planName}</dd>
+                    </div>
+                  </dl>
+
+                  <dl className="mt-7 divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white px-5">
+                    {[
+                      { label: 'Receipt No', value: receiptData.invoice_number },
+                      { label: 'Date', value: formatDate(receiptData.issued_at) },
+                      { label: 'Order ID', value: receiptData.payment.order_id, mono: true },
+                      { label: 'Payment ID', value: receiptData.payment.payment_id, mono: true },
+                    ].map((row) => (
+                      <div key={row.label} className="flex items-center justify-between gap-4 py-3.5">
+                        <dt className="shrink-0 text-sm text-gray-500">{row.label}</dt>
+                        <dd className={`text-right break-all ${row.mono ? 'font-mono text-[13px] text-gray-700' : 'text-sm sm:text-[15px] font-medium text-[#001525] tabular-nums'}`}>
+                          {row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <dl className="mt-3 divide-y divide-gray-200 px-5">
+                    <div className="flex items-center justify-between gap-4 py-3.5">
+                      <dt className="shrink-0 text-sm text-gray-500">Email</dt>
+                      <dd className="text-sm sm:text-[15px] text-[#001525] text-right break-all">{receiptData.payment.email}</dd>
+                    </div>
+                    {userCount > 1 && (
+                      <div className="flex items-center justify-between gap-4 py-3.5">
+                        <dt className="shrink-0 text-sm text-gray-500">Users</dt>
+                        <dd className="text-sm sm:text-[15px] font-medium text-[#001525] tabular-nums">{userCount} users</dd>
+                      </div>
+                    )}
+                  </dl>
+
+                  <div className="mt-auto flex items-end justify-between gap-4 border-t border-gray-200 pt-6">
+                    <p className="text-sm font-medium text-gray-500">Amount Paid</p>
+                    <p className="text-4xl font-semibold tracking-tight text-[#001525] tabular-nums">{formatCurrency(receiptData.total)}</p>
+                  </div>
+                </>
+              ) : (
+                <div className="mt-6">
+                  <h3 className="text-base font-semibold text-[#001525]">Order Confirmed</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">
+                    Your payment has been successfully processed. You will receive a confirmation email with your receipt shortly.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        )}
       </div>
     </div>
   )

@@ -4,7 +4,8 @@ import {useState, useEffect, useCallback  } from 'react'
 import Image from 'next/image'
 import {useRouter  } from 'next/navigation'
 import {useSession, signOut  } from 'next-auth/react'
-import {Building2, User, Save, AlertCircle, Check, Clock, XCircle, LogOut, ChevronLeft, ChevronRight  } from 'lucide-react'
+import {Building2, User, Save, AlertCircle, Check, Clock, XCircle, LogOut, ChevronLeft, ChevronRight, Share2, FileText, Users  } from 'lucide-react'
+import { AccountSidebar } from '@/components/account/account-sidebar'
 import {Alert, AlertDescription  } from '@/components/ui/alert'
 import {toast  } from 'sonner'
 import {Button  } from '@/components/ui/button'
@@ -321,7 +322,7 @@ export default function AffiliateAccountPage() {
 
   if (status === 'loading') {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-full flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
       </div>
     )
@@ -334,7 +335,7 @@ export default function AffiliateAccountPage() {
 
   if (error && !checkingApproval && approvalStatus === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="min-h-full flex items-center justify-center p-4">
         <div className="max-w-md">
           <Alert className="mb-4 bg-red-50 border-red-200">
             <AlertCircle className="h-4 w-4 text-red-600" />
@@ -358,7 +359,7 @@ export default function AffiliateAccountPage() {
   // Show pending/rejected status page
   if (checkingApproval) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-full flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto"></div>
           <p className="mt-4 text-gray-600">Checking approval status...</p>
@@ -369,7 +370,7 @@ export default function AffiliateAccountPage() {
 
   if (approvalStatus === 'pending') {
     return (
-      <div className="min-h-screen bg-amber-50/50">
+      <div className="min-h-full bg-amber-50/50">
         {/* Profile hero - same card language as the client account page */}
         <section className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
           <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
@@ -492,7 +493,7 @@ export default function AffiliateAccountPage() {
 
   if (approvalStatus === 'rejected') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-red-50 to-pink-100">
+      <div className="min-h-full bg-gradient-to-br from-red-50 to-pink-100">
         {/* Top Navigation Bar for Rejected Status */}
         <div className="bg-white border-b shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -568,27 +569,39 @@ export default function AffiliateAccountPage() {
   }
 
   return (
-    <div className="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div className="h-full bg-gray-50">
+      <div className="grid h-full w-full gap-0 grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-1 lg:grid-cols-[248px_minmax(0,1fr)]">
+        {/* Sidebar navigation - shared with the client account */}
+        <AccountSidebar
+          sectionLabel="Affiliate"
+          items={[
+            { href: '/affiliate/referral', label: 'My Referrals', icon: Share2, active: true },
+            { href: '/affiliate/profile', label: 'Profile', icon: User },
+            { href: '/affiliate/profile?tab=agreement', label: 'Agreement', icon: FileText },
+            { href: '/affiliate/profile?tab=clients', label: 'Clients', icon: Users },
+          ]}
+        />
+
       {/* Main Content */}
-      <div className="affiliate-1400-container max-w-[1400px] mx-auto py-3 sm:py-4 lg:py-6 px-3 sm:px-4 lg:px-8">
-        {/* Header Section - Highlighted Background */}
-        <div className="mb-4 sm:mb-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg p-4 sm:p-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div className="min-w-0 min-h-0 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        {/* Page header card */}
+        <div className="mb-4 sm:mb-6 rounded-2xl border border-gray-200 bg-white px-5 py-5 shadow-sm sm:px-7">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">Affiliate Referral</h1>
-              <p className="text-purple-100 text-xs sm:text-sm">Manage your referrals and track your earnings</p>
+              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#001525]">My Referrals</h1>
+              <p className="mt-1 text-sm text-gray-500">Manage your referrals and track your earnings</p>
             </div>
-            <div className="flex items-center bg-white/20 rounded-lg px-3 py-2">
-              <span className="text-xs text-purple-100 font-medium mr-2">Affiliate ID:</span>
-              <span className="text-sm font-bold text-white tracking-wide">{affiliateId}</span>
+            <div className="inline-flex items-center gap-2 self-start rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 sm:self-auto">
+              <span className="text-xs font-medium text-gray-500">Affiliate ID</span>
+              <span className="font-mono text-sm font-semibold text-[#001525]">{affiliateId}</span>
             </div>
           </div>
 
           {/* Show referrer information if this affiliate was referred by another affiliate */}
           {referredBy && (
-            <div className="mt-3 pt-3 border-t border-white/20">
-              <p className="text-xs text-purple-100">
-                <span className="font-medium text-white">Referred by:</span> {referredBy.name} ({referredBy.affiliateId})
+            <div className="mt-4 border-t border-gray-100 pt-3">
+              <p className="text-sm text-gray-500">
+                <span className="font-medium text-[#001525]">Referred by:</span> {referredBy.name} ({referredBy.affiliateId})
               </p>
             </div>
           )}
@@ -962,6 +975,7 @@ export default function AffiliateAccountPage() {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   )

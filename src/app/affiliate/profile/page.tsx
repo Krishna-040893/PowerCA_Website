@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsContent } from '@/components/ui/tabs'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -20,7 +20,6 @@ import {
   Briefcase,
   Target,
   TrendingUp,
-  CreditCard,
   FileText,
   Loader2,
   Edit2,
@@ -35,8 +34,13 @@ import {
   Users,
   Clock,
   ChevronDown,
+  Share2,
+  KeyRound,
 } from 'lucide-react'
 import ProfilePhotoUpload from '@/components/profile-photo-upload'
+import { AccountSidebar } from '@/components/account/account-sidebar'
+import ChangePasswordForm from '@/components/account/change-password-form'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { getProfilePhotoUrl } from '@/lib/image-upload'
 import { useRef } from 'react'
 
@@ -93,6 +97,13 @@ export default function AffiliateProfilePage() {
   const [affiliateData, setAffiliateData] = useState<AffiliateData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('profile')
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
+
+  // Open a specific tab when linked from the sidebar on other pages (?tab=agreement / ?tab=clients)
+  useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab')
+    if (tab && ['profile', 'agreement', 'clients'].includes(tab)) setActiveTab(tab)
+  }, [])
   const [isEditingProfile, setIsEditingProfile] = useState(false)
   const [isEditingAffiliate, setIsEditingAffiliate] = useState(false)
   const [isEditingPayment, setIsEditingPayment] = useState(false)
@@ -340,7 +351,7 @@ export default function AffiliateProfilePage() {
 
   if (status === 'loading' || isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-full flex items-center justify-center bg-white">
         <div className="text-center">
           <Loader2 className="animate-spin h-12 w-12 text-[#001525] mx-auto mb-4" />
           <p className="text-gray-600">Loading your affiliate account...</p>
@@ -371,98 +382,109 @@ export default function AffiliateProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-white bg-dot-pattern">
-      {/* Profile hero - contained card with rounded cover, as on the client profile */}
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 max-w-6xl">
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-          {/* Cover image */}
-          <div className="relative h-24 sm:h-32 w-full">
-            <Image
-              src="/images/hero-mosaic-bg.jpg"
-              alt=""
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1152px) 100vw, 1152px"
-            />
-          </div>
+    <div className="h-full bg-gray-50">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        orientation="vertical"
+        className="grid h-full w-full gap-0 grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-1 lg:grid-cols-[248px_minmax(0,1fr)]"
+      >
+        {/* Sidebar navigation - shared with the client account */}
+        <AccountSidebar
+          sectionLabel="Affiliate"
+          items={[
+            { href: '/affiliate/referral', label: 'My Referrals', icon: Share2 },
+            { tab: 'profile', label: 'Profile', icon: User },
+            { tab: 'agreement', label: 'Agreement', icon: FileText },
+            { tab: 'clients', label: 'Clients', icon: Users },
+          ]}
+        />
 
-          <div className="px-5 sm:px-7 pb-5">
-            {/* Avatar overlapping the cover, name and email beside it */}
-            <div className="-mt-12 sm:-mt-14 flex items-end gap-4">
-              <div className="flex min-w-0 items-end gap-5 sm:gap-6">
-                <ProfilePhotoUpload
-                  currentPhotoUrl={currentProfilePhotoUrl}
-                  onPhotoUpdate={handleProfilePhotoUpdate}
-                  onPhotoDelete={handleProfilePhotoDelete}
-                  size="md"
-                  editable={true}
-                  compact
-                />
+        <div className="min-w-0 min-h-0 overflow-y-auto space-y-5 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          {/* Profile card: cover, avatar, identity and stats - as on the client account */}
+          <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div className="relative h-24 sm:h-28 w-full bg-[linear-gradient(115deg,#dbe8ff_0%,#eef1ff_30%,#fde4d0_68%,#f9c9a3_100%)]">
+              <Image
+                src="/images/hero-mosaic-bg.jpg"
+                alt=""
+                fill
+                priority
+                className="object-cover opacity-25 mix-blend-multiply"
+                sizes="(max-width: 1280px) 100vw, 1060px"
+              />
+            </div>
 
-                <div className="min-w-0 translate-y-5 sm:translate-y-7">
-                  <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#001525] truncate">
-                    {affiliateData.full_name}
+            <div className="px-5 sm:px-8 pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                <div className="-mt-12 sm:-mt-14 shrink-0">
+                  <ProfilePhotoUpload
+                    currentPhotoUrl={currentProfilePhotoUrl}
+                    onPhotoUpdate={handleProfilePhotoUpdate}
+                    onPhotoDelete={handleProfilePhotoDelete}
+                    size="md"
+                    editable={true}
+                    compact
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1 sm:pt-3">
+                  <h1 className="flex items-center gap-1.5 text-xl sm:text-2xl font-semibold tracking-tight text-[#001525]">
+                    <span className="truncate">{affiliateData.full_name}</span>
+                    {affiliateData.status === 'approved' && (
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#155dfc]" aria-label="Approved" />
+                    )}
                   </h1>
-                  <p className="mt-1 truncate text-sm text-gray-400">{affiliateData.email}</p>
+                  {affiliateData.company_name && (
+                    <p className="mt-0.5 truncate text-sm font-medium text-gray-600">{affiliateData.company_name}</p>
+                  )}
+                </div>
+
+                <div className="shrink-0 sm:pt-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPasswordDialogOpen(true)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525]"
+                  >
+                    <KeyRound className="h-4 w-4" aria-hidden="true" />
+                    Change password
+                  </Button>
                 </div>
               </div>
-            </div>
 
-            {/* Stat row - hairline separators, no boxes */}
-            <div className="mt-9 sm:mt-11 grid grid-cols-2 sm:grid-cols-4 gap-y-3">
-              <div className="pr-4 sm:border-r sm:border-gray-200">
-                <p className="text-xs text-gray-400">Status</p>
-                <div className="mt-1">{getStatusBadge(affiliateData.status)}</div>
-              </div>
-              <div className="pl-4 sm:pl-5 pr-4 sm:border-r sm:border-gray-200">
-                <p className="text-xs text-gray-400">Referral code</p>
-                <p className="mt-1 truncate font-mono text-lg font-medium text-gray-900">
-                  {affiliateData.referral_code || '—'}
-                </p>
-              </div>
-              <div className="pr-4 sm:pl-5 sm:border-r sm:border-gray-200">
-                <p className="text-xs text-gray-400">City</p>
-                <p className="mt-1 truncate text-lg font-medium text-gray-900">{affiliateData.city || '—'}</p>
-              </div>
-              <div className="pl-4 sm:pl-5">
-                <p className="text-xs text-gray-400">Phone</p>
-                <p className="mt-1 truncate text-lg font-medium text-gray-900">{affiliateData.phone || '—'}</p>
-              </div>
+              <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
+                <DialogContent className="sm:max-w-[480px] gap-6 rounded-3xl p-7 sm:p-8">
+                  <DialogHeader>
+                    <DialogTitle className="text-lg font-semibold text-[#001525]">Change password</DialogTitle>
+                    <DialogDescription className="text-sm text-gray-500">
+                      Enter your current password, then choose a new one.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <ChangePasswordForm onDone={() => setPasswordDialogOpen(false)} />
+                </DialogContent>
+              </Dialog>
+
+              {/* Stats - centred value over label, hairline dividers (same as the client account) */}
+              <dl className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 border-t border-gray-100 pt-4">
+                {[
+                  { label: 'Status', value: affiliateData.status ? affiliateData.status.charAt(0).toUpperCase() + affiliateData.status.slice(1) : '—' },
+                  { label: 'Referral code', value: affiliateData.referral_code || '—' },
+                  { label: 'City', value: affiliateData.city || '—' },
+                  { label: 'Mobile', value: affiliateData.phone || '—' },
+                  { label: 'Email', value: affiliateData.email || '—' },
+                ].map((stat, i) => (
+                  <div
+                    key={stat.label}
+                    className={`flex min-w-0 flex-col-reverse items-center px-3 text-center ${i > 0 ? 'lg:border-l lg:border-gray-200' : ''}`}
+                  >
+                    <dt className="mt-0.5 text-sm text-gray-500">{stat.label}</dt>
+                    <dd title={stat.value} className="truncate max-w-full text-base font-semibold text-[#001525] tabular-nums">{stat.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-          </div>
-        </div>
-      </section>
-      {/* Main Content */}
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 max-w-6xl">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
-          {/* Individual Spaced Tabs - responsive */}
-          <TabsList className="flex w-full gap-1 h-auto overflow-x-auto rounded-2xl border border-gray-200 bg-white p-1.5 shadow-sm justify-start">
-            <TabsTrigger
-              value="profile"
-              className="flex-1 sm:flex-none shrink-0 justify-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-900 data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm"
-            >
-              <User className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
-              <span className="hidden sm:inline">Profile</span>
-              <span className="sm:hidden">Profile</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="agreement"
-              className="flex-1 sm:flex-none shrink-0 justify-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-900 data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm"
-            >
-              <FileText className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
-              <span className="hidden sm:inline">Agreement</span>
-              <span className="sm:hidden">Agreement</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="clients"
-              className="flex-1 sm:flex-none shrink-0 justify-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-900 data-[state=active]:bg-gray-900 data-[state=active]:text-white data-[state=active]:shadow-sm"
-            >
-              <Users className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
-              <span className="hidden sm:inline">Clients</span>
-              <span className="sm:hidden">Clients</span>
-            </TabsTrigger>
-          </TabsList>
+          </section>
 
           {/* Profile Information Tab */}
           <TabsContent value="profile">
@@ -473,33 +495,32 @@ export default function AffiliateProfilePage() {
                   {/* Profile Information Accordion */}
                   <AccordionItem value="profile-info" className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
                     <div className="border-b border-gray-200 bg-white px-5 sm:px-7">
-                      <AccordionTrigger className="hover:no-underline py-3 sm:py-4">
+                      <AccordionTrigger className="hover:no-underline py-4 sm:py-5">
                         <div>
-                          <div className="flex items-center gap-2 text-base sm:text-lg font-semibold text-gray-900">
-                            <User className="h-4 w-4 text-gray-400" />
+                          <div className="text-left text-base sm:text-lg font-semibold text-[#001525]">
                             Profile Information
                           </div>
                           <p className="text-sm text-gray-500 mt-0.5">Your personal and business details</p>
                         </div>
                       </AccordionTrigger>
                     </div>
-                    <AccordionContent className="px-5 sm:px-7 pt-5">
+                    <AccordionContent className="bg-gray-50/60 px-5 sm:px-7 pt-5 sm:pt-6 pb-6 sm:pb-7">
                       {!isEditingProfile && (
                         <div className="flex justify-end mb-3">
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={handleEditProfile}
-                            className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors border border-gray-300 bg-white text-[#001525] hover:bg-gray-50 hover:text-[#001525]"
+                            className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525]"
                           >
-                            <Edit2 className="h-4 w-4 mr-2" />
+                            <Edit2 className="h-4 w-4" />
                             Edit
                           </Button>
                         </div>
                       )}
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">Full Name</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Full Name</Label>
                           <div className="relative">
                             <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -511,14 +532,14 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">Email Address</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Email Address</Label>
                           <div className="relative">
                             <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                            <Input value={affiliateData.email} disabled className="pl-10 bg-gray-50 border-gray-200" />
+                            <Input value={affiliateData.email} disabled className="h-12 md:h-12 pl-10 rounded-xl border-gray-200 bg-gray-50 text-sm text-gray-500 focus-visible:ring-0" />
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">Phone Number</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Phone Number</Label>
                           <div className="relative">
                             <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -530,7 +551,7 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">City</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">City</Label>
                           <div className="relative">
                             <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -542,7 +563,7 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">State</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">State</Label>
                           <div className="relative">
                             <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -554,18 +575,18 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">Business Type</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Business Type</Label>
                           <div className="relative">
                             <Building2 className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
                               value={affiliateData.business_type ? affiliateData.business_type.charAt(0).toUpperCase() + affiliateData.business_type.slice(1) : 'Individual'}
                               disabled
-                              className="pl-10 bg-gray-50 border-gray-200 capitalize"
+                              className="h-12 md:h-12 pl-10 rounded-xl border-gray-200 bg-gray-50 text-sm text-gray-500 capitalize focus-visible:ring-0"
                             />
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">Company Name</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Company Name</Label>
                           <div className="relative">
                             <Building2 className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -577,7 +598,7 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">Designation</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Designation</Label>
                           <div className="relative">
                             <Briefcase className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -589,7 +610,7 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <Label className="text-[13px] font-medium text-[#001525]">Experience</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Experience</Label>
                           <div className="relative">
                             <TrendingUp className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -604,11 +625,11 @@ export default function AffiliateProfilePage() {
 
                       {isEditingProfile && (
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-4 sm:pt-6 border-t mt-4 sm:mt-6">
-                          <Button variant="outline" size="sm" onClick={handleCancelEdit} disabled={isSaving} className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors border border-gray-300 bg-white text-[#001525] hover:bg-gray-50 hover:text-[#001525]">
-                            <X className="h-4 w-4 mr-2" /> Cancel
+                          <Button variant="outline" size="sm" onClick={handleCancelEdit} disabled={isSaving} className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525]">
+                            <X className="h-4 w-4" /> Cancel
                           </Button>
-                          <Button size="sm" onClick={handleSave} disabled={isSaving} className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors bg-[#001525] text-white hover:bg-[#00223a] disabled:bg-gray-200 disabled:text-gray-400">
-                            {isSaving ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Saving...</> : <><Save className="h-4 w-4 mr-2" /> Save Changes</>}
+                          <Button size="sm" onClick={handleSave} disabled={isSaving} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none">
+                            {isSaving ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving...</> : <><Save className="h-4 w-4" /> Save Changes</>}
                           </Button>
                         </div>
                       )}
@@ -618,28 +639,27 @@ export default function AffiliateProfilePage() {
                   {/* Affiliate Details Accordion */}
                   <AccordionItem value="affiliate-details" className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
                     <div className="border-b border-gray-200 bg-white px-5 sm:px-7">
-                      <AccordionTrigger className="hover:no-underline py-3 sm:py-4">
+                      <AccordionTrigger className="hover:no-underline py-4 sm:py-5">
                         <div>
-                          <div className="flex items-center gap-2 text-base sm:text-lg font-semibold text-gray-900">
-                            <Shield className="h-4 w-4 text-gray-400" />
+                          <div className="text-left text-base sm:text-lg font-semibold text-[#001525]">
                             Affiliate Details
                           </div>
                           <p className="text-sm text-gray-500 mt-0.5">Your affiliate marketing strategy and goals</p>
                         </div>
                       </AccordionTrigger>
                     </div>
-                    <AccordionContent className="px-5 sm:px-7 pt-5">
+                    <AccordionContent className="bg-gray-50/60 px-5 sm:px-7 pt-5 sm:pt-6 pb-6 sm:pb-7">
                       <div className="space-y-4 sm:space-y-6">
                         {/* Status and code share the row with the Edit button */}
                         <div className="flex flex-wrap items-start justify-between gap-4 sm:gap-6 pb-4 sm:pb-6 border-b">
                           <div className="grid flex-1 grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                             <div className="space-y-2">
-                              <Label className="text-[13px] font-medium text-[#001525]">Affiliate Status</Label>
+                              <Label className="text-[15px] font-medium text-[#001525]">Affiliate Status</Label>
                               <div>{getStatusBadge(affiliateData.status)}</div>
                             </div>
                             {affiliateData.referral_code && (
                               <div className="space-y-2">
-                                <Label className="text-[13px] font-medium text-[#001525]">Referral Code</Label>
+                                <Label className="text-[15px] font-medium text-[#001525]">Referral Code</Label>
                                 <div className="text-lg text-[#001525] font-mono font-bold">{affiliateData.referral_code}</div>
                               </div>
                             )}
@@ -649,16 +669,16 @@ export default function AffiliateProfilePage() {
                               variant="outline"
                               size="sm"
                               onClick={handleEditAffiliate}
-                              className="h-12 md:h-12 w-auto shrink-0 rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors border border-gray-300 bg-white text-[#001525] hover:bg-gray-50 hover:text-[#001525]"
+                              className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525] shrink-0"
                             >
-                              <Edit2 className="h-4 w-4 mr-2" />
+                              <Edit2 className="h-4 w-4" />
                               Edit
                             </Button>
                           )}
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                           <div className="space-y-2">
-                            <Label className="text-[13px] font-medium text-[#001525]">Promotion Method</Label>
+                            <Label className="text-[15px] font-medium text-[#001525]">Promotion Method</Label>
                             <div className="relative">
                               <Target className="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4" />
                               <textarea
@@ -671,7 +691,7 @@ export default function AffiliateProfilePage() {
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[13px] font-medium text-[#001525]">Target Audience</Label>
+                            <Label className="text-[15px] font-medium text-[#001525]">Target Audience</Label>
                             <div className="relative">
                               <User className="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4" />
                               <textarea
@@ -684,7 +704,7 @@ export default function AffiliateProfilePage() {
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[13px] font-medium text-[#001525]">Expected Monthly Referrals</Label>
+                            <Label className="text-[15px] font-medium text-[#001525]">Expected Monthly Referrals</Label>
                             <div className="relative">
                               <TrendingUp className="absolute left-3.5 top-3.5 text-gray-400 w-4 h-4" />
                               <textarea
@@ -701,11 +721,11 @@ export default function AffiliateProfilePage() {
 
                       {isEditingAffiliate && (
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-4 sm:pt-6 border-t mt-4 sm:mt-6">
-                          <Button variant="outline" size="sm" onClick={handleCancelEdit} disabled={isSaving} className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors border border-gray-300 bg-white text-[#001525] hover:bg-gray-50 hover:text-[#001525]">
-                            <X className="h-4 w-4 mr-2" /> Cancel
+                          <Button variant="outline" size="sm" onClick={handleCancelEdit} disabled={isSaving} className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525]">
+                            <X className="h-4 w-4" /> Cancel
                           </Button>
-                          <Button size="sm" onClick={handleSave} disabled={isSaving} className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors bg-[#001525] text-white hover:bg-[#00223a] disabled:bg-gray-200 disabled:text-gray-400">
-                            {isSaving ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Saving...</> : <><Save className="h-4 w-4 mr-2" /> Save Changes</>}
+                          <Button size="sm" onClick={handleSave} disabled={isSaving} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none">
+                            {isSaving ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving...</> : <><Save className="h-4 w-4" /> Save Changes</>}
                           </Button>
                         </div>
                       )}
@@ -715,33 +735,32 @@ export default function AffiliateProfilePage() {
                   {/* Payment Information Accordion */}
                   <AccordionItem value="payment-info" className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
                     <div className="border-b border-gray-200 bg-white px-5 sm:px-7">
-                      <AccordionTrigger className="hover:no-underline py-3 sm:py-4">
+                      <AccordionTrigger className="hover:no-underline py-4 sm:py-5">
                         <div>
-                          <div className="flex items-center gap-2 text-base sm:text-lg font-semibold text-gray-900">
-                            <CreditCard className="h-4 w-4 text-gray-400" />
+                          <div className="text-left text-base sm:text-lg font-semibold text-[#001525]">
                             Payment Information
                           </div>
                           <p className="text-sm text-gray-500 mt-0.5">Your bank and tax details for commission payments</p>
                         </div>
                       </AccordionTrigger>
                     </div>
-                    <AccordionContent className="px-5 sm:px-7 pt-5">
+                    <AccordionContent className="bg-gray-50/60 px-5 sm:px-7 pt-5 sm:pt-6 pb-6 sm:pb-7">
                       {!isEditingPayment && (
                         <div className="flex justify-end mb-3">
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={handleEditPayment}
-                            className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors border border-gray-300 bg-white text-[#001525] hover:bg-gray-50 hover:text-[#001525]"
+                            className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525]"
                           >
-                            <Edit2 className="h-4 w-4 mr-2" />
+                            <Edit2 className="h-4 w-4" />
                             Edit
                           </Button>
                         </div>
                       )}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                         <div className="space-y-2">
-                          <Label className="text-[13px] font-medium text-[#001525]">Bank Account Number</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">Bank Account Number</Label>
                           <div className="relative">
                             <Landmark className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -754,7 +773,7 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-[13px] font-medium text-[#001525]">IFSC Code</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">IFSC Code</Label>
                           <div className="relative">
                             <IndianRupee className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -767,7 +786,7 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-[13px] font-medium text-[#001525]">PAN Number</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">PAN Number</Label>
                           <div className="relative">
                             <FileText className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -780,7 +799,7 @@ export default function AffiliateProfilePage() {
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <Label className="text-[13px] font-medium text-[#001525]">GST Number (Optional)</Label>
+                          <Label className="text-[15px] font-medium text-[#001525]">GST Number (Optional)</Label>
                           <div className="relative">
                             <FileText className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                             <Input
@@ -804,11 +823,11 @@ export default function AffiliateProfilePage() {
 
                       {isEditingPayment && (
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-4 sm:pt-6 border-t mt-4 sm:mt-6">
-                          <Button variant="outline" size="sm" onClick={handleCancelEdit} disabled={isSaving} className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors border border-gray-300 bg-white text-[#001525] hover:bg-gray-50 hover:text-[#001525]">
-                            <X className="h-4 w-4 mr-2" /> Cancel
+                          <Button variant="outline" size="sm" onClick={handleCancelEdit} disabled={isSaving} className="inline-flex items-center justify-center gap-2 rounded-full border-gray-200 bg-white hover:bg-gray-50 px-6 py-5 text-sm font-medium text-[#001525] shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors duration-200 hover:text-[#001525]">
+                            <X className="h-4 w-4" /> Cancel
                           </Button>
-                          <Button size="sm" onClick={handleSave} disabled={isSaving} className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors bg-[#001525] text-white hover:bg-[#00223a] disabled:bg-gray-200 disabled:text-gray-400">
-                            {isSaving ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Saving...</> : <><Save className="h-4 w-4 mr-2" /> Save Changes</>}
+                          <Button size="sm" onClick={handleSave} disabled={isSaving} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none">
+                            {isSaving ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving...</> : <><Save className="h-4 w-4" /> Save Changes</>}
                           </Button>
                         </div>
                       )}
@@ -825,14 +844,13 @@ export default function AffiliateProfilePage() {
             <Card className="border border-gray-200 bg-white shadow-sm rounded-2xl overflow-hidden p-0 py-0 gap-0">
               <CardHeader className="border-b border-gray-200 bg-white px-5 sm:px-7 py-4 sm:py-5">
                 <div>
-                  <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                    <Users className="h-4 w-4 text-blue-600" />
+                  <CardTitle className="text-base sm:text-lg font-semibold text-[#001525]">
                     Referred Clients
                   </CardTitle>
                   <CardDescription className="text-sm text-gray-500 mt-0.5">Clients referred through your referral code</CardDescription>
                 </div>
               </CardHeader>
-              <CardContent className="pt-4 sm:pt-6 px-4 sm:px-6">
+              <CardContent className="p-0">
                 {isLoadingClients ? (
                   <div className="flex items-center justify-center py-12">
                     <Loader2 className="w-6 h-6 animate-spin text-[#001525] mr-2" />
@@ -879,15 +897,15 @@ export default function AffiliateProfilePage() {
                       }
 
                       return (
-                        <table className="w-full text-sm">
-                          <thead className="bg-gray-50 text-xs text-gray-600 border-b">
+                        <table className="w-full text-sm [&_tr>*:first-child]:pl-5 sm:[&_tr>*:first-child]:pl-7 [&_tr>*:last-child]:pr-5 sm:[&_tr>*:last-child]:pr-7">
+                          <thead className="border-b border-gray-200 bg-gray-50/80 text-sm font-medium text-gray-500">
                             <tr>
-                              <th className="text-left px-3 py-2 font-medium">Customer Name</th>
-                              <th className="text-left px-3 py-2 font-medium hidden sm:table-cell">Firm Name</th>
-                              <th className="text-left px-3 py-2 font-medium">Plan Type</th>
-                              <th className="text-left px-3 py-2 font-medium hidden sm:table-cell">Subscription Date</th>
-                              <th className="text-left px-3 py-2 font-medium">Renewal Date</th>
-                              <th className="text-center px-3 py-2 font-medium">Status</th>
+                              <th className="text-left px-3 py-3 font-medium whitespace-nowrap">Customer Name</th>
+                              <th className="text-left px-3 py-3 font-medium whitespace-nowrap hidden sm:table-cell">Firm Name</th>
+                              <th className="text-left px-3 py-3 font-medium whitespace-nowrap">Plan Type</th>
+                              <th className="text-left px-3 py-3 font-medium whitespace-nowrap hidden sm:table-cell">Subscription Date</th>
+                              <th className="text-left px-3 py-3 font-medium whitespace-nowrap">Renewal Date</th>
+                              <th className="text-center px-3 py-3 font-medium whitespace-nowrap">Status</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-gray-100">
@@ -900,17 +918,17 @@ export default function AffiliateProfilePage() {
                                 const order = paidOrders[0] || first
                                 return (
                                   <tr key={email} className="hover:bg-gray-50/50">
-                                    <td className="px-3 py-2.5">
+                                    <td className="px-3 py-3">
                                       <p className="font-medium text-gray-900">{first.customerName}</p>
                                       <p className="text-xs text-gray-400">{email}</p>
                                     </td>
-                                    <td className="px-3 py-2.5 text-gray-600 hidden sm:table-cell">{order.firmName || '-'}</td>
-                                    <td className="px-3 py-2.5">{renderPlanBadge(order.planType)}</td>
-                                    <td className="px-3 py-2.5 text-gray-600 hidden sm:table-cell">
+                                    <td className="px-3 py-3 text-gray-600 hidden sm:table-cell">{order.firmName || '-'}</td>
+                                    <td className="px-3 py-3">{renderPlanBadge(order.planType)}</td>
+                                    <td className="px-3 py-3 text-gray-600 hidden sm:table-cell">
                                       {order.purchaseDate ? new Date(order.purchaseDate).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '-'}
                                     </td>
-                                    <td className="px-3 py-2.5">{renderRenewal(order)}</td>
-                                    <td className="px-3 py-2.5 text-center">{renderCommissionStatus(order.commissionStatus)}</td>
+                                    <td className="px-3 py-3">{renderRenewal(order)}</td>
+                                    <td className="px-3 py-3 text-center">{renderCommissionStatus(order.commissionStatus)}</td>
                                   </tr>
                                 )
                               }
@@ -931,7 +949,7 @@ export default function AffiliateProfilePage() {
                                       return next
                                     })}
                                   >
-                                    <td className="px-3 py-2.5">
+                                    <td className="px-3 py-3">
                                       <div className="flex items-center gap-1.5">
                                         <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
                                         <div>
@@ -940,13 +958,13 @@ export default function AffiliateProfilePage() {
                                         </div>
                                       </div>
                                     </td>
-                                    <td className="px-3 py-2.5 text-gray-500 text-xs hidden sm:table-cell">{paidOrders.length} firms</td>
-                                    <td className="px-3 py-2.5">
+                                    <td className="px-3 py-3 text-gray-500 text-xs hidden sm:table-cell">{paidOrders.length} firms</td>
+                                    <td className="px-3 py-3">
                                       <span className="text-xs text-gray-500">{paidOrders.length} orders</span>
                                     </td>
-                                    <td className="px-3 py-2.5 hidden sm:table-cell" />
-                                    <td className="px-3 py-2.5" />
-                                    <td className="px-3 py-2.5 text-center">
+                                    <td className="px-3 py-3 hidden sm:table-cell" />
+                                    <td className="px-3 py-3" />
+                                    <td className="px-3 py-3 text-center">
                                       <div className="flex flex-wrap justify-center gap-1">
                                         {paidCount > 0 && <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800">{paidCount} Paid</span>}
                                         {processingCount > 0 && <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-blue-100 text-blue-800">{processingCount} Processing</span>}
@@ -956,7 +974,7 @@ export default function AffiliateProfilePage() {
                                   </tr>
                                   {isExpanded && paidOrders.map((order, idx) => (
                                     <tr key={`${email}-${idx}`} className="bg-gray-50/60">
-                                      <td className="pl-10 pr-3 py-2 text-xs text-gray-500">{idx + 1}.</td>
+                                      <td className="px-3 py-2 text-xs text-gray-500"><span className="pl-6">{idx + 1}.</span></td>
                                       <td className="px-3 py-2 text-gray-700 text-xs hidden sm:table-cell">{order.firmName || '-'}</td>
                                       <td className="px-3 py-2">{renderPlanBadge(order.planType)}</td>
                                       <td className="px-3 py-2 text-gray-600 text-xs hidden sm:table-cell">
@@ -984,14 +1002,13 @@ export default function AffiliateProfilePage() {
             <Card className="border border-gray-200 bg-white shadow-sm rounded-2xl overflow-hidden p-0 py-0 gap-0">
               <CardHeader className="border-b border-gray-200 bg-white px-5 sm:px-7 py-4 sm:py-5">
                 <div>
-                  <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                    <FileText className="h-4 w-4 text-blue-600" />
+                  <CardTitle className="text-base sm:text-lg font-semibold text-[#001525]">
                     Affiliate Agreement
                   </CardTitle>
                   <CardDescription className="text-sm text-gray-500 mt-0.5">Download, Sign and Upload your Affiliate Agreement Document</CardDescription>
                 </div>
               </CardHeader>
-              <CardContent className="pt-4 sm:pt-6 px-4 sm:px-6">
+              <CardContent className="bg-gray-50/60 px-5 sm:px-7 pt-6 sm:pt-8 pb-6 sm:pb-8">
                 {(() => {
                   const downloaded = !!agreementStatus?.hasDownloaded
                   const uploaded = !!agreementStatus?.hasUploaded
@@ -1089,14 +1106,15 @@ export default function AffiliateProfilePage() {
                         <div className="text-center pb-6 sm:pb-8">
                           <p className="text-sm text-gray-600 mb-4">Click the link to download the agreement</p>
                           <Button
+                            size="sm"
                             onClick={handleAgreementDownload}
                             disabled={isDownloading}
-                            className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors bg-[#001525] text-white hover:bg-[#00223a] disabled:bg-gray-200 disabled:text-gray-400"
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none"
                           >
                             {isDownloading ? (
-                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                              <Loader2 className="h-4 w-4 animate-spin" />
                             ) : (
-                              <Download className="w-4 h-4 mr-2" />
+                              <Download className="h-4 w-4" />
                             )}
                             Download Agreement
                           </Button>
@@ -1127,18 +1145,19 @@ export default function AffiliateProfilePage() {
                               className="hidden"
                             />
                             <Button
+                              size="sm"
                               onClick={() => agreementFileInputRef.current?.click()}
                               disabled={isUploading}
-                              className="h-12 md:h-12 rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors bg-[#001525] text-white hover:bg-[#00223a] disabled:bg-gray-200 disabled:text-gray-400 w-full mt-3"
+                              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none mt-3"
                             >
                               {isUploading ? (
                                 <>
-                                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                  <Loader2 className="h-4 w-4 animate-spin" />
                                   Uploading...
                                 </>
                               ) : (
                                 <>
-                                  <Upload className="w-4 h-4 mr-2" />
+                                  <Upload className="h-4 w-4" />
                                   Upload Signed Agreement
                                 </>
                               )}
@@ -1168,6 +1187,7 @@ export default function AffiliateProfilePage() {
                           </div>
                           <div>
                             <Button
+                              size="sm"
                               onClick={async () => {
                                 try {
                                   const response = await fetch('/api/affiliate/agreement/download-company-signed')
@@ -1188,9 +1208,9 @@ export default function AffiliateProfilePage() {
                                   alert('Failed to download agreement. Please try again.')
                                 }
                               }}
-                              className="h-12 md:h-12 w-auto rounded-full px-8 has-[>svg]:px-8 text-sm font-medium transition-colors bg-[#001525] text-white hover:bg-[#00223a] disabled:bg-gray-200 disabled:text-gray-400"
+                              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none"
                             >
-                              <Download className="w-4 h-4 mr-2" />
+                              <Download className="h-4 w-4" />
                               Download Agreement
                             </Button>
                           </div>
@@ -1202,8 +1222,8 @@ export default function AffiliateProfilePage() {
               </CardContent>
             </Card>
           </TabsContent>
-        </Tabs>
-      </main>
+        </div>
+      </Tabs>
     </div>
   )
 }
