@@ -255,7 +255,7 @@ function PricingContent() {
                 <div className="text-center">
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-2xl text-[#155dfc]">₹</span>
-                    <span className="font-bold text-4xl md:text-5xl text-[#001525]">10,000</span>
+                    <span className="font-bold text-4xl md:text-5xl text-[#001525]">10</span>
                   </div>
                   <p className="text-sm mt-3 text-gray-500">+ Applicable Taxes</p>
                 </div>
@@ -264,7 +264,7 @@ function PricingContent() {
                 {!isAffiliate && (
                   <div className="w-full mt-6">
                     <button
-                      onClick={() => handleOrderClick('server', 10000)}
+                      onClick={() => handleOrderClick('server', 10)}
                       disabled={loadingPlan === 'server'}
                       className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
                         loadingPlan === 'server'
