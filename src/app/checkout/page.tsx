@@ -216,6 +216,9 @@ function CheckoutContent() {
   const [_addressSaveSuccess, setAddressSaveSuccess] = useState(false)
   // Track purchased address IDs to determine if this is a renewal (no server installation charge)
   const [purchasedAddressIds, setPurchasedAddressIds] = useState<string[]>([])
+  // Server installation is paid once per client (server plan alone, or bundled with the first plan purchase)
+  const [hasServerInstallation, setHasServerInstallation] = useState(false)
+  const [installationStatusChecked, setInstallationStatusChecked] = useState(false)
 
   // Get states for selected country (available for future state dropdown feature)
   const _availableStates = countryStates[formData.country] || countryStates['default']
@@ -248,8 +251,11 @@ function CheckoutContent() {
   // while the purchased addresses are still loading.
   const isRenewalLink = searchParams.get('renewal') === '1'
   const isRenewal = isRenewalLink || (selectedAddressId ? purchasedAddressIds.includes(selectedAddressId) : false)
-  // The 'server' plan is itself the server installation charge, so don't add it again
-  const implementationCharge = !isRenewal && !isFinalSettlement && planType !== 'server' ? SERVER_INSTALLATION_CHARGE : 0
+  // The 'server' plan is itself the server installation charge, so don't add it again,
+  // and a client who has already paid for the server installation is never charged twice
+  const implementationCharge = !isRenewal && !isFinalSettlement && planType !== 'server' && !hasServerInstallation ? SERVER_INSTALLATION_CHARGE : 0
+  // The server plan can be bought only once per client
+  const serverPlanAlreadyBought = isServerPlan && hasServerInstallation
   const subtotalWithImplementation = subtotal + implementationCharge
   const gstRate = 0.18 // 18% GST
   const gstAmount = Math.ceil(subtotalWithImplementation * gstRate)
@@ -505,6 +511,9 @@ function CheckoutContent() {
         if (purchasedResult.success && purchasedResult.purchasedAddressIds) {
           setPurchasedAddressIds(purchasedResult.purchasedAddressIds)
         }
+        if (purchasedResult.success) {
+          setHasServerInstallation(!!purchasedResult.hasServerInstallation)
+        }
       }
     } catch (error) {
       if (process.env.NODE_ENV === 'development') {
@@ -512,6 +521,7 @@ function CheckoutContent() {
       }
     } finally {
       setLoadingAddresses(false)
+      setInstallationStatusChecked(true)
     }
   }
 
@@ -687,6 +697,11 @@ function CheckoutContent() {
   const handlePayment = async () => {
     // Razorpay payment flow
     if (!validateForm()) return
+    if (!installationStatusChecked) return
+    if (serverPlanAlreadyBought) {
+      setError('You have already purchased the Server Installation & Configuration. It can be bought only once.')
+      return
+    }
 
     setLoading(true)
     setError('')
@@ -1421,10 +1436,20 @@ function CheckoutContent() {
                 </div>
               )}
 
+              {/* Server installation already bought - it can be bought only once */}
+              {serverPlanAlreadyBought && (
+                <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 sm:p-4 flex items-start">
+                  <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 mr-2 sm:mr-3 flex-shrink-0 mt-0.5" />
+                  <span className="text-amber-900 text-xs sm:text-sm leading-relaxed">
+                    You have already purchased the Server Installation &amp; Configuration. It can be bought only once.
+                  </span>
+                </div>
+              )}
+
               {/* Place Order Button */}
               <Button
                 onClick={handlePayment}
-                disabled={loading || !agreeToTerms}
+                disabled={loading || !agreeToTerms || serverPlanAlreadyBought || !installationStatusChecked}
                 className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white py-4 sm:py-6 text-base sm:text-lg font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
