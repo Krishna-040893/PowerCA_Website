@@ -193,13 +193,13 @@ export function Header() {
                     >
                     <DropdownMenuItem asChild className="focus:bg-blue-700 focus:text-white">
                       <Link href="/login" className="flex items-center cursor-pointer text-white hover:bg-blue-700 hover:text-white px-3 py-2.5 rounded-md transition-colors">
-                        <User className="mr-2 h-4 w-4" />
+                        <User className="mr-2 h-4 w-4 text-white" />
                         <span className="font-medium">Client Sign In</span>
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild className="focus:bg-blue-700 focus:text-white">
                       <Link href="/affiliate-login" className="flex items-center cursor-pointer text-white hover:bg-blue-700 hover:text-white px-3 py-2.5 rounded-md transition-colors">
-                        <User className="mr-2 h-4 w-4" />
+                        <User className="mr-2 h-4 w-4 text-white" />
                         <span className="font-medium">Affiliate Sign In</span>
                       </Link>
                     </DropdownMenuItem>
