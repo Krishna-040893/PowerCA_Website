@@ -47,8 +47,17 @@ export function generateTBSInvoiceHTML(data: InvoiceData & { isTestMode?: boolea
 
   // Server Installation & Configuration charge - only for first-time purchases
   const isFirstPurchase = data.paymentType === 'initial_payment' || !data.paymentType
+  // The server installation is paid once per client, so a client's later first-time purchases
+  // (e.g. another location) don't include it. Decide from what was actually paid: the charge
+  // is in this order if the amount exceeds the license price by the installation charge.
+  const expectedLicense = data.originalAmount && data.originalAmount > 0
+    ? (data.originalAmount - (data.discountAmount || 0)) * userCount
+    : null
+  const amountIncludesInstallation = expectedLicense === null
+    ? true // no price breakdown stored (older orders) - keep the previous behaviour
+    : data.subtotal - expectedLicense >= SERVER_INSTALLATION_CHARGE - 10 // small allowance for GST rounding
   // The 'server' plan's whole price is the installation charge, so it isn't split out again
-  const serverInstallationCharge = isFirstPurchase && planType !== 'server' ? SERVER_INSTALLATION_CHARGE : 0
+  const serverInstallationCharge = isFirstPurchase && planType !== 'server' && amountIncludesInstallation ? SERVER_INSTALLATION_CHARGE : 0
 
   // Calculate license amount (subtotal minus server installation if applicable)
   const licenseTotal = data.subtotal - serverInstallationCharge

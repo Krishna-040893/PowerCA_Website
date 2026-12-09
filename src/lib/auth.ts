@@ -139,29 +139,40 @@ export const authOptions: NextAuthOptions = {
 
           // Second, check if it's an affiliate in affiliate_registrations table
           // Allow login for all statuses (pending, approved, rejected) so affiliates can see their status
+          // Emails are matched case-insensitively (older rows may be stored as typed, e.g. "Name@Firm.in"),
+          // and duplicate rows for the same email must not block login - so fetch every match, not .single()
+          const normalizedEmail = (credentials.email || '').toLowerCase().trim()
+          const emailPattern = normalizedEmail.replace(/[\\%_]/g, ch => `\\${ch}`)
+
           if (credentials.email) {
-            const { data: affiliate, error: affiliateError } = await supabase
+            const { data: affiliates, error: affiliateError } = await supabase
               .from('affiliate_registrations')
               .select('*')
-              .eq('email', credentials.email.toLowerCase().trim())
-              .single()
+              .ilike('email', emailPattern)
 
             logger.debug('Affiliate lookup result', {
-              found: !!affiliate,
+              matches: affiliates?.length ?? 0,
               hasError: !!affiliateError,
-              email: credentials.email.toLowerCase().trim()
             })
 
-            if (affiliate && !affiliateError) {
+            if (affiliates && affiliates.length > 0 && !affiliateError) {
+              const withPassword = affiliates.filter(a => !!a.password)
+
               // Check if affiliate has a password
-              if (!affiliate.password) {
+              if (withPassword.length === 0) {
                 throw new Error('Your account needs a password reset. Please contact support.')
               }
 
-              // Verify password
-              const passwordMatch = await bcrypt.compare(credentials.password, affiliate.password)
+              // Verify password against each matching row
+              let affiliate = null
+              for (const candidate of withPassword) {
+                if (await bcrypt.compare(credentials.password, candidate.password)) {
+                  affiliate = candidate
+                  break
+                }
+              }
 
-              if (!passwordMatch) {
+              if (!affiliate) {
                 throw new Error('Invalid email or password')
               }
 
@@ -178,13 +189,12 @@ export const authOptions: NextAuthOptions = {
           }
 
           // Third, check registration_forms table for regular users (if email provided)
-          const { data: user, error } = await supabase
+          const { data: users, error } = await supabase
             .from('registration_forms')
             .select('*')
-            .eq('email', credentials.email.toLowerCase().trim())
-            .single()
+            .ilike('email', emailPattern)
 
-          if (error || !user) {
+          if (error || !users || users.length === 0) {
             logger.debug('User not found in database')
 
             // In development, allow demo login as fallback
@@ -203,10 +213,17 @@ export const authOptions: NextAuthOptions = {
             throw new Error('Invalid email or password')
           }
 
-          // Verify password
-          const passwordMatch = await bcrypt.compare(credentials.password, user.password_hash)
+          // Verify password against each matching row (duplicate sign-ups for one email)
+          let user = null
+          for (const candidate of users) {
+            if (candidate.password_hash && await bcrypt.compare(credentials.password, candidate.password_hash)) {
+              user = candidate
+              break
+            }
+          }
 
-          if (!passwordMatch) {
+          if (!user) {
+            logger.debug('Password did not match', { matches: users.length })
             throw new Error('Invalid email or password')
           }
 

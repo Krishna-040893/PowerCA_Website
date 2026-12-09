@@ -18,14 +18,16 @@ const COMMON_PASSWORDS = [
 ]
 
 // Password requirements configuration
+// Kept in line with the rule shown on the sign-up forms:
+// "at least 8 characters, one capital letter, one lowercase letter and numbers"
 export const PASSWORD_REQUIREMENTS = {
-  minLength: 12,
+  minLength: 8,
   requireUppercase: true,
   requireLowercase: true,
   requireNumbers: true,
-  requireSpecialChars: true,
+  requireSpecialChars: false,
   preventCommonPasswords: true,
-  preventUserInfo: true
+  preventUserInfo: false
 }
 
 /**

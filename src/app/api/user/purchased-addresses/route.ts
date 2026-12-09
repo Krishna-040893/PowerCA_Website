@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { logger } from '@/lib/logger'
+import { hasPaidServerInstallation } from '@/lib/server-installation'
 
 // GET /api/user/purchased-addresses - Get list of address IDs that have been purchased
 export async function GET() {
@@ -109,9 +110,13 @@ export async function GET() {
       purchasedAddressIds
     })
 
+    // Server installation is paid once per client - alone or bundled with the first plan purchase
+    const hasServerInstallation = await hasPaidServerInstallation(supabase, session.user.id)
+
     return NextResponse.json({
       success: true,
-      purchasedAddressIds
+      purchasedAddressIds,
+      hasServerInstallation
     })
   } catch (error) {
     logger.error('Error in GET /api/user/purchased-addresses', error)
