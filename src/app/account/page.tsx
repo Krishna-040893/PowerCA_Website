@@ -1852,7 +1852,7 @@ function AccountPageContent() {
                                                   <span className="text-gray-500 ml-1">
                                                     {addressPlanType === 'annual' && '₹1,500/user/yr'}
                                                     {addressPlanType === 'onetime' && '₹6,000/user/5yrs'}
-                                                    {addressPlanType === 'server' && '₹10 one time'}
+                                                    {addressPlanType === 'server' && '₹10,000 one time'}
                                                     {!['annual', 'onetime', 'server'].includes(addressPlanType) && '₹1,500/user/yr'}
                                                   </span>
                                                 </span>
