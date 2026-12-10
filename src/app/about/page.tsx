@@ -1,6 +1,8 @@
 'use client'
 
 import Image from 'next/image'
+import { FeatureIcon, featureCardClass, featureCardTitleClass } from '@/components/ui/feature-card'
+import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { SectionHeader } from '@/components/home/section-header'
 import { PageHero, heroButtonClass } from '@/components/layout/page-hero'
@@ -190,13 +192,9 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
             {teamDepartments.map((department, index) => (
               <Reveal key={department.title} delay={(index % 4) * 0.05} className="h-full">
-              <div
-                className="group h-full overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]"
-              >
+              <div className={cn(featureCardClass, 'overflow-hidden p-0 sm:p-0')}>
                 <div className="flex items-center gap-3.5 border-b border-gray-100 px-5 py-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#155dfc]">
-                    <department.icon className="h-5 w-5" />
-                  </span>
+                  <FeatureIcon icon={department.icon} className="mb-0" />
                   <div className="min-w-0">
                     <h3 className="text-base sm:text-lg font-medium leading-snug text-[#001525] font-inter">
                       {department.title}
@@ -266,17 +264,9 @@ export default function AboutPage() {
           <div className="mt-8 sm:mt-10 md:mt-12 lg:mt-16 grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
             {/* Mission Card */}
             <Reveal className="h-full">
-            <div className="group h-full rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]">
-              <div className="mb-6 sm:mb-7 flex h-11 w-11 items-center justify-center rounded-[6px] bg-blue-50">
-                <Image
-                  src="/images/mission-icon.svg"
-                  alt="Mission Icon"
-                  width={32}
-                  height={32}
-                  className="h-6 w-6 object-contain"
-                />
-              </div>
-              <h3 className="mb-2 text-lg sm:text-xl font-semibold leading-snug text-[#001525] font-inter">Our Mission</h3>
+            <div className={featureCardClass}>
+              <FeatureIcon src="/images/mission-icon.svg" alt="Mission Icon" />
+              <h3 className={featureCardTitleClass}>Our Mission</h3>
               <p className="text-sm leading-relaxed text-gray-500 font-inter">
                 Develop a comprehensive and efficient practice management solution that streamlines operations, ensures compliance with regulations, prioritizes data security and privacy, promotes integration and collaboration, provides analytics and business intelligence, offers a user-friendly interface, and commits to continuous improvement and innovation in professional practice.
               </p>
@@ -285,17 +275,9 @@ export default function AboutPage() {
 
             {/* Vision Card */}
             <Reveal delay={0.05} className="h-full">
-            <div className="group h-full rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]">
-              <div className="mb-6 sm:mb-7 flex h-11 w-11 items-center justify-center rounded-[6px] bg-blue-50">
-                <Image
-                  src="/images/vision-icon.svg"
-                  alt="Vision Icon"
-                  width={32}
-                  height={32}
-                  className="h-6 w-6 object-contain"
-                />
-              </div>
-              <h3 className="mb-2 text-lg sm:text-xl font-semibold leading-snug text-[#001525] font-inter">Our Vision</h3>
+            <div className={featureCardClass}>
+              <FeatureIcon src="/images/vision-icon.svg" alt="Vision Icon" />
+              <h3 className={featureCardTitleClass}>Our Vision</h3>
               <p className="text-sm leading-relaxed text-gray-500 font-inter">
                 Create a revolutionizing application, transforming the way professionals manage their practice by delivering a comprehensive, user-friendly, and innovative solution that optimizes processes, ensures regulatory compliance, enables secure data management, promotes seamless collaboration, and empowers data-driven decision-making for sustainable growth and success of professionals.
               </p>
@@ -304,17 +286,9 @@ export default function AboutPage() {
 
             {/* Values Card */}
             <Reveal delay={0.1} className="sm:col-span-2 md:col-span-1">
-            <div className="h-full bg-white border rounded-2xl p-5 sm:p-6 lg:p-8 hover:shadow-lg transition-shadow sm:col-span-2 md:col-span-1" style={{ borderColor: '#B6C9F3' }}>
-              <div className="mb-6 sm:mb-7 flex h-11 w-11 items-center justify-center rounded-[6px] bg-blue-50">
-                <Image
-                  src="/images/values-icon.svg"
-                  alt="Values Icon"
-                  width={32}
-                  height={32}
-                  className="h-6 w-6 object-contain"
-                />
-              </div>
-              <h3 className="mb-2 text-lg sm:text-xl font-semibold leading-snug text-[#001525] font-inter">Our Values</h3>
+            <div className={featureCardClass}>
+              <FeatureIcon src="/images/values-icon.svg" alt="Values Icon" />
+              <h3 className={featureCardTitleClass}>Our Values</h3>
               <div className="text-sm leading-relaxed text-gray-500 font-inter">
                 <p className="mb-2 sm:mb-3">Our values are</p>
                 <ul className="space-y-1.5 sm:space-y-2">

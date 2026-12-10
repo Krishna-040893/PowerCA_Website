@@ -1,10 +1,10 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { SectionHeader } from '@/components/home/section-header'
 import { PageHero } from '@/components/layout/page-hero'
 import { Reveal } from '@/components/ui/reveal'
+import { FeatureCard, FeatureIcon, featureCardTextClass, featureCardTitleClass } from '@/components/ui/feature-card'
 import {
   Calculator,
   Receipt,
@@ -37,7 +37,6 @@ const calculators = [
     description: 'Calculate CGST, SGST, and IGST instantly. Add or remove GST from amounts.',
     icon: Receipt,
     href: '/tools/gst-calculator',
-    color: 'bg-blue-500',
     popular: true,
     features: ['CGST/SGST split', 'Inclusive/Exclusive', 'All GST rates', 'Export results'],
   },
@@ -46,7 +45,6 @@ const calculators = [
     description: 'Calculate income tax for FY 2024-25. Compare old vs new tax regime.',
     icon: IndianRupee,
     href: '/tools/income-tax-calculator',
-    color: 'bg-green-500',
     popular: true,
     features: ['New vs Old regime', 'All age groups', 'Deductions', 'Monthly TDS'],
   },
@@ -55,7 +53,6 @@ const calculators = [
     description: 'Calculate TDS on various payments as per latest rates and sections.',
     icon: FileText,
     href: '/tools/tds-calculator',
-    color: 'bg-purple-500',
     popular: false,
     features: ['All TDS sections', 'With/Without PAN', 'Compliance notes', 'Due dates'],
   },
@@ -64,7 +61,6 @@ const calculators = [
     description: 'Calculate HRA exemption under Section 10(13A). Maximize tax savings on rent.',
     icon: Home,
     href: '/tools/hra-calculator',
-    color: 'bg-orange-500',
     popular: true,
     features: ['Metro/Non-metro', 'Tax savings', 'Document checklist', '3 conditions'],
   },
@@ -73,7 +69,6 @@ const calculators = [
     description: 'Calculate gratuity as per Payment of Gratuity Act. Check tax exemption limits.',
     icon: Award,
     href: '/tools/gratuity-calculator',
-    color: 'bg-indigo-500',
     popular: false,
     features: ['Covered/Not covered', 'Tax exemption', 'Eligibility check', 'Formula display'],
   },
@@ -82,7 +77,6 @@ const calculators = [
     description: 'Calculate advance tax liability and payment schedule for FY 2024-25.',
     icon: Calendar,
     href: '/tools/advance-tax-calculator',
-    color: 'bg-cyan-500',
     popular: true,
     features: ['Quarterly installments', 'New vs Old regime', 'Interest calculation', 'Due dates'],
   },
@@ -91,7 +85,6 @@ const calculators = [
     description: 'Calculate tax on capital gains from sale of property, shares, and other assets.',
     icon: TrendingUp,
     href: '/tools/capital-gains-calculator',
-    color: 'bg-emerald-500',
     popular: true,
     features: ['LTCG/STCG', 'Indexation benefit', 'Latest rates', 'Exemptions u/s 54'],
   },
@@ -100,7 +93,6 @@ const calculators = [
     description: 'Calculate NPS returns, tax benefits under 80CCD, and monthly pension.',
     icon: PiggyBank,
     href: '/tools/nps-calculator',
-    color: 'bg-pink-500',
     popular: false,
     features: ['Tax savings ₹2L', 'Retirement corpus', 'Monthly pension', 'Annuity options'],
   },
@@ -109,7 +101,6 @@ const calculators = [
     description: 'Calculate EMIs for home, car, personal, and education loans with amortization.',
     icon: CreditCard,
     href: '/tools/emi-calculator',
-    color: 'bg-amber-500',
     popular: true,
     features: ['All loan types', 'Amortization schedule', 'Prepayment benefits', 'Interest breakdown'],
   },
@@ -163,18 +154,16 @@ export default function ToolsPage() {
               const Icon = calc.icon
               return (
                 <Reveal key={calc.title} delay={(index % 3) * 0.05}>
-                <Card className="relative h-full overflow-hidden hover:shadow-xl transition-shadow">
+                <FeatureCard className="overflow-hidden p-0 sm:p-0">
                   {calc.popular && (
                     <div className="absolute top-0 right-0 bg-orange-700 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
                       POPULAR
                     </div>
                   )}
-                  <div className="p-6">
-                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg ${calc.color} text-white mb-4`}>
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="text-xl font-bold text-[#001525] mb-2">{calc.title}</h3>
-                    <p className="text-gray-600 mb-4">{calc.description}</p>
+                  <div className="p-6 sm:p-7">
+                    <FeatureIcon icon={Icon} />
+                    <h3 className={featureCardTitleClass}>{calc.title}</h3>
+                    <p className={`${featureCardTextClass} mb-4`}>{calc.description}</p>
 
                     <div className="mb-6">
                       <p className="text-xs font-semibold text-gray-700 mb-2">Key Features:</p>
@@ -194,7 +183,7 @@ export default function ToolsPage() {
                       </Button>
                     </Link>
                   </div>
-                </Card>
+                </FeatureCard>
                 </Reveal>
               )
             })}

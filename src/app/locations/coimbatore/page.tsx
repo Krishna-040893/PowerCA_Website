@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { FeatureIcon, featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { CheckCircle2, TrendingUp, Shield, Factory, Shirt, Home } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -103,7 +104,7 @@ export default function CoimbatorePage() {
               Tailored for Coimbatore's <span className="font-semibold">Business Landscape</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Textile Industry Specialization</h3>
                 <p className="text-gray-600 mb-4">
                   Complete features for Coimbatore's textile mills, garment exporters, and yarn manufacturers
@@ -128,7 +129,7 @@ export default function CoimbatorePage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Engineering & Pump Industry</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized modules for Coimbatore's pump, motor, and foundry industries
@@ -153,7 +154,7 @@ export default function CoimbatorePage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Tamil Language Interface</h3>
                 <p className="text-gray-600 mb-4">
                   Complete Tamil language support for seamless adoption across your team
@@ -188,32 +189,32 @@ export default function CoimbatorePage() {
               Serving Coimbatore's <span className="font-semibold">Key Industries</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="p-6 text-center">
-                <Shirt className="h-12 w-12 text-blue-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Shirt} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Textile Mills</h3>
                 <p className="text-sm text-gray-600">
                   Spinning mills, weaving units, and garment exporters
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <Factory className="h-12 w-12 text-green-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Factory} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Manufacturing</h3>
                 <p className="text-sm text-gray-600">
                   Pumps, motors, wet grinders, and machinery
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <Home className="h-12 w-12 text-purple-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Home} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Real Estate</h3>
                 <p className="text-sm text-gray-600">
                   Builders, developers, and property management
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <TrendingUp className="h-12 w-12 text-orange-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={TrendingUp} className="mx-auto" />
                 <h3 className="font-semibold mb-2">IT & Services</h3>
                 <p className="text-sm text-gray-600">
                   IT parks, service sector, and startups
@@ -230,7 +231,7 @@ export default function CoimbatorePage() {
               Why Coimbatore CAs Choose <span className="font-semibold">Power CA</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -243,7 +244,7 @@ export default function CoimbatorePage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -256,7 +257,7 @@ export default function CoimbatorePage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
