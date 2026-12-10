@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { FeatureIcon, featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { CheckCircle2, Factory, Gem, Building, TrendingUp } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -103,7 +104,7 @@ export default function TrichyPage() {
               Built for Trichy's <span className="font-semibold">Industrial Economy</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">BHEL & Heavy Industries</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized features for BHEL vendors, contractors, and heavy industry suppliers
@@ -128,7 +129,7 @@ export default function TrichyPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Diamond & Jewelry Trade</h3>
                 <p className="text-gray-600 mb-4">
                   Complete features for Trichy's thriving diamond and gold jewelry businesses
@@ -153,7 +154,7 @@ export default function TrichyPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Manufacturing Sector</h3>
                 <p className="text-gray-600 mb-4">
                   Support for fabrication units, engineering goods, and ancillary industries
@@ -188,32 +189,32 @@ export default function TrichyPage() {
               Supporting Trichy's Key <span className="font-semibold">Business Areas</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="p-6 text-center">
-                <Factory className="h-12 w-12 text-blue-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Factory} className="mx-auto" />
                 <h3 className="font-semibold mb-2">BHEL Township</h3>
                 <p className="text-sm text-gray-600">
                   Heavy engineering and power equipment
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <Gem className="h-12 w-12 text-green-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Gem} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Chathram Bus Stand</h3>
                 <p className="text-sm text-gray-600">
                   Diamond and jewelry market hub
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <Building className="h-12 w-12 text-purple-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Building} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Cantonment</h3>
                 <p className="text-sm text-gray-600">
                   Commercial and business center
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <TrendingUp className="h-12 w-12 text-orange-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={TrendingUp} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Thillai Nagar</h3>
                 <p className="text-sm text-gray-600">
                   Prime commercial district
@@ -259,7 +260,7 @@ export default function TrichyPage() {
               Why Trichy CAs Choose <span className="font-semibold">Power CA</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -272,7 +273,7 @@ export default function TrichyPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -285,7 +286,7 @@ export default function TrichyPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>

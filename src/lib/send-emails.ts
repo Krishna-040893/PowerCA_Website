@@ -15,6 +15,46 @@ interface WelcomeEmailData {
   email: string
 }
 
+interface VisitorLeadEmailData {
+  name: string
+  email: string
+  phone: string
+  pageUrl?: string
+}
+
+/** Notifies the team when a visitor shares their details through the welcome popup. */
+export async function sendVisitorLeadEmail(data: VisitorLeadEmailData) {
+  try {
+    const { escapeHtml } = await import('./sanitizer')
+    const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+
+    const result = await resend.emails.send({
+      from: process.env.EMAIL_FROM || 'Power CA <contact@powerca.in>',
+      to: ['contact@powerca.in', 'tbsindiaudt@gmail.com'],
+      replyTo: data.email,
+      subject: `New Website Lead from ${data.name}`,
+      html: `
+        <h2>New Website Visitor Lead</h2>
+        <p>A visitor shared their details through the website welcome popup.</p>
+        <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+        <p><strong>Mobile:</strong> ${escapeHtml(data.phone)}</p>
+        ${data.pageUrl ? `<p><strong>Page:</strong> ${escapeHtml(data.pageUrl)}</p>` : ''}
+        <p><strong>Submitted:</strong> ${submittedAt} IST</p>
+      `,
+    })
+
+    if (result.error) {
+      logger.error('Failed to send visitor lead email', result.error)
+      return { success: false, error: result.error }
+    }
+    return { success: true, data: result }
+  } catch (error) {
+    logger.error('Failed to send visitor lead email', error)
+    return { success: false, error }
+  }
+}
+
 export async function sendContactFormEmail(data: ContactFormData) {
   try {
     // Dynamic import to avoid bundling react-email components at build time

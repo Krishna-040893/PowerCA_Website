@@ -7,6 +7,7 @@ import { withRateLimit, RateLimits } from '@/lib/middleware'
 import { createErrorResponse, isServiceConfigured, ErrorType } from '@/lib/error-handler'
 import { sanitizeRequired } from '@/lib/sanitize'
 import { forwardEnquiryToCrm } from '@/lib/crm'
+import { sendVisitorLeadEmail } from '@/lib/send-emails'
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // E.164-ish: optional +, 10 to 15 digits once spaces/dashes are removed.
@@ -70,6 +71,8 @@ async function handleVisitorLead(request: NextRequest) {
     contactId = row?.id
   }
 
+  const pageUrl = request.headers.get('referer') ?? undefined
+
   forwardEnquiryToCrm({
     externalId: contactId ? `contacts:${contactId}` : `visitor-popup:${randomUUID()}`,
     type: 'contact',
@@ -77,8 +80,11 @@ async function handleVisitorLead(request: NextRequest) {
     email,
     phone,
     message: POPUP_MESSAGE,
-    pageUrl: request.headers.get('referer') ?? undefined,
+    pageUrl,
   })
+
+  // Email the team; a mail failure must not fail the visitor's submission.
+  await sendVisitorLeadEmail({ name, email, phone, pageUrl })
 
   logger.info('Visitor lead captured', { contactId })
   return NextResponse.json({ success: true })

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { PageHero } from '@/components/layout/page-hero'
+import { FeatureIcon, featureCardClass, featureCardTitleClass } from '@/components/ui/feature-card'
 import { SectionHeader } from '@/components/home/section-header'
 import {
   Handshake,
@@ -284,15 +285,11 @@ export default function AboutAffiliatePage() {
               <motion.div
                 key={index}
                 {...staggerItem}
-                className="group h-full rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]"
+                className={featureCardClass}
               >
-                {/* Soft neutral chip so the icons read as one set rather than
-                    competing with the card's own border. */}
-                <div className="mb-6 sm:mb-7 flex h-11 w-11 items-center justify-center rounded-[6px] bg-emerald-50">
-                  <item.icon className="h-6 w-6 text-emerald-600" />
-                </div>
+                <FeatureIcon icon={item.icon} />
 
-                <h3 className="mb-2 text-lg sm:text-xl font-semibold leading-snug text-[#001525] font-inter">
+                <h3 className={featureCardTitleClass}>
                   {item.title}
                 </h3>
 
@@ -472,12 +469,10 @@ export default function AboutAffiliatePage() {
                 <motion.div
                   key={index}
                   {...staggerItem}
-                  className="group h-full rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]"
+                  className={featureCardClass}
                 >
                   <div className="flex items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] bg-emerald-50">
-                      <Rocket className="h-6 w-6 text-emerald-600" />
-                    </div>
+                    <FeatureIcon icon={Rocket} className="mb-0" />
 
                     <h3 className="text-sm sm:text-base font-medium leading-snug text-[#001525] font-inter">
                       {item}

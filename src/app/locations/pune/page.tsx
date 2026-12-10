@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { CheckCircle2, Users, TrendingUp, Shield } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -102,7 +103,7 @@ export default function PunePage() {
               Built for Pune's Diverse <span className="font-semibold">Business Landscape</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">IT Hub Specialization</h3>
                 <p className="text-gray-600 mb-4">
                   Optimized for Pune's IT parks including Hinjewadi, Kharadi, and Magarpatta
@@ -123,7 +124,7 @@ export default function PunePage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Manufacturing Excellence</h3>
                 <p className="text-gray-600 mb-4">
                   Special features for Pune's automotive and engineering industries
@@ -144,7 +145,7 @@ export default function PunePage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Education Sector Tools</h3>
                 <p className="text-gray-600 mb-4">
                   Features for managing educational institution accounts and compliance
@@ -175,7 +176,7 @@ export default function PunePage() {
               Why Pune CAs Choose <span className="font-semibold">Power CA</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -188,7 +189,7 @@ export default function PunePage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -201,7 +202,7 @@ export default function PunePage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>

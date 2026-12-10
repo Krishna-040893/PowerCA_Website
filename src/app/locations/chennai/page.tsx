@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { CheckCircle2, Users, TrendingUp, Shield } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -102,7 +103,7 @@ export default function ChennaiPage() {
               Designed for Chennai's <span className="font-semibold">CA Community</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Tamil Nadu Tax Compliance</h3>
                 <p className="text-gray-600 mb-4">
                   Pre-configured for Tamil Nadu state tax requirements with automatic regulatory updates
@@ -123,7 +124,7 @@ export default function ChennaiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Manufacturing Sector Focus</h3>
                 <p className="text-gray-600 mb-4">
                   Special features for Chennai's strong manufacturing and export industries
@@ -144,7 +145,7 @@ export default function ChennaiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Bilingual Support</h3>
                 <p className="text-gray-600 mb-4">
                   Complete support in Tamil and English for better accessibility
@@ -175,7 +176,7 @@ export default function ChennaiPage() {
               Benefits for <span className="font-semibold">Chennai CAs</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -188,7 +189,7 @@ export default function ChennaiPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -201,7 +202,7 @@ export default function ChennaiPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>

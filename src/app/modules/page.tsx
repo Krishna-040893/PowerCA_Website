@@ -1,9 +1,9 @@
 'use client'
 
 import { Network } from 'lucide-react'
-import Image from 'next/image'
 import { PageHero } from '@/components/layout/page-hero'
 import { Reveal } from '@/components/ui/reveal'
+import { FeatureCard, FeatureIcon, featureCardTextClass, featureCardTitleClass } from '@/components/ui/feature-card'
 import { SectionHeader } from '@/components/home/section-header'
 
 interface ModuleCardProps {
@@ -12,29 +12,18 @@ interface ModuleCardProps {
   description: string;
 }
 
+// Anchor id for a module card, e.g. "Financial Statement" -> "financial-statement".
+// The home page's featured module cards link to /modules#<id>.
+const moduleAnchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+
 function ModuleCard({ iconSrc, title, description }: ModuleCardProps) {
   return (
-    <div className="group h-full rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]">
-      {/* Soft neutral chip so the icons read as one set rather than competing
-          with the card's own border. */}
-      <div className="mb-6 sm:mb-7 flex h-11 w-11 items-center justify-center rounded-[6px] bg-blue-50">
-        <Image
-          src={iconSrc}
-          alt={`${title} icon`}
-          width={32}
-          height={32}
-          className="h-6 w-6"
-        />
-      </div>
-
-      <h3 className="mb-2 text-lg sm:text-xl font-semibold leading-snug text-[#001525] font-inter">
-        {title}
-      </h3>
-
-      <p className="text-sm leading-relaxed text-gray-500 font-inter">
-        {description}
-      </p>
-    </div>
+    // The id lets the home page's module cards jump straight to this card.
+    <FeatureCard id={moduleAnchor(title)} className="scroll-mt-28 target:ring-2 target:ring-[#155dfc]">
+      <FeatureIcon src={iconSrc} alt={`${title} icon`} />
+      <h3 className={featureCardTitleClass}>{title}</h3>
+      <p className={featureCardTextClass}>{description}</p>
+    </FeatureCard>
   )
 }
 

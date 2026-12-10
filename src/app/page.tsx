@@ -5,6 +5,7 @@ import { ProfessionRotator } from '@/components/home/profession-rotator'
 import { BenefitsAccordion } from '@/components/home/benefits-accordion'
 import { SectionHeader } from '@/components/home/section-header'
 import { Reveal } from '@/components/ui/reveal'
+import { FeatureCard, FeatureIcon, featureCardTextClass, featureCardTitleClass, type FeatureTone } from '@/components/ui/feature-card'
 import TestimonialsSection from '@/components/testimonials-section'
 import { FAQWithSchema, powerCAFAQs } from '@/components/sections/faq-with-schema'
 import { OverviewCarousel } from '@/components/sections/overview-carousel'
@@ -49,42 +50,54 @@ export const metadata: Metadata = {
   },
 }
 
-// The six highlighted modules, shown in the same card style as the modules page.
+// The six highlighted modules. Each has its own accent colour (only here; other cards are blue).
 const featuredModules = [
   {
     iconSrc: '/images/job-card-icon.svg',
     alt: 'Job Card Management Module Icon - Track and manage all client jobs with intuitive dashboard for CA practices',
     title: 'Job Card Management',
+    href: '/modules#jobcard',
+    tone: 'blue' as FeatureTone,
     description: 'Comprehensive job management with intuitive dashboard, advanced search, and seamless edit functions for efficient workflow control.',
   },
   {
     iconSrc: '/images/costing-module-icon.svg',
     alt: 'Costing Module Icon - Track project costs and analyze profitability for CA practices',
     title: 'Costing Module',
+    href: '/modules#costing',
+    tone: 'amber' as FeatureTone,
     description: 'Track project costs and analyze profitability with detailed analytics.',
   },
   {
     iconSrc: '/images/crm-module-icon.svg',
     alt: 'CRM Module Icon - Client relationship management with lead tracking and engagement analytics',
     title: 'CRM Module',
+    href: '/modules#crm',
+    tone: 'violet' as FeatureTone,
     description: 'Build stronger client relationships with integrated CRM featuring lead tracking and engagement analytics.',
   },
   {
     iconSrc: '/images/clients-module-icon.svg',
     alt: 'Clients Module Icon - Centralized client profiles with documents and communication history',
     title: 'Clients Module',
+    href: '/modules#client-profile',
+    tone: 'emerald' as FeatureTone,
     description: 'Centralized client management with detailed profiles, documents, and communication history.',
   },
   {
     iconSrc: '/images/financial-statements-icon.svg',
     alt: 'Financial Statements Module Icon - Generate balance sheets and P&L reports with real-time data',
     title: 'Financial Statements',
+    href: '/modules#financial-statement',
+    tone: 'indigo' as FeatureTone,
     description: 'Generate accurate financial statements, balance sheets, and P&L reports with real-time data.',
   },
   {
     iconSrc: '/images/billing-module-icon.svg',
     alt: 'Billing Module Icon - Automated invoicing with GST compliance and payment tracking',
     title: 'Billing Module',
+    href: '/modules#billing',
+    tone: 'rose' as FeatureTone,
     description: 'Streamline invoicing with automated billing, payment tracking, and GST compliance.',
   },
 ]
@@ -333,28 +346,11 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
             {featuredModules.map((module, index) => (
               <Reveal key={module.title} delay={(index % 3) * 0.05} className="h-full">
-              <div
-                className="group h-full rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_-12px_rgba(16,24,40,0.10)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_16px_32px_-12px_rgba(16,24,40,0.16)]"
-              >
-                <div className="mb-6 sm:mb-7 flex h-11 w-11 items-center justify-center rounded-[6px] bg-blue-50">
-                  <Image
-                    src={module.iconSrc}
-                    alt={module.alt}
-                    width={32}
-                    height={32}
-                    className="h-6 w-6 object-contain"
-                    loading="lazy"
-                  />
-                </div>
-
-                <h3 className="mb-2 text-lg sm:text-xl font-semibold leading-snug text-[#001525] font-inter">
-                  {module.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-gray-500 font-inter">
-                  {module.description}
-                </p>
-              </div>
+                <FeatureCard href={module.href} tone={module.tone} active ariaLabel={`${module.title}: view module details`}>
+                  <FeatureIcon src={module.iconSrc} alt={module.alt} tone={module.tone} active />
+                  <h3 className={featureCardTitleClass}>{module.title}</h3>
+                  <p className={featureCardTextClass}>{module.description}</p>
+                </FeatureCard>
               </Reveal>
             ))}
           </div>
