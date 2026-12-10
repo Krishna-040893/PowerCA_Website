@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { FeatureIcon, featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { CheckCircle2, TrendingUp, ShoppingBag, Flower2, Building2 } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -103,7 +104,7 @@ export default function MaduraiPage() {
               Tailored for Madurai's Unique <span className="font-semibold">Business Environment</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Temple & Trust Accounting</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized features for Madurai's numerous temples and religious trusts
@@ -128,7 +129,7 @@ export default function MaduraiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Trading & Wholesale</h3>
                 <p className="text-gray-600 mb-4">
                   Complete features for Madurai's vibrant trading and wholesale markets
@@ -153,7 +154,7 @@ export default function MaduraiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Textile & Handloom</h3>
                 <p className="text-gray-600 mb-4">
                   Features for Madurai's famous Sungudi saree and textile businesses
@@ -188,32 +189,32 @@ export default function MaduraiPage() {
               Supporting Madurai's <span className="font-semibold">Business Districts</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="p-6 text-center">
-                <Building2 className="h-12 w-12 text-blue-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Building2} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Temple Areas</h3>
                 <p className="text-sm text-gray-600">
                   Meenakshi Temple vicinity & surrounding trusts
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <ShoppingBag className="h-12 w-12 text-green-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={ShoppingBag} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Mattuthavani</h3>
                 <p className="text-sm text-gray-600">
                   Vegetable & fruit wholesale market
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <Flower2 className="h-12 w-12 text-purple-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={Flower2} className="mx-auto" />
                 <h3 className="font-semibold mb-2">Flower Market</h3>
                 <p className="text-sm text-gray-600">
                   Jasmine and flower trading hub
                 </p>
               </Card>
 
-              <Card className="p-6 text-center">
-                <TrendingUp className="h-12 w-12 text-orange-600 mx-auto mb-3" />
+              <Card className={`${featureCardClass} text-center`}>
+                <FeatureIcon icon={TrendingUp} className="mx-auto" />
                 <h3 className="font-semibold mb-2">KK Nagar</h3>
                 <p className="text-sm text-gray-600">
                   Commercial and business center

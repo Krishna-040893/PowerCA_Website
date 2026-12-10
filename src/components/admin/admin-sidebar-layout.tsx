@@ -6,7 +6,7 @@ import {useAdminAuth  } from '@/hooks/useAdminAuth'
 import Link from 'next/link'
 import Image from 'next/image'
 import {cn  } from '@/lib/utils'
-import { Users, LogOut, Menu, X, ChevronLeft, ChevronRight, ChevronsLeft, ChevronDown, LayoutDashboard, Calendar, FileText, UserCheck, UsersRound, CreditCard, ShoppingCart, Globe, Mail, Wallet, Handshake, FileSignature, Building2, Images } from 'lucide-react'
+import { Users, LogOut, Menu, X, ChevronLeft, ChevronRight, ChevronsLeft, ChevronDown, LayoutDashboard, Calendar, FileText, UserCheck, UsersRound, CreditCard, ShoppingCart, Globe, Mail, Wallet, Handshake, FileSignature, Building2, Images, Star } from 'lucide-react'
 import {Avatar, AvatarFallback  } from '@/components/ui/avatar'
 import {DropdownMenu,
   DropdownMenuContent,
@@ -84,6 +84,7 @@ const getBaseNavigation = (): NavSection[] => [
     title: 'Blogs',
     items: [
       { title: 'Blog Posts', href: '/admin/blog', icon: Globe, countKey: 'blogPosts', badgeVariant: 'default' },
+      { title: 'Blog Reviews', href: '/admin/blog-reviews', icon: Star },
     ]
   },
   {

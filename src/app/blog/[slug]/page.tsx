@@ -6,6 +6,7 @@ import { ArticleHeader } from '@/components/blog/article-header'
 import Image from 'next/image'
 
 import { BlogContent } from '@/components/blog/blog-content'
+import { BlogReviews, type PublicBlogReview } from '@/components/blog/blog-reviews'
 import { createClient } from '@supabase/supabase-js'
 
 interface Document {
@@ -63,6 +64,35 @@ async function getBlogPost(slug: string): Promise<BlogPost | null> {
   }
 }
 
+// Approved reader reviews only. Uses the service role on the server and selects
+// public columns only, so reviewer emails never reach the browser.
+async function getApprovedReviews(postId: string): Promise<PublicBlogReview[]> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!supabaseUrl || !supabaseServiceKey) return []
+
+  try {
+    const supabase = createClient(supabaseUrl, supabaseServiceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    })
+    const { data, error } = await supabase
+      .from('blog_reviews')
+      .select('id, name, rating, comment, created_at')
+      .eq('post_id', postId)
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      console.error('Error fetching blog reviews:', error)
+      return []
+    }
+    return (data || []) as PublicBlogReview[]
+  } catch (error) {
+    console.error('Error fetching blog reviews:', error)
+    return []
+  }
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -102,6 +132,8 @@ export default async function BlogPostPage({
   if (!post) {
     notFound()
   }
+
+  const reviews = await getApprovedReviews(post.id)
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
@@ -186,6 +218,8 @@ export default async function BlogPostPage({
             </div>
           </div>
         )}
+
+        <BlogReviews postId={post.id} reviews={reviews} />
 
         <div className="mt-12 border-t border-gray-200 pt-8">
           <Link
