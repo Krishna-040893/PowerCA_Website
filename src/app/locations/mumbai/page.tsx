@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { CheckCircle2, Users, TrendingUp, Shield } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -102,7 +103,7 @@ export default function MumbaiPage() {
               Tailored for Mumbai's <span className="font-semibold">CA Professionals</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Maharashtra GST Compliance</h3>
                 <p className="text-gray-600 mb-4">
                   Pre-configured for Maharashtra state GST requirements with automatic updates for local tax changes
@@ -123,7 +124,7 @@ export default function MumbaiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Mumbai Business Network</h3>
                 <p className="text-gray-600 mb-4">
                   Connect with fellow Mumbai CAs and share best practices through our exclusive community
@@ -144,7 +145,7 @@ export default function MumbaiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Local Support Team</h3>
                 <p className="text-gray-600 mb-4">
                   Dedicated Mumbai-based support team available during business hours with on-site assistance
@@ -175,7 +176,7 @@ export default function MumbaiPage() {
               What Mumbai CAs <span className="font-semibold">Can Expect</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -188,7 +189,7 @@ export default function MumbaiPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -201,7 +202,7 @@ export default function MumbaiPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -275,25 +276,25 @@ export default function MumbaiPage() {
               Frequently Asked <span className="font-semibold">Questions - Mumbai</span>
             </h2>
             <div className="max-w-3xl mx-auto space-y-6">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="font-semibold mb-2">Do you provide on-site training in Mumbai?</h3>
                 <p className="text-gray-600">
                   Yes, we offer comprehensive on-site training for CA firms in Mumbai and surrounding areas. Our local team can visit your office for personalized training sessions.
                 </p>
               </Card>
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="font-semibold mb-2">Is Power CA compliant with Maharashtra GST requirements?</h3>
                 <p className="text-gray-600">
                   Absolutely! Power CA is fully compliant with Maharashtra state GST requirements and automatically updates for any regulatory changes.
                 </p>
               </Card>
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="font-semibold mb-2">Can I migrate data from Tally or other software?</h3>
                 <p className="text-gray-600">
                   Yes, we provide complete data migration support from Tally, Busy, and other accounting software. Our Mumbai team assists with the entire migration process.
                 </p>
               </Card>
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="font-semibold mb-2">What areas in Mumbai do you serve?</h3>
                 <p className="text-gray-600">
                   We serve all areas of Mumbai including South Mumbai, Western Suburbs, Central Mumbai, Harbor Line areas, and Navi Mumbai.

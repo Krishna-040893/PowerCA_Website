@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { featureCardClass } from '@/components/ui/feature-card'
 import { CheckCircle2, Users, TrendingUp, Shield } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
 
@@ -91,7 +92,7 @@ export default function BangalorePage() {
               Built for Bangalore's <span className="font-semibold">Startup Ecosystem</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Startup Compliance Suite</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized features for startups, IT companies, and tech businesses in Bangalore
@@ -112,7 +113,7 @@ export default function BangalorePage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Karnataka Tax Integration</h3>
                 <p className="text-gray-600 mb-4">
                   Seamless Karnataka GST compliance with automated e-filing and reconciliation
@@ -133,7 +134,7 @@ export default function BangalorePage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Tech Hub Support</h3>
                 <p className="text-gray-600 mb-4">
                   Tech-savvy support team understanding Bangalore's unique business environment
@@ -164,7 +165,7 @@ export default function BangalorePage() {
               What Bangalore CAs <span className="font-semibold">Can Achieve</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -177,7 +178,7 @@ export default function BangalorePage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -190,7 +191,7 @@ export default function BangalorePage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>

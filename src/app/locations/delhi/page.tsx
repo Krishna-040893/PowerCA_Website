@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { featureCardClass } from '@/components/ui/feature-card'
 import { CheckCircle2, Users, TrendingUp, Shield } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
 
@@ -91,7 +92,7 @@ export default function DelhiPage() {
               Designed for Delhi NCR's <span className="font-semibold">CA Community</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Delhi GST & Tax Compliance</h3>
                 <p className="text-gray-600 mb-4">
                   Optimized for Delhi's tax jurisdiction with automatic updates for central and state regulations
@@ -112,7 +113,7 @@ export default function DelhiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">NCR Coverage</h3>
                 <p className="text-gray-600 mb-4">
                   Seamless service across Delhi, Gurgaon, Noida, Faridabad, and Ghaziabad
@@ -133,7 +134,7 @@ export default function DelhiPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Capital City Support</h3>
                 <p className="text-gray-600 mb-4">
                   Priority support for Delhi NCR firms with dedicated account managers
@@ -164,7 +165,7 @@ export default function DelhiPage() {
               Expected Benefits for Delhi <span className="font-semibold">NCR CAs</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -177,7 +178,7 @@ export default function DelhiPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -190,7 +191,7 @@ export default function DelhiPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>

@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { FeatureIcon, featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { MapPin, Users, Building2, Factory, Gem, Shirt, ShoppingBag, TrendingUp } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -153,42 +154,42 @@ export default function TamilNaduPage() {
               Designed for Tamil Nadu's <span className="font-semibold">Business Environment</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Tamil Language Interface</h3>
                 <p className="text-gray-600">
                   Complete Tamil language support with localized invoicing, reports, and user interface for seamless adoption.
                 </p>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">TN State GST Compliance</h3>
                 <p className="text-gray-600">
                   Pre-configured for Tamil Nadu GST requirements with automatic updates for state-specific regulations.
                 </p>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Industry Specialization</h3>
                 <p className="text-gray-600">
                   Specialized modules for textile, manufacturing, trading, temples, and service sectors prevalent in Tamil Nadu.
                 </p>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Multi-City Operations</h3>
                 <p className="text-gray-600">
                   Manage practices across multiple Tamil Nadu cities with location-specific compliance and reporting.
                 </p>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Local Support Network</h3>
                 <p className="text-gray-600">
                   Dedicated support teams across major TN cities with on-site training and assistance available.
                 </p>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Export-Import Features</h3>
                 <p className="text-gray-600">
                   Complete documentation support for TN's thriving export industries including textiles and engineering goods.
@@ -213,9 +214,9 @@ export default function TamilNaduPage() {
                 const Icon = city.icon
                 return (
                   <Link key={city.name} href={city.href}>
-                    <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer h-full">
+                    <Card className={featureCardClass}>
                       <div className="flex items-start gap-4">
-                        <Icon className="h-8 w-8 text-blue-600 flex-shrink-0" />
+                        <FeatureIcon icon={Icon} className="mb-0" />
                         <div className="flex-1">
                           <h3 className="text-lg font-semibold mb-1">{city.name}</h3>
                           <p className="text-sm text-gray-600 mb-3">{city.description}</p>

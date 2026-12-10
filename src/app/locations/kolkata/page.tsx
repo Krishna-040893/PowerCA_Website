@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { featureCardClass } from '@/components/ui/feature-card'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { CheckCircle2, Users, TrendingUp, Shield } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
@@ -102,7 +103,7 @@ export default function KolkataPage() {
               Tailored for Kolkata's <span className="font-semibold">Business Environment</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Trading & Commerce</h3>
                 <p className="text-gray-600 mb-4">
                   Specialized features for Kolkata's vibrant trading and wholesale markets
@@ -123,7 +124,7 @@ export default function KolkataPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">West Bengal Compliance</h3>
                 <p className="text-gray-600 mb-4">
                   Complete West Bengal state tax and regulatory compliance built-in
@@ -144,7 +145,7 @@ export default function KolkataPage() {
                 </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <h3 className="text-xl font-semibold mb-3 text-[#001525]">Traditional Industries</h3>
                 <p className="text-gray-600 mb-4">
                   Support for jute, tea, coal, and other traditional Kolkata industries
@@ -175,7 +176,7 @@ export default function KolkataPage() {
               Advantages for <span className="font-semibold">Kolkata CAs</span>
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -188,7 +189,7 @@ export default function KolkataPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
@@ -201,7 +202,7 @@ export default function KolkataPage() {
                 </div>
               </Card>
 
-              <Card className="p-6">
+              <Card className={featureCardClass}>
                 <div className="mb-4">
                   <div className="text-yellow-400 text-xl">★★★★★</div>
                 </div>
