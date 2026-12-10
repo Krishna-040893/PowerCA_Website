@@ -4,6 +4,7 @@ import { useSession } from 'next-auth/react'
 import { useState, useEffect, Suspense } from 'react'
 import { PageHero } from '@/components/layout/page-hero'
 import { Reveal } from '@/components/ui/reveal'
+import { Button } from '@/components/ui/button'
 
 interface Subscription {
   id: string
@@ -224,315 +225,202 @@ function PricingContent() {
               </div>
             </div>
           )}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+          {/* Plan cards - plan summary on top, features in an inset panel below (Server Installation featured) */}
+          <div className="mx-auto grid max-w-[1480px] grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+            {([
+              {
+                key: 'server',
+                name: 'Server Installation & Configuration',
+                highlight: 'Base Server cost',
+                tagline: 'Enjoy Zero Subscription Charges Until March 31st 2027!',
+                badge: 'One Time Charge',
+                mrp: '₹50,000',
+                mrpLabel: 'MRP',
+                price: '₹10,000',
+                unit: 'one time',
+                note: '+ Applicable Taxes',
+                features: ['One Time Charge', 'Base Server cost - MRP ₹50,000', 'Zero Subscription Charges Until March 31st 2027'],
+                featured: true,
+                tone: 'amber',
+              },
+              {
+                key: 'annual',
+                name: 'Annual License',
+                highlight: 'Great Opportunity for Prop. Firms',
+                tagline: null,
+                badge: null,
+                mrp: '₹3,000',
+                mrpLabel: null,
+                price: '₹1,500',
+                unit: '/user/per annum',
+                note: '+ Applicable Taxes',
+                features: ['Minimum 5 users', 'Add users according to the per-user cost', 'Onsite support available via affiliates, subject to their terms'],
+                featured: false,
+                tone: 'emerald',
+              },
+              {
+                key: 'lifetime',
+                name: '2 Year Plan',
+                highlight: 'Economical & Inflation Protector',
+                tagline: 'Assured Support for 2 Years',
+                badge: null,
+                mrp: '₹6,000',
+                mrpLabel: null,
+                price: '₹3,000',
+                unit: '/user/2 year',
+                note: '+ Applicable Taxes',
+                features: ['Minimum 5 users', 'Add users according to the per-user cost', 'Onsite support available via affiliates, subject to their terms'],
+                featured: false,
+                tone: 'violet',
+              },
+              {
+                key: 'enterprise',
+                name: 'Large Practitioner',
+                highlight: 'Customizable & Scalable',
+                tagline: 'Your Extended IT Arm',
+                badge: '20+ Users',
+                mrp: null,
+                mrpLabel: null,
+                price: 'Custom Pricing',
+                unit: null,
+                note: 'Tailored for your needs',
+                features: ['Priority Support 24/7', 'Customization', 'Unlimited Users'],
+                featured: false,
+                tone: 'rose',
+              },
+            ] as const).map((plan, index) => {
+              const isSelected = activeCard === plan.key
+              const dark = plan.featured
 
-            {/* Card 1 - Server Installation & Configuration */}
-            <Reveal className="h-full">
-            <div
-              className="relative rounded-2xl h-full flex flex-col bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 border border-gray-100 overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-20px_rgba(16,24,40,0.20)]"
-            >
-              {/* Decorative Background Elements */}
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-blue-200/40 to-indigo-200/40 rounded-full -translate-y-20 translate-x-20"></div>
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-purple-200/30 to-blue-200/30 rounded-full translate-y-16 -translate-x-16"></div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-blue-100/20 rounded-full blur-xl"></div>
+              // Button state per plan - same rules as before
+              const isServer = plan.key === 'server'
+              const isEnterprise = plan.key === 'enterprise'
+              const orderPlan = plan.key === 'lifetime' ? 'onetime' : plan.key
+              const isLoading = !isEnterprise && loadingPlan === orderPlan
+              const isDisabled = isServer
+                ? isLoading || hasServerInstallation
+                : isEnterprise
+                  ? hasServerPlan
+                  : isLoading || hasServerPlan
+              const buttonTitle = isServer
+                ? (hasServerInstallation ? 'You have already purchased the Server Installation & Configuration' : undefined)
+                : (hasServerPlan ? 'Included with your Server Installation plan until March 31st 2027' : undefined)
+              const buttonLabel = isLoading
+                ? 'Please wait...'
+                : isServer
+                  ? (hasServerInstallation ? 'Already Purchased' : 'Unlock Now')
+                  : isEnterprise ? 'Contact TBS' : 'Order Now'
+              const onOrder = () => {
+                if (isEnterprise) setShowEnterpriseModal(true)
+                else if (isServer) handleOrderClick('server', 10000)
+                else if (plan.key === 'annual') handleOrderClick('annual', 1500)
+                else handleOrderClick('onetime', 3000)
+              }
 
-              {/* Marketing Highlight */}
-              <div className="relative py-3.5 text-center overflow-hidden w-full px-6 md:px-8 bg-amber-100 border-b border-amber-200 h-[100px] flex flex-col justify-center">
-                <div className="absolute top-0 bottom-0 w-[30%] animate-shimmer bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
-                <p className="relative text-base text-amber-700 font-semibold">Base Server cost</p>
-                <p className="relative mt-1"><span className="text-base font-bold text-amber-700">MRP:</span> <span className="font-extrabold text-3xl text-amber-800 line-through">₹50,000</span></p>
-              </div>
+              const toneClasses = {
+                amber: dark ? 'bg-amber-300/15 text-amber-200 ring-amber-300/30' : 'bg-amber-50 text-amber-700 ring-amber-200',
+                emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+                violet: 'bg-violet-50 text-violet-700 ring-violet-200',
+                rose: 'bg-rose-50 text-rose-700 ring-rose-200',
+              }[plan.tone]
 
-              <div className="relative z-10 flex flex-col flex-1 justify-center items-center pt-6 px-6 pb-6 md:pt-8 md:px-8 md:pb-8">
-                {/* Special Offer Text */}
-                <p className="text-base md:text-lg font-semibold text-[#001525] mb-5 text-center">
-                  Enjoy Zero Subscription Charges Until March 31st 2027!
-                </p>
-
-                {/* Icon */}
-                <div className="w-14 h-14 bg-gradient-to-br from-[#155dfc] to-indigo-600 rounded-2xl flex items-center justify-center mb-4 shadow-md">
-                  <svg className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-                  </svg>
-                </div>
-
-                {/* Title */}
-                <h3 className="text-lg md:text-xl font-semibold text-[#001525] leading-tight text-center mb-2">Server Installation & Configuration</h3>
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#155dfc]/10 text-[#155dfc] border border-[#155dfc]/20 mb-6">One Time Charge</span>
-
-                {/* Price */}
-                <div className="text-center">
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-2xl text-[#155dfc]">₹</span>
-                    <span className="font-bold text-4xl md:text-5xl text-[#001525]">10,000</span>
-                  </div>
-                  <p className="text-sm mt-3 text-gray-500">+ Applicable Taxes</p>
-                </div>
-
-                {/* Unlock Now Button - Hidden for affiliates */}
-                {!isAffiliate && (
-                  <div className="w-full mt-6">
-                    <button
-                      onClick={() => handleOrderClick('server', 10000)}
-                      disabled={loadingPlan === 'server' || hasServerInstallation}
-                      title={hasServerInstallation ? 'You have already purchased the Server Installation & Configuration' : undefined}
-                      className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        loadingPlan === 'server' || hasServerInstallation
-                          ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                          : 'bg-[#155dfc] text-white hover:bg-[#0f4fd8] cursor-pointer'
-                      }`}
-                    >
-                      {loadingPlan === 'server' ? 'Please wait...' : hasServerInstallation ? 'Already Purchased' : 'Unlock Now'}
-                    </button>
-                    {!session && (
-                      <p className="text-sm text-center mt-2 text-gray-500">
-                        *Please signin to order
-                      </p>
+              return (
+                <Reveal key={plan.key} delay={index * 0.05} className="h-full">
+                  <div className="relative h-full">
+                    {/* Glow behind the featured card */}
+                    {dark && (
+                      <div aria-hidden="true" className="pointer-events-none absolute -inset-2 rounded-[32px] bg-[radial-gradient(60%_50%_at_50%_0%,rgba(21,93,252,0.45),transparent_70%),radial-gradient(50%_40%_at_50%_100%,rgba(99,102,241,0.30),transparent_70%)] blur-2xl" />
                     )}
-                  </div>
-                )}
-              </div>
-            </div>
-            </Reveal>
 
-            {/* Cards 2-4 share one row so they match each other in height; lg:my-10 keeps them 80px shorter than card 1 */}
-            <div className="contents lg:grid lg:col-span-3 lg:grid-cols-3 lg:gap-8 lg:items-stretch lg:my-10">
-
-            {/* Card 2 - Annual Subscription */}
-            <Reveal delay={0.05} className="h-full">
-            <div
-              onClick={() => setActiveCard('annual')}
-              className={`relative rounded-2xl cursor-pointer transition-all duration-300 h-full flex flex-col overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-20px_rgba(16,24,40,0.20)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_24px_48px_-20px_rgba(16,24,40,0.28)] ${
-                activeCard === 'annual'
-                  ? 'bg-[#155dfc] text-white border border-[#155dfc]'
-                  : 'bg-white border border-gray-100'
-              }`}
-            >
-              {/* Marketing Highlight */}
-              <div className={`relative py-3.5 text-center overflow-hidden w-full px-6 md:px-8 h-[84px] flex flex-col justify-center ${activeCard === 'annual' ? 'bg-white/15 border-b border-white/20' : 'bg-emerald-100 border-b border-emerald-200'}`}>
-                <div className={`absolute top-0 bottom-0 w-[30%] animate-shimmer bg-gradient-to-r from-transparent ${activeCard === 'annual' ? 'via-white/20' : 'via-white/60'} to-transparent`}></div>
-                <p className={`relative font-semibold text-base ${activeCard === 'annual' ? 'text-white' : 'text-emerald-700'}`}>Great Opportunity for Prop. Firms</p>
-              </div>
-
-              <div className="relative z-10 flex flex-col flex-1 p-5 md:p-6">
-                {/* Header */}
-                <div className="text-center mb-4">
-                  <h3 className={`text-xl md:text-2xl font-semibold ${activeCard === 'annual' ? 'text-white' : 'text-[#001525]'}`}>Annual License</h3>
-                </div>
-
-                {/* Pricing Section Wrapper */}
-                <div className="flex flex-col justify-center">
-                  <div className="text-center">
-                    <div className="flex flex-col items-center gap-1">
-                      <span className={`line-through text-3xl md:text-[2.25rem] font-bold ${activeCard === 'annual' ? 'text-white/50' : 'text-gray-500'}`}>₹3,000</span>
-                      <span className={`text-[2rem] md:text-[2.25rem] font-bold ${activeCard === 'annual' ? 'text-white' : 'text-[#001525]'}`}>₹1,500</span>
-                    </div>
-                    <p className={`text-lg font-semibold mt-3 ${activeCard === 'annual' ? 'text-white' : 'text-[#155dfc]'}`}>/user/per annum</p>
-                    <p className={`text-sm mt-1 ${activeCard === 'annual' ? 'text-white/70' : 'text-gray-500'}`}>+ Applicable Taxes</p>
-                  </div>
-                </div>
-
-                {/* Features */}
-                <div className="space-y-3 mb-5 mt-6">
-                  {['Minimum 5 users', 'Add users according to the per-user cost', 'Onsite support available via affiliates, subject to their terms'].map((feature, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <svg className={`w-5 h-5 mt-0.5 flex-shrink-0 ${activeCard === 'annual' ? 'text-white' : 'text-[#155dfc]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span className={`text-[15px] leading-relaxed ${activeCard === 'annual' ? 'text-white/90' : 'text-gray-500'}`}>{feature}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Order Now Button - Hidden for affiliates */}
-                {!isAffiliate && (
-                  <div className="mt-auto">
-                    <button
-                      onClick={(e) => { e.stopPropagation(); handleOrderClick('annual', 1500); }}
-                      disabled={loadingPlan === 'annual' || hasServerPlan}
-                      title={hasServerPlan ? 'Included with your Server Installation plan until March 31st 2027' : undefined}
-                      className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        loadingPlan === 'annual' || hasServerPlan
-                          ? 'bg-gray-300 text-gray-500 !cursor-not-allowed'
-                          : activeCard === 'annual'
-                            ? 'bg-white text-[#155dfc] hover:bg-gray-50'
-                            : 'bg-[#155dfc] text-white hover:bg-[#0f4fd8]'
-                      } cursor-pointer`}
+                    <div
+                      onClick={() => setActiveCard(plan.key)}
+                      className={`relative flex h-full cursor-pointer flex-col rounded-[26px] p-2 transition-all duration-300 ${
+                        dark
+                          ? 'bg-[#001525] text-white shadow-[0_24px_60px_-24px_rgba(0,21,37,0.65)]'
+                          : 'bg-white text-[#001525] ring-1 ring-gray-200 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-24px_rgba(16,24,40,0.22)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_24px_48px_-24px_rgba(16,24,40,0.30)]'
+                      } ${isSelected ? 'ring-2 ring-[#155dfc]' : ''}`}
                     >
-                      {loadingPlan === 'annual' ? 'Please wait...' : 'Order Now'}
-                    </button>
-                    {!session && (
-                      <p className={`text-sm text-center mt-2 ${activeCard === 'annual' ? 'text-white/80' : 'text-gray-500'}`}>
-                        *Please signin to order
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-            </Reveal>
+                      {/* Plan summary */}
+                      <div className="flex flex-col px-4 pb-5 pt-4 sm:px-5 sm:pt-5">
+                        {/* Highlight label with the shimmer glow */}
+                        <span className={`relative inline-flex w-fit items-center overflow-hidden rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${toneClasses}`}>
+                          <span aria-hidden="true" className={`absolute inset-y-0 w-[40%] animate-shimmer bg-gradient-to-r from-transparent ${dark ? 'via-white/25' : 'via-white/80'} to-transparent`} />
+                          <span className="relative">{plan.highlight}</span>
+                        </span>
 
-            {/* Card 3 - One Time Payment (5 Year Plan) */}
-            <Reveal delay={0.1} className="h-full">
-            <div
-              onClick={() => setActiveCard('lifetime')}
-              className={`relative rounded-2xl cursor-pointer transition-all duration-300 h-full flex flex-col overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-20px_rgba(16,24,40,0.20)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_24px_48px_-20px_rgba(16,24,40,0.28)] ${
-                activeCard === 'lifetime'
-                  ? 'bg-[#155dfc] text-white border border-[#155dfc]'
-                  : 'bg-white border border-gray-100'
-              }`}
-            >
-              {/* Background Pattern - Only show when active */}
-              {activeCard === 'lifetime' && (
-                <div className="absolute inset-0 opacity-10 overflow-hidden rounded-3xl pointer-events-none">
-                  <div className="absolute top-8 left-8 w-48 h-48">
-                    <div className="grid grid-cols-6 grid-rows-6 h-full gap-1">
-                      {Array.from({ length: 36 }).map((_, i) => (
-                        <div key={i} className="bg-white rounded-sm opacity-20" />
-                      ))}
+                        <div className="mt-4 flex flex-wrap items-center gap-2">
+                          <h3 className="text-lg font-semibold leading-snug">{plan.name}</h3>
+                          {plan.badge && (
+                            <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${dark ? 'bg-[#155dfc]/25 text-blue-100' : 'bg-purple-100 text-purple-700'}`}>
+                              {plan.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className={`mt-1 min-h-[40px] text-sm leading-5 ${dark ? 'text-white/60' : 'text-gray-500'}`}>
+                          {plan.tagline || ' '}
+                        </p>
+
+                        {/* Price */}
+                        <div className="mt-5">
+                          {plan.mrp ? (
+                            <p className={`text-sm ${dark ? 'text-white/50' : 'text-gray-400'}`}>
+                              {plan.mrpLabel && <span className="mr-1">{plan.mrpLabel}:</span>}
+                              <span className="line-through">{plan.mrp}</span>
+                            </p>
+                          ) : (
+                            <p className="text-sm">&nbsp;</p>
+                          )}
+                          <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+                            <span className={`font-semibold tracking-tight tabular-nums ${plan.unit ? 'text-4xl' : 'text-3xl'} ${dark ? 'text-white' : 'text-[#001525]'}`}>
+                              {plan.price}
+                            </span>
+                            {plan.unit && (
+                              <span className={`text-sm font-medium ${dark ? 'text-blue-200' : 'text-[#155dfc]'}`}>{plan.unit}</span>
+                            )}
+                          </div>
+                          <p className={`mt-1 text-xs ${dark ? 'text-white/50' : 'text-gray-500'}`}>{plan.note}</p>
+                        </div>
+
+                        {/* Order button - hidden for affiliates */}
+                        {!isAffiliate && (
+                          <div className="mt-5">
+                            <Button
+                              type="button"
+                              size="sm"
+                              onClick={(e) => { e.stopPropagation(); onOrder() }}
+                              disabled={isDisabled}
+                              title={buttonTitle}
+                              className={
+                                dark
+                                  ? 'inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:opacity-100 disabled:bg-white/10 disabled:text-white/50 disabled:shadow-none'
+                                  : 'inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] hover:bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)] hover:text-white disabled:opacity-100 disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none'
+                              }
+                            >
+                              {buttonLabel}
+                            </Button>
+                            {!session && !isEnterprise && (
+                              <p className={`mt-2 text-xs ${dark ? 'text-white/60' : 'text-gray-500'}`}>*Please signin to order</p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Features - inset panel */}
+                      <ul className={`mt-auto flex-1 space-y-3 rounded-[20px] px-4 py-5 sm:px-5 ${dark ? 'bg-white text-[#001525]' : 'bg-gray-100/80'}`}>
+                        {plan.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2.5 text-sm leading-5 text-gray-700">
+                            <svg className="mt-0.5 h-4 w-4 shrink-0 text-[#001525]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                </div>
-              )}
-
-              {/* Marketing Highlight */}
-              <div className={`relative py-3.5 text-center overflow-hidden w-full px-6 md:px-8 h-[84px] flex flex-col justify-center ${activeCard === 'lifetime' ? 'bg-white/15 border-b border-white/20' : 'bg-violet-100 border-b border-violet-200'}`}>
-                <div className={`absolute top-0 bottom-0 w-[30%] animate-shimmer bg-gradient-to-r from-transparent ${activeCard === 'lifetime' ? 'via-white/20' : 'via-white/60'} to-transparent`}></div>
-                <p className={`relative font-semibold text-base leading-tight ${activeCard === 'lifetime' ? 'text-white' : 'text-violet-700'}`}>Economical & Inflation Protector</p>
-                <p className={`relative text-sm mt-0.5 ${activeCard === 'lifetime' ? 'text-white/80' : 'text-violet-600'}`}>Assured Support for 2 Years</p>
-              </div>
-
-              <div className="relative z-10 flex flex-col flex-1 p-5 md:p-6">
-                {/* Header */}
-                <div className="text-center mb-4">
-                  <h3 className={`text-xl md:text-2xl font-semibold ${activeCard === 'lifetime' ? 'text-white' : 'text-[#001525]'}`}>2 Year Plan</h3>
-                </div>
-
-                {/* Pricing Section Wrapper */}
-                <div className="flex flex-col justify-center">
-                  <div className="text-center">
-                    <div className="flex flex-col items-center gap-1">
-                      <span className={`line-through text-3xl md:text-[2.25rem] font-bold ${activeCard === 'lifetime' ? 'text-white/50' : 'text-gray-500'}`}>₹6,000</span>
-                      <span className={`text-[2rem] md:text-[2.25rem] font-bold ${activeCard === 'lifetime' ? 'text-white' : 'text-[#001525]'}`}>₹3,000</span>
-                    </div>
-                    <p className={`text-lg font-semibold mt-3 ${activeCard === 'lifetime' ? 'text-white' : 'text-[#155dfc]'}`}>/user/2 year</p>
-                    <p className={`text-sm mt-1 ${activeCard === 'lifetime' ? 'text-white/70' : 'text-gray-500'}`}>+ Applicable Taxes</p>
-                  </div>
-                </div>
-
-                {/* Features */}
-                <div className="space-y-3 mb-5 mt-6">
-                  {['Minimum 5 users', 'Add users according to the per-user cost', 'Onsite support available via affiliates, subject to their terms'].map((feature, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <svg className={`w-5 h-5 mt-0.5 flex-shrink-0 ${activeCard === 'lifetime' ? 'text-white' : 'text-[#155dfc]'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span className={`text-[15px] leading-relaxed ${activeCard === 'lifetime' ? 'text-white/90' : 'text-gray-500'}`}>{feature}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Order Now Button - Hidden for affiliates */}
-                {!isAffiliate && (
-                  <div className="mt-auto">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleOrderClick('onetime', 3000);
-                      }}
-                      disabled={loadingPlan === 'onetime' || hasServerPlan}
-                      title={hasServerPlan ? 'Included with your Server Installation plan until March 31st 2027' : undefined}
-                      className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        loadingPlan === 'onetime' || hasServerPlan
-                          ? 'bg-gray-300 text-gray-500 !cursor-not-allowed'
-                          : activeCard === 'lifetime'
-                            ? 'bg-white text-[#155dfc] hover:bg-gray-50'
-                            : 'bg-[#155dfc] text-white hover:bg-[#0f4fd8]'
-                      } cursor-pointer`}
-                    >
-                      {loadingPlan === 'onetime' ? 'Please wait...' : 'Order Now'}
-                    </button>
-                    {!session && (
-                      <p className={`text-sm text-center mt-2 ${activeCard === 'lifetime' ? 'text-white/80' : 'text-gray-500'}`}>
-                        *Please signin to order
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-            </Reveal>
-
-            {/* Card 4 - Large Practitioner / Enterprise */}
-            <Reveal delay={0.15} className="h-full">
-            <div
-              onClick={() => setActiveCard('enterprise')}
-              className={`relative rounded-2xl cursor-pointer transition-all duration-300 h-full flex flex-col overflow-hidden shadow-[0_1px_2px_rgba(16,24,40,0.04),0_16px_40px_-20px_rgba(16,24,40,0.20)] hover:shadow-[0_1px_2px_rgba(16,24,40,0.06),0_24px_48px_-20px_rgba(16,24,40,0.28)] ${
-                activeCard === 'enterprise'
-                  ? 'bg-gradient-to-br from-purple-600 to-indigo-700 text-white border-2 border-purple-500'
-                  : 'bg-white border border-gray-100'
-              }`}
-            >
-              {/* Marketing Highlight */}
-              <div className={`relative py-3.5 text-center overflow-hidden w-full px-6 md:px-8 h-[84px] flex flex-col justify-center ${activeCard === 'enterprise' ? 'bg-white/15 border-b border-white/20' : 'bg-rose-100 border-b border-rose-200'}`}>
-                <div className={`absolute top-0 bottom-0 w-[30%] animate-shimmer bg-gradient-to-r from-transparent ${activeCard === 'enterprise' ? 'via-white/20' : 'via-white/60'} to-transparent`}></div>
-                <p className={`relative font-semibold text-base ${activeCard === 'enterprise' ? 'text-white' : 'text-rose-700'}`}>Customizable & Scalable</p>
-                <p className={`relative text-sm mt-0.5 ${activeCard === 'enterprise' ? 'text-white/80' : 'text-rose-700'}`}>Your Extended IT Arm</p>
-              </div>
-
-              <div className="relative z-10 flex flex-col flex-1 p-5 md:p-6">
-                {/* Header */}
-                <div className="text-center mb-3">
-                  <h3 className={`text-xl md:text-2xl font-semibold ${activeCard === 'enterprise' ? 'text-white' : 'text-[#001525]'}`}>Large Practitioner</h3>
-                  <span className={`inline-block mt-3 px-3 py-1 rounded-full text-xs font-medium ${activeCard === 'enterprise' ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-700'}`}>20+ Users</span>
-                </div>
-
-                {/* Pricing Section */}
-                <div className="h-[110px] flex flex-col justify-center">
-                  <div className="text-center">
-                    <div className="flex items-baseline justify-center gap-1">
-                      <span className={`font-bold text-3xl md:text-3xl ${activeCard === 'enterprise' ? 'text-white' : 'text-[#001525]'}`}>Custom Pricing</span>
-                    </div>
-                    <p className={`text-sm mt-3 ${activeCard === 'enterprise' ? 'text-white/70' : 'text-gray-500'}`}>Tailored for your needs</p>
-                  </div>
-                </div>
-
-                {/* Features */}
-                <div className="space-y-3 mb-5">
-                  {['Priority Support 24/7', 'Customization', 'Unlimited Users'].map((feature, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <svg className={`w-5 h-5 mt-0.5 flex-shrink-0 ${activeCard === 'enterprise' ? 'text-white' : 'text-purple-600'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span className={`text-[15px] leading-relaxed ${activeCard === 'enterprise' ? 'text-white/90' : 'text-gray-500'}`}>{feature}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Contact TBS Button - Hidden for affiliates */}
-                {!isAffiliate && (
-                  <div className="mt-auto">
-                    <button
-                      onClick={(e) => { e.stopPropagation(); setShowEnterpriseModal(true); }}
-                      disabled={hasServerPlan}
-                      title={hasServerPlan ? 'Included with your Server Installation plan until March 31st 2027' : undefined}
-                      className={`w-full h-12 rounded-full text-base font-medium shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(16,24,40,0.35)] transition-colors ${
-                        hasServerPlan
-                          ? 'bg-gray-300 text-gray-500 !cursor-not-allowed'
-                          : activeCard === 'enterprise'
-                          ? 'bg-white text-purple-600 hover:bg-gray-50'
-                          : 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:from-purple-700 hover:to-indigo-700'
-                      } cursor-pointer`}
-                    >
-                      Contact TBS
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-            </Reveal>
-            </div>
-
+                </Reveal>
+              )
+            })}
           </div>
 
           </>
