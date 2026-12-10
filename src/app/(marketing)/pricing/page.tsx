@@ -356,19 +356,19 @@ function PricingContent() {
                             </span>
                           )}
                         </div>
-                        <p className={`mt-1 min-h-[40px] text-sm leading-5 ${dark ? 'text-white/60' : 'text-gray-500'}`}>
+                        <p className={`mt-1.5 min-h-[48px] text-sm leading-6 ${dark ? 'text-white/60' : 'text-gray-500'}`}>
                           {plan.tagline || ' '}
                         </p>
 
                         {/* Price */}
                         <div className="mt-5">
                           {plan.mrp ? (
-                            <p className={`text-sm ${dark ? 'text-white/50' : 'text-gray-400'}`}>
+                            <p className={`text-lg font-medium leading-7 ${dark ? 'text-white/50' : 'text-gray-400'}`}>
                               {plan.mrpLabel && <span className="mr-1">{plan.mrpLabel}:</span>}
                               <span className="line-through">{plan.mrp}</span>
                             </p>
                           ) : (
-                            <p className="text-sm">&nbsp;</p>
+                            <p className="text-lg leading-7">&nbsp;</p>
                           )}
                           <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
                             <span className={`font-semibold tracking-tight tabular-nums ${plan.unit ? 'text-4xl' : 'text-3xl'} ${dark ? 'text-white' : 'text-[#001525]'}`}>
@@ -408,8 +408,8 @@ function PricingContent() {
                       {/* Features - inset panel */}
                       <ul className={`mt-auto flex-1 space-y-3 rounded-[20px] px-4 py-5 sm:px-5 ${dark ? 'bg-white text-[#001525]' : 'bg-gray-100/80'}`}>
                         {plan.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2.5 text-sm leading-5 text-gray-700">
-                            <svg className="mt-0.5 h-4 w-4 shrink-0 text-[#001525]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                          <li key={feature} className="flex items-start gap-2.5 text-sm leading-6 text-gray-700">
+                            <svg className="mt-1 h-4 w-4 shrink-0 text-[#001525]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                             </svg>
                             <span>{feature}</span>
