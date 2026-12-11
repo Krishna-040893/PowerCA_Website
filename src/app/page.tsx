@@ -274,8 +274,8 @@ export default function Home() {
                 </svg>
               </a>
               <a
-                href="/docs/PowercaPromoters.pdf"
-                download="PowercaPromoters.pdf"
+                href="/docs/PowerCA_The_Promoters_Story.pdf"
+                download="PowerCA_The_Promoters_Story.pdf"
                 className="group inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#001525]/45 bg-white/60 backdrop-blur-sm px-6 py-3 text-sm sm:text-base font-medium text-[#001525] transition-all duration-200 hover:border-[#001525]/70 hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001525]/30 w-auto min-w-[220px] sm:min-w-[200px] font-inter"
               >
                 <span>Promoter&apos;s Perspective</span>
