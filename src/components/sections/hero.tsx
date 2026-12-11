@@ -15,8 +15,8 @@ export function HeroSection() {
   const handleDownload = () => {
     // Create a temporary link element to force download
     const link = document.createElement('a')
-    link.href = '/docs/PowercaPromoters.pdf'
-    link.download = 'PowercaPromoters.pdf'
+    link.href = '/docs/PowerCA_The_Promoters_Story.pdf'
+    link.download = 'PowerCA_The_Promoters_Story.pdf'
     link.target = '_blank'
     document.body.appendChild(link)
     link.click()
