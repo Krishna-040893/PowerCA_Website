@@ -252,8 +252,7 @@ export function VisitorLeadPopup() {
                       id="visitor-icai-id"
                       value={icaiId}
                       onChange={(e) => setIcaiId(e.target.value.toUpperCase())}
-                      className={`${fieldClass} uppercase placeholder:normal-case`}
-                      placeholder={LEAD_ROLES[role].idPlaceholder}
+                      className={`${fieldClass} uppercase`}
                       maxLength={14}
                       autoComplete="off"
                       inputMode={role === 'practising-ca' ? 'numeric' : 'text'}
@@ -263,7 +262,8 @@ export function VisitorLeadPopup() {
                     {errors.icaiId ? (
                       <p className="mt-1.5 text-xs text-red-500">{errors.icaiId}</p>
                     ) : (
-                      <p id="visitor-icai-id-hint" className="mt-1.5 text-xs text-gray-500">
+                      <p id="visitor-icai-id-hint" className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-500">
+                        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#155dfc]" />
                         {LEAD_ROLES[role].idHint}
                       </p>
                     )}

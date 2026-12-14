@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Who the welcome popup accepts, and how each kind of visitor proves it.
  * Shared by the popup (instant feedback) and the API route (the real check).
  *
@@ -10,22 +10,19 @@ export const LEAD_ROLES = {
   'practising-ca': {
     label: 'Practising CA',
     idLabel: 'ICAI Membership Number',
-    idPlaceholder: 'e.g. 212345',
-    idHint: '6-digit number on your ICAI membership certificate',
+    idHint: 'For ICAI-registered Chartered Accountants only. Every number is verified with ICAI.',
     pattern: /^\d{6}$/,
   },
   'ca-firm': {
     label: 'CA Firm',
     idLabel: 'Firm Registration Number (FRN)',
-    idPlaceholder: 'e.g. 012345S',
-    idHint: '6 digits followed by the region letter (N, S, E, W or C)',
+    idHint: 'For ICAI-registered CA firms only. Every number is verified with ICAI.',
     pattern: /^\d{6}[NSEWC]$/,
   },
   'ca-student': {
     label: 'CA Student',
     idLabel: 'ICAI Student Registration Number',
-    idPlaceholder: 'e.g. SRO0123456',
-    idHint: 'Region code (NRO, SRO, ERO, WRO or CRO) followed by 7 digits',
+    idHint: 'For ICAI-registered CA students only. Every number is verified with ICAI.',
     pattern: /^(NRO|SRO|ERO|WRO|CRO)\d{7}$/,
   },
 } as const
