@@ -8,6 +8,13 @@ import { createErrorResponse, isServiceConfigured, ErrorType } from '@/lib/error
 import { sanitizeRequired } from '@/lib/sanitize'
 import { forwardEnquiryToCrm } from '@/lib/crm'
 import { sendVisitorLeadEmail } from '@/lib/send-emails'
+import {
+  LEAD_ROLES,
+  isDisposableEmail,
+  isLeadRole,
+  isValidIcaiId,
+  normalizeIcaiId,
+} from '@/lib/lead-qualification'
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // E.164-ish: optional +, 10 to 15 digits once spaces/dashes are removed.
@@ -47,6 +54,33 @@ async function handleVisitorLead(request: NextRequest) {
   if (!phoneRegex.test(phone)) {
     return createErrorResponse(ErrorType.VALIDATION, 'Invalid mobile number', { statusCode: 400 })
   }
+  if (isDisposableEmail(email)) {
+    return createErrorResponse(
+      ErrorType.VALIDATION,
+      'Please use your regular email address, not a temporary one',
+      { statusCode: 400 }
+    )
+  }
+
+  // Only CAs, CA firms and CA students are accepted, each with a well-formed ICAI number.
+  const role = data.role
+  if (!isLeadRole(role)) {
+    return createErrorResponse(
+      ErrorType.VALIDATION,
+      'This is for Chartered Accountants and CA students only',
+      { statusCode: 400 }
+    )
+  }
+  const roleInfo = LEAD_ROLES[role]
+  const icaiId = normalizeIcaiId(sanitizeRequired(data.icaiId))
+  if (!isValidIcaiId(role, icaiId)) {
+    return createErrorResponse(
+      ErrorType.VALIDATION,
+      `Please enter a valid ${roleInfo.idLabel}`,
+      { statusCode: 400 }
+    )
+  }
+  const message = `${POPUP_MESSAGE} Role: ${roleInfo.label}. ${roleInfo.idLabel}: ${icaiId}.`
 
   let contactId: string | undefined
   if (isServiceConfigured('NEXT_PUBLIC_SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY')) {
@@ -56,7 +90,7 @@ async function handleVisitorLead(request: NextRequest) {
     )
     const { data: row, error } = await supabase
       .from('contacts')
-      .insert([{ name, email, phone, message: POPUP_MESSAGE, status: 'new' }])
+      .insert([{ name, email, phone, message, status: 'new' }])
       .select('id')
       .single()
 
@@ -79,12 +113,19 @@ async function handleVisitorLead(request: NextRequest) {
     name,
     email,
     phone,
-    message: POPUP_MESSAGE,
+    message,
     pageUrl,
   })
 
   // Email the team; a mail failure must not fail the visitor's submission.
-  await sendVisitorLeadEmail({ name, email, phone, pageUrl })
+  await sendVisitorLeadEmail({
+    name,
+    email,
+    phone,
+    role: roleInfo.label,
+    idLabel: roleInfo.idLabel,
+    icaiId,
+  })
 
   logger.info('Visitor lead captured', { contactId })
   return NextResponse.json({ success: true })
