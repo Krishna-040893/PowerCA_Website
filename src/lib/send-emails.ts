@@ -19,6 +19,9 @@ interface VisitorLeadEmailData {
   name: string
   email: string
   phone: string
+  role: string
+  idLabel: string
+  icaiId: string
   pageUrl?: string
 }
 
@@ -39,6 +42,9 @@ export async function sendVisitorLeadEmail(data: VisitorLeadEmailData) {
         <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
         <p><strong>Mobile:</strong> ${escapeHtml(data.phone)}</p>
+        <p><strong>I am a:</strong> ${escapeHtml(data.role)}</p>
+        <p><strong>${escapeHtml(data.idLabel)}:</strong> ${escapeHtml(data.icaiId)}</p>
+        <p style="color:#6b7280;font-size:13px">The number's format was checked automatically. Please confirm it on icai.org before treating this as a verified member.</p>
         ${data.pageUrl ? `<p><strong>Page:</strong> ${escapeHtml(data.pageUrl)}</p>` : ''}
         <p><strong>Submitted:</strong> ${submittedAt} IST</p>
       `,

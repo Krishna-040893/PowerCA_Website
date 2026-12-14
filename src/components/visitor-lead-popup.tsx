@@ -5,13 +5,24 @@ import { usePathname } from 'next/navigation'
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { ArrowRight, CheckCircle2, Loader2, ShieldCheck, Sparkles, X } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, CheckCircle2, ChevronDown, Info, Loader2, ShieldCheck, Sparkles, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import {
+  LEAD_ROLES,
+  OTHER_ROLE,
+  isDisposableEmail,
+  isLeadRole,
+  isValidIcaiId,
+  normalizeIcaiId,
+  type LeadRole,
+} from '@/lib/lead-qualification'
 
 const STORAGE_KEY = 'powerca_visitor_popup'
-// Opens as soon as the page has loaded; the drop-in animation is the only lead-in.
-const SHOW_AFTER_MS = 0
+// Waits 20 seconds so visitors can look around the site before the popup appears.
+const SHOW_AFTER_MS = 20_000
 // After a visitor closes the popup without submitting, leave them alone this long.
 const DISMISS_FOR_MS = 7 * 24 * 60 * 60 * 1000
 
@@ -57,7 +68,16 @@ export function VisitorLeadPopup() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
-  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; form?: string }>({})
+  const [role, setRole] = useState<LeadRole | typeof OTHER_ROLE | ''>('')
+  const [icaiId, setIcaiId] = useState('')
+  const [errors, setErrors] = useState<{
+    name?: string
+    role?: string
+    icaiId?: string
+    email?: string
+    phone?: string
+    form?: string
+  }>({})
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
 
@@ -67,7 +87,7 @@ export function VisitorLeadPopup() {
     // `?welcome-popup` in the URL always opens it, for checking it after it was closed.
     const forced = new URLSearchParams(window.location.search).has('welcome-popup')
     if (excluded || (!forced && !shouldShow())) return
-    const timer = setTimeout(() => setOpen(true), SHOW_AFTER_MS)
+    const timer = setTimeout(() => setOpen(true), forced ? 0 : SHOW_AFTER_MS)
     return () => clearTimeout(timer)
   }, [excluded])
 
@@ -80,7 +100,13 @@ export function VisitorLeadPopup() {
     e.preventDefault()
     const nextErrors: typeof errors = {}
     if (!name.trim()) nextErrors.name = 'Please enter your name'
+    if (!isLeadRole(role)) {
+      nextErrors.role = 'Please choose Practising CA, CA Firm or CA Student'
+    } else if (!isValidIcaiId(role, icaiId)) {
+      nextErrors.icaiId = `Please enter a valid ${LEAD_ROLES[role].idLabel}`
+    }
     if (!emailRegex.test(email.trim())) nextErrors.email = 'Please enter a valid email address'
+    else if (isDisposableEmail(email)) nextErrors.email = 'Please use your regular email address, not a temporary one'
     if (!phone || !isValidPhoneNumber(phone)) nextErrors.phone = 'Please enter a valid mobile number'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
@@ -90,7 +116,13 @@ export function VisitorLeadPopup() {
       const res = await fetch('/api/visitor-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), phone }),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone,
+          role,
+          icaiId: normalizeIcaiId(icaiId),
+        }),
       })
       if (!res.ok) {
         const body = await res.json().catch(() => null)
@@ -169,6 +201,76 @@ export function VisitorLeadPopup() {
                 </div>
 
                 <div>
+                  <label htmlFor="visitor-role" className={labelClass}>I am a</label>
+                  <div className="relative">
+                    <select
+                      id="visitor-role"
+                      value={role}
+                      onChange={(e) => {
+                        setRole(e.target.value as typeof role)
+                        setIcaiId('')
+                        setErrors((prev) => ({ ...prev, role: undefined, icaiId: undefined }))
+                      }}
+                      className={cn(fieldClass, 'cursor-pointer appearance-none pr-10', !role && 'text-gray-400')}
+                      aria-invalid={!!errors.role}
+                    >
+                      <option value="" disabled>Select one</option>
+                      {(Object.keys(LEAD_ROLES) as LeadRole[]).map((key) => (
+                        <option key={key} value={key} className="text-[#001525]">
+                          {LEAD_ROLES[key].label}
+                        </option>
+                      ))}
+                      <option value={OTHER_ROLE} className="text-[#001525]">Other</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                  </div>
+                  {errors.role && <p className="mt-1.5 text-xs text-red-500">{errors.role}</p>}
+                </div>
+
+                {role === OTHER_ROLE && (
+                  <div className="flex gap-2.5 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800 ring-1 ring-amber-100">
+                    <Info className="mt-1 h-4 w-4 shrink-0" />
+                    <p>
+                      Power CA is built for Chartered Accountants and CA students. For any other enquiry,
+                      please{' '}
+                      <Link
+                        href="/contact"
+                        onClick={() => handleOpenChange(false)}
+                        className="font-medium underline underline-offset-2"
+                      >
+                        contact us
+                      </Link>
+                      .
+                    </p>
+                  </div>
+                )}
+
+                {isLeadRole(role) && (
+                  <div>
+                    <label htmlFor="visitor-icai-id" className={labelClass}>{LEAD_ROLES[role].idLabel}</label>
+                    <input
+                      id="visitor-icai-id"
+                      value={icaiId}
+                      onChange={(e) => setIcaiId(e.target.value.toUpperCase())}
+                      className={`${fieldClass} uppercase placeholder:normal-case`}
+                      placeholder={LEAD_ROLES[role].idPlaceholder}
+                      maxLength={14}
+                      autoComplete="off"
+                      inputMode={role === 'practising-ca' ? 'numeric' : 'text'}
+                      aria-invalid={!!errors.icaiId}
+                      aria-describedby="visitor-icai-id-hint"
+                    />
+                    {errors.icaiId ? (
+                      <p className="mt-1.5 text-xs text-red-500">{errors.icaiId}</p>
+                    ) : (
+                      <p id="visitor-icai-id-hint" className="mt-1.5 text-xs text-gray-500">
+                        {LEAD_ROLES[role].idHint}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <div>
                   <label htmlFor="visitor-email" className={labelClass}>Email ID</label>
                   <input
                     id="visitor-email"
@@ -211,7 +313,7 @@ export function VisitorLeadPopup() {
                   <Button
                     type="submit"
                     size="sm"
-                    disabled={submitting}
+                    disabled={submitting || role === OTHER_ROLE}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] hover:bg-[#155dfc] hover:text-white hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)]"
                   >
                     {submitting ? (
