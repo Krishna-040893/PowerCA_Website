@@ -22,7 +22,6 @@ interface VisitorLeadEmailData {
   role: string
   idLabel: string
   icaiId: string
-  pageUrl?: string
 }
 
 /** Notifies the team when a visitor shares their details through the welcome popup. */
@@ -45,7 +44,6 @@ export async function sendVisitorLeadEmail(data: VisitorLeadEmailData) {
         <p><strong>I am a:</strong> ${escapeHtml(data.role)}</p>
         <p><strong>${escapeHtml(data.idLabel)}:</strong> ${escapeHtml(data.icaiId)}</p>
         <p style="color:#6b7280;font-size:13px">The number's format was checked automatically. Please confirm it on icai.org before treating this as a verified member.</p>
-        ${data.pageUrl ? `<p><strong>Page:</strong> ${escapeHtml(data.pageUrl)}</p>` : ''}
         <p><strong>Submitted:</strong> ${submittedAt} IST</p>
       `,
     })

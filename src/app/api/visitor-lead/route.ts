@@ -125,7 +125,6 @@ async function handleVisitorLead(request: NextRequest) {
     role: roleInfo.label,
     idLabel: roleInfo.idLabel,
     icaiId,
-    pageUrl,
   })
 
   logger.info('Visitor lead captured', { contactId })
