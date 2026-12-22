@@ -6,7 +6,7 @@ import {useAdminAuth  } from '@/hooks/useAdminAuth'
 import Link from 'next/link'
 import Image from 'next/image'
 import {cn  } from '@/lib/utils'
-import { Users, LogOut, Menu, X, ChevronLeft, ChevronRight, ChevronsLeft, ChevronDown, LayoutDashboard, Calendar, FileText, UserCheck, UsersRound, CreditCard, ShoppingCart, Globe, Mail, Wallet, Handshake, FileSignature, Building2, Images, Star } from 'lucide-react'
+import { Users, LogOut, Menu, X, ChevronLeft, ChevronRight, ChevronsLeft, ChevronDown, LayoutDashboard, Calendar, FileText, UserCheck, UsersRound, CreditCard, ShoppingCart, Globe, Mail, Wallet, Handshake, FileSignature, Building2, Images, Star, Video } from 'lucide-react'
 import {Avatar, AvatarFallback  } from '@/components/ui/avatar'
 import {DropdownMenu,
   DropdownMenuContent,
@@ -27,7 +27,7 @@ interface NavItem {
   icon: React.ElementType
   badge?: string | number
   badgeVariant?: 'default' | 'secondary' | 'destructive' | 'outline'
-  countKey?: 'bookings' | 'registrations' | 'affiliates' | 'pendingApprovals' | 'approvedAffiliates' | 'referrals' | 'pendingPayments' | 'affiliatePayments' | 'payments' | 'paymentOrders' | 'newsletterSubscribers' | 'blogPosts' | 'agreements' | 'enterpriseInquiries'
+  countKey?: 'bookings' | 'registrations' | 'affiliates' | 'pendingApprovals' | 'approvedAffiliates' | 'referrals' | 'pendingPayments' | 'affiliatePayments' | 'payments' | 'paymentOrders' | 'newsletterSubscribers' | 'blogPosts' | 'agreements' | 'enterpriseInquiries' | 'webinarRegistrations'
   subItems?: { title: string; href: string }[]
 }
 
@@ -51,6 +51,7 @@ interface Counts {
   blogPosts: number
   agreements: number
   enterpriseInquiries: number
+  webinarRegistrations: number
 }
 
 const getBaseNavigation = (): NavSection[] => [
@@ -78,6 +79,7 @@ const getBaseNavigation = (): NavSection[] => [
       },
       { title: 'Newsletter Subscribers', href: '/admin/newsletter-subscribers', icon: Mail, countKey: 'newsletterSubscribers', badgeVariant: 'default' },
       { title: 'Enterprise Inquiries', href: '/admin/enterprise-inquiries', icon: Building2, countKey: 'enterpriseInquiries', badgeVariant: 'default' },
+      { title: 'Webinar Registrations', href: '/admin/webinar-registrations', icon: Video, countKey: 'webinarRegistrations', badgeVariant: 'default' },
     ]
   },
   {
@@ -160,7 +162,8 @@ export function AdminSidebarLayout({ children }: AdminSidebarLayoutProps) {
       newsletterSubscribers: 0,
       blogPosts: 0,
       agreements: 0,
-      enterpriseInquiries: 0
+      enterpriseInquiries: 0,
+      webinarRegistrations: 0
     }
   })
   const pathname = usePathname()
