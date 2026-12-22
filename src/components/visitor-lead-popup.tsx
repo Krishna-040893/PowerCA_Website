@@ -31,7 +31,7 @@ const EXCLUDED_PREFIXES = [
   '/admin', '/admin-login', '/affiliate', '/affiliate-login', '/affiliate-register',
   '/login', '/register', '/forgot-password', '/reset-password', '/account', '/account-setup',
   '/dashboard', '/checkout', '/payment-success', '/payment-failed', '/setup',
-  '/book-demo', '/contact', '/email-preview', '/debug', '/test-registrations',
+  '/book-demo', '/contact', '/live-webinar', '/email-preview', '/debug', '/test-registrations',
 ]
 
 type Stored = { status: 'submitted' } | { status: 'dismissed'; at: number }

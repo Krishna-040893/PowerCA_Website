@@ -30,7 +30,8 @@ export async function GET(_request: NextRequest) {
           paymentOrders: 0,
           newsletterSubscribers: 0,
           blogPosts: 0,
-          enterpriseInquiries: 0
+          enterpriseInquiries: 0,
+          webinarRegistrations: 0
         },
         { status: 200 }
       )
@@ -58,7 +59,8 @@ export async function GET(_request: NextRequest) {
       blogPostsResult,
       affiliateReferralsResult,
       paidPaymentsResult,
-      enterpriseInquiriesResult
+      enterpriseInquiriesResult,
+      webinarRegistrationsResult
     ] = await Promise.allSettled([
       // Total bookings count
       supabase
@@ -132,6 +134,11 @@ export async function GET(_request: NextRequest) {
       // Total enterprise inquiries count
       supabase
         .from('enterprise_inquiries')
+        .select('id', { count: 'exact', head: true }),
+
+      // Total live webinar registrations count
+      supabase
+        .from('webinar_registrations')
         .select('id', { count: 'exact', head: true })
     ])
 
@@ -238,6 +245,7 @@ export async function GET(_request: NextRequest) {
       newsletterSubscribers: newsletterSubscribersResult.status === 'fulfilled' ? (newsletterSubscribersResult.value.count || 0) : 0,
       blogPosts: blogPostsResult.status === 'fulfilled' ? (blogPostsResult.value.count || 0) : 0,
       enterpriseInquiries: enterpriseInquiriesResult.status === 'fulfilled' ? (enterpriseInquiriesResult.value.count || 0) : 0,
+      webinarRegistrations: webinarRegistrationsResult.status === 'fulfilled' ? (webinarRegistrationsResult.value.count || 0) : 0,
     }
 
     return NextResponse.json(counts)
@@ -258,7 +266,8 @@ export async function GET(_request: NextRequest) {
         paymentOrders: 0,
         newsletterSubscribers: 0,
         blogPosts: 0,
-        enterpriseInquiries: 0
+        enterpriseInquiries: 0,
+        webinarRegistrations: 0
       },
       { status: 200 }
     )
