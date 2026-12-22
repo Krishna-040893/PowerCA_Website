@@ -32,6 +32,10 @@
     {
       "path": "/api/subscriptions/check-renewal-eligibility",
       "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/webinar-links",
+      "schedule": "15 5 * * 6"
     }
   ],
   "functions": {
@@ -48,6 +52,9 @@
       "maxDuration": 30
     },
     "src/app/api/subscriptions/check-renewal-eligibility/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/cron/webinar-links/route.ts": {
       "maxDuration": 60
     }
   },

@@ -16,6 +16,8 @@ import {DropdownMenu,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
  } from '@/components/ui/dropdown-menu'
+import { LiveWebinarLink } from '@/components/webinar/live-webinar-link'
+
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -95,6 +97,13 @@ export function Header() {
                 </motion.div>
               )
             })}
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: navigationConfig.mainNav.length * 0.1 }}
+            >
+              <LiveWebinarLink />
+            </motion.div>
           </nav>
 
           {/* CTA Buttons - Updated */}
@@ -261,6 +270,7 @@ export function Header() {
                   </Link>
                 )
               })}
+              <LiveWebinarLink variant="mobile" onClick={() => setIsMobileMenuOpen(false)} />
               <div className="pt-4 space-y-2 border-t border-gray-100">
                 {status === 'loading' ? (
                   <div className="w-full h-10 bg-gray-200 animate-pulse rounded" />
