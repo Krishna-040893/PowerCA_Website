@@ -1,12 +1,18 @@
 import { resend } from './email'
 import { logger } from './logger'
 import { escapeHtml } from './sanitizer'
-import { getWebinarDetails, getWebinarMeetingLink, getWebinarPageUrl, type WebinarDetails } from './webinar'
+import {
+  getWebinarDetails,
+  getWebinarInviteWhen,
+  getWebinarMeetingLink,
+  getWebinarPageUrl,
+  type WebinarDetails,
+} from './webinar'
 
 /**
  * Emails for the Saturday live webinar:
- *  - a confirmation right after registering (no link yet: it unlocks at join time)
- *  - the Google Meet link at join time (by the Saturday cron, or straight away for
+ *  - a confirmation right after registering, with the meeting info and Meet link
+ *  - a reminder with the Meet link at join time (by the Saturday cron, or straight away for
  *    anyone who registers while joining is already open)
  */
 
@@ -53,19 +59,40 @@ function whenBlock(details: WebinarDetails): string {
   </table>`
 }
 
-function confirmationEmail(recipient: Recipient, details: WebinarDetails) {
+/** The calendar-invite style block: title, when, time zone and Google Meet link. */
+function meetingInfoBlock(link: string): string {
+  return `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:20px 0;background:#f3f6ff;border-radius:12px;width:100%">
+    <tr><td style="padding:18px 20px;font-size:15px;line-height:24px;color:#001525">
+      <p style="margin:0 0 4px;font-size:17px;font-weight:bold">Power CA Demo Webinar</p>
+      <p style="margin:0">${escapeHtml(getWebinarInviteWhen())}</p>
+      <p style="margin:0 0 14px;color:#6b7280;font-size:13px">Time zone: India Standard Time - Kolkata</p>
+      <p style="margin:0;font-weight:bold">Google Meet joining info</p>
+      <p style="margin:0">Video call link: <a href="${attr(link)}" style="color:#155dfc;word-break:break-all">${escapeHtml(link)}</a></p>
+    </td></tr>
+  </table>`
+}
+
+function confirmationEmail(recipient: Recipient, details: WebinarDetails, link: string | null) {
   const pageUrl = getWebinarPageUrl()
+  const pageLink = `<a href="${attr(pageUrl)}" style="color:#155dfc">${escapeHtml(pageUrl.replace(/^https?:\/\//, ''))}</a>`
   return {
-    subject: `You're registered: Power CA Live Webinar on ${details.dateLabel}`,
+    subject: `You're registered: Power CA Demo Webinar on ${details.dateLabel}`,
     html: layout(`
       <h1 style="margin:0 0 12px;font-size:22px">Thank you for registering, ${escapeHtml(firstName(recipient.name))}!</h1>
       <p style="margin:0;font-size:15px;line-height:24px;color:#374151">Your seat for the Power CA live webinar is confirmed.</p>
-      ${whenBlock(details)}
+      ${
+        link
+          ? `${meetingInfoBlock(link)}
+      <p style="margin:0;font-size:15px;line-height:24px;color:#374151">
+        Please keep this email handy. We will also send you a reminder with the joining link at
+        <strong>${escapeHtml(details.joinOpensLabel)}</strong> on Saturday, 15 minutes before the session starts.
+      </p>`
+          : `${whenBlock(details)}
       <p style="margin:0;font-size:15px;line-height:24px;color:#374151">
         We will email the Google Meet joining link to this address at <strong>${escapeHtml(details.joinOpensLabel)}</strong>
-        on Saturday, 15 minutes before the session starts. The link will also be available at that time on
-        <a href="${attr(pageUrl)}" style="color:#155dfc">${escapeHtml(pageUrl.replace(/^https?:\/\//, ''))}</a>.
-      </p>
+        on Saturday, 15 minutes before the session starts. It will also be available then on ${pageLink}.
+      </p>`
+      }
     `),
   }
 }
@@ -76,7 +103,7 @@ function linkEmail(recipient: Recipient, details: WebinarDetails, link: string) 
     html: layout(`
       <h1 style="margin:0 0 12px;font-size:22px">Hi ${escapeHtml(firstName(recipient.name))}, the webinar starts soon!</h1>
       <p style="margin:0;font-size:15px;line-height:24px;color:#374151">The Power CA live webinar is about to begin. Click below to join on Google Meet.</p>
-      ${whenBlock(details)}
+      ${meetingInfoBlock(link)}
       <p style="margin:0 0 20px"><a href="${attr(link)}" style="display:inline-block;background:#155dfc;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 28px;border-radius:999px">Join Webinar</a></p>
       <p style="margin:0;font-size:13px;line-height:20px;color:#6b7280">Or open this link: <a href="${attr(link)}" style="color:#155dfc;word-break:break-all">${escapeHtml(link)}</a></p>
     `),
@@ -90,7 +117,7 @@ function linkEmail(recipient: Recipient, details: WebinarDetails, link: string) 
 export async function sendWebinarRegistrationEmail(recipient: Recipient): Promise<void> {
   const details = getWebinarDetails()
   const link = getWebinarMeetingLink()
-  const email = details.link && link ? linkEmail(recipient, details, link) : confirmationEmail(recipient, details)
+  const email = details.link && link ? linkEmail(recipient, details, link) : confirmationEmail(recipient, details, link)
   try {
     const result = await resend.emails.send({ from: FROM(), to: recipient.email, ...email })
     if (result.error) logger.error('Failed to send webinar registration email', result.error)

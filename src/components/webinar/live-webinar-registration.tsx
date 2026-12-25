@@ -515,22 +515,23 @@ function WebinarLinkCard({
         </>
       )}
 
-      {/* Before join time the promise holds as long as the link is set by Saturday;
-          afterwards, only claim it was sent when there is a link to send. */}
+      {/* With a link set, the registration email already carried it (plus a reminder
+          at join time). Without one, it will only go out at join time. */}
       {email && (waiting || details.linkConfigured) && (
         <p className="mt-4 flex items-start gap-2 border-t border-gray-200 pt-4 text-sm text-gray-600">
           <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#155dfc]" />
           <span>
-            {waiting ? (
+            {details.linkConfigured ? (
+              <>
+                The meeting link has also been sent to your registered email,{' '}
+                <span className="font-medium text-[#001525] break-all">{email}</span>
+                {waiting ? `. We'll send a reminder at ${details.joinOpensLabel} on Saturday.` : '.'}
+              </>
+            ) : (
               <>
                 The meeting link will also be sent to your registered email,{' '}
                 <span className="font-medium text-[#001525] break-all">{email}</span>, at {details.joinOpensLabel} on
                 Saturday.
-              </>
-            ) : (
-              <>
-                The meeting link has also been sent to your registered email,{' '}
-                <span className="font-medium text-[#001525] break-all">{email}</span>.
               </>
             )}
           </span>
