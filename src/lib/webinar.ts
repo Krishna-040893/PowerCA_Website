@@ -122,6 +122,24 @@ export function getWebinarPageUrl(): string {
   return `${base}/live-webinar`
 }
 
+const inviteDateFormat = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'Asia/Kolkata',
+})
+
+/** "11:00am" style, as in a Google Calendar invite. */
+function inviteTime(ms: number): string {
+  return timeFormat.format(ms).replace(' AM', 'am').replace(' PM', 'pm')
+}
+
+/** e.g. "Saturday, December 26 · 11:00am – 12:30pm", matching the calendar invite. */
+export function getWebinarInviteWhen(now: Date = new Date()): string {
+  const { startMs, endMs } = getWebinarSchedule(now)
+  return `${inviteDateFormat.format(startMs)} · ${inviteTime(startMs)} – ${inviteTime(endMs)}`
+}
+
 export function getWebinarDetails(now: Date = new Date()): WebinarDetails {
   const configuredLink = getWebinarMeetingLink()
   const { startMs, joinOpensMs, isOpen } = getWebinarSchedule(now)
