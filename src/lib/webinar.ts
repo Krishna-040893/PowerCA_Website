@@ -2,12 +2,11 @@
  * Server-side schedule and joining link for the weekly Saturday live webinar.
  *
  * The Google Meet link is the same every week and is read from the environment, so
- * it can be changed without a deploy. The API only hands it to registered visitors,
- * and only from JOIN_OPENS_EARLY_MINUTES before the start until the session ends, so
- * it never sits in the page (or a visitor's browser) days ahead of the webinar.
+ * it can be changed without a deploy. The API hands it only to registered visitors;
+ * a reminder email goes out JOIN_OPENS_EARLY_MINUTES before the start.
  *
  * Env:
- *   WEBINAR_MEETING_LINK       Google Meet link
+ *   WEBINAR_MEETING_LINK       Google Meet link (defaults to the standing weekly link)
  *   WEBINAR_START_TIME         Saturday start in IST, 24-hour "HH:MM" (default 11:00)
  *   WEBINAR_DURATION_MINUTES   how long the link stays available after the start (default 90)
  */
@@ -21,11 +20,13 @@ export const JOIN_OPENS_EARLY_MINUTES = 15
 
 const DEFAULT_START = { hours: 11, minutes: 0 }
 const DEFAULT_DURATION_MINUTES = 90
+/** The standing weekly Google Meet link, used when WEBINAR_MEETING_LINK is not set. */
+const DEFAULT_MEETING_LINK = 'https://meet.google.com/mvi-apab-pqu'
 
 export interface WebinarDetails {
-  /** The joining link, only while joining is open; null before that. */
+  /** The Google Meet joining link. */
   link: string | null
-  /** Whether WEBINAR_MEETING_LINK is set at all. */
+  /** Whether a joining link is available. */
   linkConfigured: boolean
   /** ISO time the session starts. */
   startsAt: string
@@ -113,7 +114,7 @@ export function getWebinarSchedule(now: Date = new Date()): WebinarSchedule {
 }
 
 export function getWebinarMeetingLink(): string | null {
-  return process.env.WEBINAR_MEETING_LINK?.trim() || null
+  return process.env.WEBINAR_MEETING_LINK?.trim() || DEFAULT_MEETING_LINK
 }
 
 /** Public URL of the registration page, for emails. */
@@ -142,10 +143,11 @@ export function getWebinarInviteWhen(now: Date = new Date()): string {
 
 export function getWebinarDetails(now: Date = new Date()): WebinarDetails {
   const configuredLink = getWebinarMeetingLink()
-  const { startMs, joinOpensMs, isOpen } = getWebinarSchedule(now)
+  const { startMs, joinOpensMs } = getWebinarSchedule(now)
 
   return {
-    link: isOpen ? configuredLink : null,
+    // Registered visitors get the link straight away (it is in their email too).
+    link: configuredLink,
     linkConfigured: Boolean(configuredLink),
     startsAt: new Date(startMs).toISOString(),
     joinOpensAt: new Date(joinOpensMs).toISOString(),
