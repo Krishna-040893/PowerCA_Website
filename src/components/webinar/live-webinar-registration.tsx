@@ -27,7 +27,7 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /** Mirrors `WebinarDetails` in src/lib/webinar.ts (what the API returns). */
 interface WebinarDetails {
-  /** Only present once joining is open (15 minutes before the start). */
+  /** The Google Meet link; null if none is configured yet. */
   link: string | null
   linkConfigured: boolean
   startsAt: string
@@ -242,7 +242,7 @@ export function LiveWebinarRegistration() {
         </h2>
         <p className="mt-2 text-sm leading-6 text-gray-500">
           {view.isNew
-            ? 'Thank you for registering for the Power CA live webinar. Join us using the link below on Saturday.'
+            ? 'Thank you for registering for the Power CA live webinar. Join us using the Google Meet link below on Saturday.'
             : 'You are already registered for the Power CA live webinar. Join using the link below on Saturday.'}
         </p>
 
@@ -525,7 +525,9 @@ function WebinarLinkCard({
               <>
                 The meeting link has also been sent to your registered email,{' '}
                 <span className="font-medium text-[#001525] break-all">{email}</span>
-                {waiting ? `. We'll send a reminder at ${details.joinOpensLabel} on Saturday.` : '.'}
+                {waiting || now < joinOpensAt
+                  ? `. We'll send a reminder at ${details.joinOpensLabel} on Saturday.`
+                  : '.'}
               </>
             ) : (
               <>

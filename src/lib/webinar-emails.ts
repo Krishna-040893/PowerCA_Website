@@ -6,6 +6,7 @@ import {
   getWebinarInviteWhen,
   getWebinarMeetingLink,
   getWebinarPageUrl,
+  getWebinarSchedule,
   type WebinarDetails,
 } from './webinar'
 
@@ -117,7 +118,8 @@ function linkEmail(recipient: Recipient, details: WebinarDetails, link: string) 
 export async function sendWebinarRegistrationEmail(recipient: Recipient): Promise<void> {
   const details = getWebinarDetails()
   const link = getWebinarMeetingLink()
-  const email = details.link && link ? linkEmail(recipient, details, link) : confirmationEmail(recipient, details, link)
+  const { isOpen } = getWebinarSchedule()
+  const email = isOpen && link ? linkEmail(recipient, details, link) : confirmationEmail(recipient, details, link)
   try {
     const result = await resend.emails.send({ from: FROM(), to: recipient.email, ...email })
     if (result.error) logger.error('Failed to send webinar registration email', result.error)
