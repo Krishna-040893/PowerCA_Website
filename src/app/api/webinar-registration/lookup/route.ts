@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+﻿import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 import { logger } from '@/lib/logger'
@@ -6,6 +6,7 @@ import { withRateLimit, RateLimits } from '@/lib/middleware'
 import { createErrorResponse, isServiceConfigured, ErrorType } from '@/lib/error-handler'
 import { sanitizeRequired } from '@/lib/sanitize'
 import { getWebinarDetails } from '@/lib/webinar'
+import { isWebinarEnabled, WEBINAR_CLOSED_MESSAGE } from '@/lib/webinar-settings'
 
 /**
  * Returns the webinar joining link to a visitor who has already registered, so the
@@ -13,6 +14,11 @@ import { getWebinarDetails } from '@/lib/webinar'
  * and server logs.
  */
 async function handleWebinarLookup(request: NextRequest) {
+  // Switched off in the admin portal: don't hand out the joining link.
+  if (!(await isWebinarEnabled())) {
+    return createErrorResponse(ErrorType.VALIDATION, WEBINAR_CLOSED_MESSAGE, { statusCode: 403 })
+  }
+
   let email = ''
   try {
     const body = (await request.json()) as { email?: unknown } | null
