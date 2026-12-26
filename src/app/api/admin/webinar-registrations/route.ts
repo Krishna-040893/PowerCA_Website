@@ -12,8 +12,8 @@ function getSupabase() {
   })
 }
 
-/** Lists everyone who registered for the Saturday live webinar, newest first. */
-export async function GET(_request: NextRequest) {
+/** Lists everyone who registered for one webinar (?webinarId=), newest first. */
+export async function GET(request: NextRequest) {
   try {
     const session = await requireAdminAuth()
     if (!session) {
@@ -25,10 +25,13 @@ export async function GET(_request: NextRequest) {
       return NextResponse.json({ registrations: [], error: 'Database configuration missing' }, { status: 200 })
     }
 
-    const { data, error } = await supabase
+    const webinarId = request.nextUrl.searchParams.get('webinarId')
+    let query = supabase
       .from('webinar_registrations')
-      .select('id, name, email, phone, firm_name, city, created_at')
+      .select('id, webinar_id, name, email, phone, firm_name, city, created_at')
       .order('created_at', { ascending: false })
+    if (webinarId) query = query.eq('webinar_id', webinarId)
+    const { data, error } = await query
 
     if (error) {
       logger.error('Error fetching webinar registrations', error)

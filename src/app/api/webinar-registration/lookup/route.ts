@@ -5,7 +5,7 @@ import { logger } from '@/lib/logger'
 import { withRateLimit, RateLimits } from '@/lib/middleware'
 import { createErrorResponse, isServiceConfigured, ErrorType } from '@/lib/error-handler'
 import { sanitizeRequired } from '@/lib/sanitize'
-import { getWebinarDetails } from '@/lib/webinar'
+import { getCurrentWebinar, getWebinarDetails, type WebinarRow } from '@/lib/webinar'
 import { isWebinarEnabled, WEBINAR_CLOSED_MESSAGE } from '@/lib/webinar-settings'
 
 /**
@@ -38,9 +38,22 @@ async function handleWebinarLookup(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL as string,
     process.env.SUPABASE_SERVICE_ROLE_KEY as string
   )
+  let webinar: WebinarRow | null
+  try {
+    webinar = await getCurrentWebinar(supabase)
+  } catch (err) {
+    logger.error('Failed to load the current webinar', err)
+    return createErrorResponse(ErrorType.DATABASE, 'Could not check your registration', { statusCode: 500 })
+  }
+  // No webinar scheduled: an earlier registration doesn't count for the next one.
+  if (!webinar) {
+    return createErrorResponse(ErrorType.NOT_FOUND, 'Not registered', { statusCode: 404 })
+  }
+
   const { data, error } = await supabase
     .from('webinar_registrations')
     .select('name')
+    .eq('webinar_id', webinar.id)
     .eq('email', email)
     .maybeSingle()
 
@@ -52,7 +65,7 @@ async function handleWebinarLookup(request: NextRequest) {
     return createErrorResponse(ErrorType.NOT_FOUND, 'Not registered', { statusCode: 404 })
   }
 
-  return NextResponse.json({ success: true, name: data.name, ...getWebinarDetails() })
+  return NextResponse.json({ success: true, name: data.name, ...getWebinarDetails(webinar) })
 }
 
 export const POST = withRateLimit(handleWebinarLookup, RateLimits.STANDARD)

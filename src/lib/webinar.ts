@@ -1,30 +1,40 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+
 /**
- * Server-side schedule and joining link for the weekly Saturday live webinar.
+ * Live webinars, created by an admin on the Webinar Registrations page (table
+ * `webinars`, migration 067). Visitors on /live-webinar register for the next one
+ * that has not finished yet.
  *
- * The Google Meet link is the same every week and is read from the environment, so
- * it can be changed without a deploy. The API hands it only to registered visitors;
- * a reminder email goes out JOIN_OPENS_EARLY_MINUTES before the start.
- *
- * Env:
- *   WEBINAR_MEETING_LINK       Google Meet link (defaults to the standing weekly link)
- *   WEBINAR_START_TIME         Saturday start in IST, 24-hour "HH:MM" (default 11:00)
- *   WEBINAR_DURATION_MINUTES   how long the link stays available after the start (default 90)
+ * Registered visitors are shown the meeting link straight away (it is in their
+ * email too), unless the admin has switched that webinar's link off.
  */
 
-const IST_OFFSET_MS = (5 * 60 + 30) * 60_000
 const MINUTE_MS = 60_000
-const WEEK_MS = 7 * 24 * 60 * MINUTE_MS
 
 /** The join button unlocks this many minutes before the session starts. */
 export const JOIN_OPENS_EARLY_MINUTES = 15
 
-const DEFAULT_START = { hours: 11, minutes: 0 }
-const DEFAULT_DURATION_MINUTES = 90
-/** The standing weekly Google Meet link, used when WEBINAR_MEETING_LINK is not set. */
-const DEFAULT_MEETING_LINK = 'https://meet.google.com/mvi-apab-pqu'
+export interface WebinarRow {
+  id: string
+  title: string
+  starts_at: string
+  duration_minutes: number
+  max_participants: number | null
+  meeting_link: string | null
+  link_enabled: boolean
+  reminder_enabled: boolean
+  reminder_minutes_before: number
+  links_sent_at: string | null
+  created_at: string
+}
 
+export const WEBINAR_COLUMNS =
+  'id, title, starts_at, duration_minutes, max_participants, meeting_link, link_enabled, reminder_enabled, reminder_minutes_before, links_sent_at, created_at'
+
+/** What the public API returns about a webinar. */
 export interface WebinarDetails {
-  /** The Google Meet joining link. */
+  title: string
+  /** The meeting link; null when none is set or the admin switched it off. */
   link: string | null
   /** Whether a joining link is available. */
   linkConfigured: boolean
@@ -40,37 +50,66 @@ export interface WebinarDetails {
   joinOpensLabel: string
 }
 
-function parseStartTime(raw: string | undefined): { hours: number; minutes: number } {
-  const match = raw?.trim().match(/^(\d{1,2}):(\d{2})$/)
-  if (!match) return DEFAULT_START
-  const hours = Number(match[1])
-  const minutes = Number(match[2])
-  if (hours > 23 || minutes > 59) return DEFAULT_START
-  return { hours, minutes }
+export function getServiceClient(): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !key) return null
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
 }
 
-function parseDuration(raw: string | undefined): number {
-  const value = Number(raw)
-  return Number.isFinite(value) && value > 0 ? value : DEFAULT_DURATION_MINUTES
+export function webinarTimes(
+  webinar: Pick<WebinarRow, 'starts_at' | 'duration_minutes'> & Partial<Pick<WebinarRow, 'reminder_minutes_before'>>
+) {
+  const startMs = Date.parse(webinar.starts_at)
+  return {
+    startMs,
+    joinOpensMs: startMs - JOIN_OPENS_EARLY_MINUTES * MINUTE_MS,
+    /** When the reminder email goes out. */
+    reminderMs: startMs - (webinar.reminder_minutes_before || JOIN_OPENS_EARLY_MINUTES) * MINUTE_MS,
+    endMs: startMs + webinar.duration_minutes * MINUTE_MS,
+  }
+}
+
+/** e.g. "15 minutes", "1 hour", "1 day" */
+export function reminderLeadLabel(minutes: number): string {
+  if (minutes % 1440 === 0) return minutes === 1440 ? '1 day' : ` days`
+  if (minutes % 60 === 0) return minutes === 60 ? '1 hour' : ` hours`
+  return ` minutes`
+}
+
+/** The meeting link registrants may see, or null when it is missing or switched off. */
+export function visibleMeetingLink(webinar: Pick<WebinarRow, 'meeting_link' | 'link_enabled'>): string | null {
+  return webinar.link_enabled ? webinar.meeting_link?.trim() || null : null
 }
 
 /**
- * Start time (UTC ms) of the next Saturday session that has not finished yet:
- * this Saturday's session until it ends, then next Saturday's.
+ * The next webinar that has not finished yet (the one in progress, or the soonest
+ * upcoming). Returns null when none is scheduled.
  */
-export function nextSessionStart(now: Date, durationMinutes: number, start = DEFAULT_START): number {
-  const ist = new Date(now.getTime() + IST_OFFSET_MS)
-  const daysUntilSaturday = (6 - ist.getUTCDay() + 7) % 7
-  let startMs =
-    Date.UTC(
-      ist.getUTCFullYear(),
-      ist.getUTCMonth(),
-      ist.getUTCDate() + daysUntilSaturday,
-      start.hours,
-      start.minutes
-    ) - IST_OFFSET_MS
-  if (now.getTime() >= startMs + durationMinutes * MINUTE_MS) startMs += WEEK_MS
-  return startMs
+export async function getCurrentWebinar(
+  supabase: SupabaseClient,
+  now: Date = new Date()
+): Promise<WebinarRow | null> {
+  // Anything that started within the last day may still be running; filter exactly below.
+  const since = new Date(now.getTime() - 24 * 60 * MINUTE_MS).toISOString()
+  const { data, error } = await supabase
+    .from('webinars')
+    .select(WEBINAR_COLUMNS)
+    .gte('starts_at', since)
+    .order('starts_at', { ascending: true })
+    .limit(20)
+  if (error) throw error
+  return ((data || []) as WebinarRow[]).find((w) => webinarTimes(w).endMs > now.getTime()) ?? null
+}
+
+/** How many people have registered for a webinar. */
+export async function countRegistrations(supabase: SupabaseClient, webinarId: string): Promise<number> {
+  const { count, error } = await supabase
+    .from('webinar_registrations')
+    .select('id', { count: 'exact', head: true })
+    .eq('webinar_id', webinarId)
+  if (error) throw error
+  return count || 0
 }
 
 const dateFormat = new Intl.DateTimeFormat('en-IN', {
@@ -86,43 +125,6 @@ const timeFormat = new Intl.DateTimeFormat('en-US', {
   hour12: true,
   timeZone: 'Asia/Kolkata',
 })
-
-export interface WebinarSchedule {
-  /** The upcoming (or in-progress) session, as UTC ms. */
-  startMs: number
-  joinOpensMs: number
-  endMs: number
-  /** When the previous Saturday's session ended. */
-  previousEndMs: number
-  /** Whether joining is open right now (join time until the session ends). */
-  isOpen: boolean
-}
-
-export function getWebinarSchedule(now: Date = new Date()): WebinarSchedule {
-  const durationMinutes = parseDuration(process.env.WEBINAR_DURATION_MINUTES)
-  const start = parseStartTime(process.env.WEBINAR_START_TIME)
-  const startMs = nextSessionStart(now, durationMinutes, start)
-  const joinOpensMs = startMs - JOIN_OPENS_EARLY_MINUTES * MINUTE_MS
-  const endMs = startMs + durationMinutes * MINUTE_MS
-  return {
-    startMs,
-    joinOpensMs,
-    endMs,
-    previousEndMs: endMs - WEEK_MS,
-    isOpen: now.getTime() >= joinOpensMs,
-  }
-}
-
-export function getWebinarMeetingLink(): string | null {
-  return process.env.WEBINAR_MEETING_LINK?.trim() || DEFAULT_MEETING_LINK
-}
-
-/** Public URL of the registration page, for emails. */
-export function getWebinarPageUrl(): string {
-  const base = (process.env.NEXT_PUBLIC_APP_URL || 'https://powerca.in').replace(/\/+$/, '')
-  return `${base}/live-webinar`
-}
-
 const inviteDateFormat = new Intl.DateTimeFormat('en-US', {
   weekday: 'long',
   month: 'long',
@@ -136,23 +138,28 @@ function inviteTime(ms: number): string {
 }
 
 /** e.g. "Saturday, December 26 · 11:00am – 12:30pm", matching the calendar invite. */
-export function getWebinarInviteWhen(now: Date = new Date()): string {
-  const { startMs, endMs } = getWebinarSchedule(now)
+export function getWebinarInviteWhen(webinar: WebinarRow): string {
+  const { startMs, endMs } = webinarTimes(webinar)
   return `${inviteDateFormat.format(startMs)} · ${inviteTime(startMs)} – ${inviteTime(endMs)}`
 }
 
-export function getWebinarDetails(now: Date = new Date()): WebinarDetails {
-  const configuredLink = getWebinarMeetingLink()
-  const { startMs, joinOpensMs } = getWebinarSchedule(now)
-
+export function getWebinarDetails(webinar: WebinarRow): WebinarDetails {
+  const { startMs, joinOpensMs } = webinarTimes(webinar)
+  const link = visibleMeetingLink(webinar)
   return {
-    // Registered visitors get the link straight away (it is in their email too).
-    link: configuredLink,
-    linkConfigured: Boolean(configuredLink),
+    title: webinar.title,
+    link,
+    linkConfigured: Boolean(link),
     startsAt: new Date(startMs).toISOString(),
     joinOpensAt: new Date(joinOpensMs).toISOString(),
     dateLabel: dateFormat.format(startMs),
     timeLabel: `${timeFormat.format(startMs)} IST`,
     joinOpensLabel: `${timeFormat.format(joinOpensMs)} IST`,
   }
+}
+
+/** Public URL of the registration page, for emails. */
+export function getWebinarPageUrl(): string {
+  const base = (process.env.NEXT_PUBLIC_APP_URL || 'https://powerca.in').replace(/\/+$/, '')
+  return `${base}/live-webinar`
 }
