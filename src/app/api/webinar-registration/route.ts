@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+﻿import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 import { logger } from '@/lib/logger'
@@ -7,6 +7,7 @@ import { createErrorResponse, isServiceConfigured, ErrorType } from '@/lib/error
 import { sanitizeRequired } from '@/lib/sanitize'
 import { getWebinarDetails } from '@/lib/webinar'
 import { sendWebinarRegistrationEmail } from '@/lib/webinar-emails'
+import { isWebinarEnabled, WEBINAR_CLOSED_MESSAGE } from '@/lib/webinar-settings'
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // E.164-ish: optional +, 10 to 15 digits once spaces/dashes are removed.
@@ -18,6 +19,10 @@ const phoneRegex = /^\+?\d{10,15}$/
  * the link back, and their earlier details are kept as they were.
  */
 async function handleWebinarRegistration(request: NextRequest) {
+  if (!(await isWebinarEnabled())) {
+    return createErrorResponse(ErrorType.VALIDATION, WEBINAR_CLOSED_MESSAGE, { statusCode: 403 })
+  }
+
   let data: Record<string, unknown>
   try {
     const body = await request.json()
