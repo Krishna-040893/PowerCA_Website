@@ -5,7 +5,7 @@ import { logger } from '@/lib/logger'
 import { withRateLimit, RateLimits } from '@/lib/middleware'
 import { createErrorResponse, isServiceConfigured, ErrorType } from '@/lib/error-handler'
 import { sanitizeRequired } from '@/lib/sanitize'
-import { getWebinarDetails } from '@/lib/webinar'
+import { countRegistrations, getCurrentWebinar, getWebinarDetails, type WebinarRow } from '@/lib/webinar'
 import { sendWebinarRegistrationEmail } from '@/lib/webinar-emails'
 import { isWebinarEnabled, WEBINAR_CLOSED_MESSAGE } from '@/lib/webinar-settings'
 
@@ -65,12 +65,46 @@ async function handleWebinarRegistration(request: NextRequest) {
     process.env.SUPABASE_SERVICE_ROLE_KEY as string
   )
 
-  const { error } = await supabase
-    .from('webinar_registrations')
-    .insert([{ name, email, phone, firm_name: firmName, city }])
+  let webinar: WebinarRow | null
+  try {
+    webinar = await getCurrentWebinar(supabase)
+  } catch (err) {
+    logger.error('Failed to load the current webinar', err)
+    return createErrorResponse(ErrorType.DATABASE, 'Could not save your registration. Please try again.', {
+      statusCode: 500,
+    })
+  }
+  if (!webinar) {
+    return createErrorResponse(ErrorType.VALIDATION, WEBINAR_CLOSED_MESSAGE, { statusCode: 403 })
+  }
 
-  // 23505 = unique violation: this email is already registered.
-  const alreadyRegistered = error?.code === '23505'
+  // Someone already registered just gets the link back, even if the webinar is now full.
+  const { data: existing } = await supabase
+    .from('webinar_registrations')
+    .select('id')
+    .eq('webinar_id', webinar.id)
+    .eq('email', email)
+    .maybeSingle()
+
+  if (!existing && webinar.max_participants) {
+    const registered = await countRegistrations(supabase, webinar.id).catch(() => 0)
+    if (registered >= webinar.max_participants) {
+      return createErrorResponse(
+        ErrorType.VALIDATION,
+        'Sorry, this webinar is full. Please book a personal demo instead.',
+        { statusCode: 409 }
+      )
+    }
+  }
+
+  const { error } = existing
+    ? { error: null }
+    : await supabase
+        .from('webinar_registrations')
+        .insert([{ webinar_id: webinar.id, name, email, phone, firm_name: firmName, city }])
+
+  // 23505 = unique violation: this email registered at the same moment.
+  const alreadyRegistered = Boolean(existing) || error?.code === '23505'
   if (error && !alreadyRegistered) {
     logger.error('Failed to save webinar registration', error)
     return createErrorResponse(
@@ -82,10 +116,10 @@ async function handleWebinarRegistration(request: NextRequest) {
 
   // Confirmation (or, once joining is open, the link) to the registered email.
   // Only for new registrations; a mail failure must not fail the registration.
-  if (!alreadyRegistered) await sendWebinarRegistrationEmail({ name, email })
+  if (!alreadyRegistered) await sendWebinarRegistrationEmail({ name, email }, webinar)
 
-  logger.info('Webinar registration', { alreadyRegistered })
-  return NextResponse.json({ success: true, alreadyRegistered, ...getWebinarDetails() })
+  logger.info('Webinar registration', { alreadyRegistered, webinarId: webinar.id })
+  return NextResponse.json({ success: true, alreadyRegistered, ...getWebinarDetails(webinar) })
 }
 
 export const POST = withRateLimit(handleWebinarRegistration, RateLimits.AUTH)

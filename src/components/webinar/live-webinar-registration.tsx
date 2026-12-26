@@ -35,6 +35,7 @@ interface WebinarDetails {
   dateLabel: string
   timeLabel: string
   joinOpensLabel: string
+  title: string
 }
 
 function detailsFrom(body: Record<string, unknown>): WebinarDetails {
@@ -46,6 +47,7 @@ function detailsFrom(body: Record<string, unknown>): WebinarDetails {
     dateLabel: String(body.dateLabel ?? ''),
     timeLabel: String(body.timeLabel ?? ''),
     joinOpensLabel: String(body.joinOpensLabel ?? ''),
+    title: String(body.title ?? ''),
   }
 }
 
@@ -242,8 +244,8 @@ export function LiveWebinarRegistration() {
         </h2>
         <p className="mt-2 text-sm leading-6 text-gray-500">
           {view.isNew
-            ? 'Thank you for registering for the Power CA live webinar. Join us using the Google Meet link below on Saturday.'
-            : 'You are already registered for the Power CA live webinar. Join using the link below on Saturday.'}
+            ? `Thank you for registering for ${view.details.title || 'the Power CA live webinar'}. Join us using the link below on ${view.details.dateLabel}.`
+            : `You are already registered for ${view.details.title || 'the Power CA live webinar'}. Join using the link below on ${view.details.dateLabel}.`}
         </p>
 
         <WebinarLinkCard details={view.details} email={view.email} onJoinOpen={refreshDetails} />
@@ -270,7 +272,7 @@ export function LiveWebinarRegistration() {
     <div>
       <h2 className="text-xl font-semibold text-[#001525] sm:text-2xl">Register for the Live Webinar</h2>
       <p className="mt-2 text-sm leading-6 text-gray-500">
-        Fill in your details to get the joining link for Saturday&apos;s session.
+        Fill in your details to get the joining link for the session.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
@@ -487,7 +489,7 @@ function WebinarLinkCard({
           <div className="mt-4 flex items-center gap-2.5 rounded-lg bg-white px-3 py-2.5 text-sm text-gray-500 ring-1 ring-gray-200">
             <Lock className="h-4 w-4 shrink-0 text-gray-400" />
             {waiting
-              ? `The Google Meet link will be enabled at ${details.joinOpensLabel}, 15 minutes before the session.`
+              ? `The meeting link will be enabled at ${details.joinOpensLabel}, 15 minutes before the session.`
               : details.linkConfigured
                 ? 'Getting your joining link…'
                 : 'The joining link will be shared here shortly. Please check back in a few minutes.'}
@@ -526,14 +528,14 @@ function WebinarLinkCard({
                 The meeting link has also been sent to your registered email,{' '}
                 <span className="font-medium text-[#001525] break-all">{email}</span>
                 {waiting || now < joinOpensAt
-                  ? `. We'll send a reminder at ${details.joinOpensLabel} on Saturday.`
+                  ? `. We'll send a reminder at ${details.joinOpensLabel} on ${details.dateLabel}.`
                   : '.'}
               </>
             ) : (
               <>
                 The meeting link will also be sent to your registered email,{' '}
                 <span className="font-medium text-[#001525] break-all">{email}</span>, at {details.joinOpensLabel} on
-                Saturday.
+                {details.dateLabel}.
               </>
             )}
           </span>

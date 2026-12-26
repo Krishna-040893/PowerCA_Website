@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, CalendarOff, CheckCircle2, Monitor
 
 import { Button } from '@/components/ui/button'
 import { LiveWebinarRegistration } from '@/components/webinar/live-webinar-registration'
+import { getCurrentWebinar, getServiceClient, getWebinarDetails, type WebinarDetails } from '@/lib/webinar'
 import { isWebinarEnabled } from '@/lib/webinar-settings'
 
 // Reads the admin on/off switch on every visit, so turning it off takes effect at once.
@@ -33,7 +34,14 @@ const HIGHLIGHTS = [
  * printed on posters, so it must work as a direct entry point.
  */
 export default async function LiveWebinarPage() {
-  const enabled = await isWebinarEnabled()
+  // The next webinar the admin has scheduled, if the live webinar is switched on.
+  let current: WebinarDetails | null = null
+  if (await isWebinarEnabled()) {
+    const supabase = getServiceClient()
+    const webinar = supabase ? await getCurrentWebinar(supabase).catch(() => null) : null
+    current = webinar ? getWebinarDetails(webinar) : null
+  }
+  const enabled = current !== null
 
   return (
     <div className="relative">
@@ -73,8 +81,14 @@ export default async function LiveWebinarPage() {
               </span>
 
               <h1 className="mt-4 font-inter text-[30px] font-normal leading-[1.2] tracking-tight text-[#001525] sm:text-[34px]">
-                Join Our Free
-                <span className="mt-1 block font-semibold">Live Webinar</span>
+                {current ? (
+                  <span className="font-semibold">{current.title}</span>
+                ) : (
+                  <>
+                    Join Our Free
+                    <span className="mt-1 block font-semibold">Live Webinar</span>
+                  </>
+                )}
               </h1>
 
               <p className="mx-auto mt-3 max-w-sm font-inter text-sm leading-relaxed text-gray-500 lg:mx-0">
@@ -85,7 +99,9 @@ export default async function LiveWebinarPage() {
               <div className="mt-7 flex flex-wrap justify-center gap-3 lg:flex-col lg:items-start lg:gap-3.5">
                 <span className="inline-flex items-center gap-2 text-sm text-gray-500">
                   <CalendarDays className="h-4 w-4 shrink-0 text-gray-400" />
-                  <span className="font-medium text-[#001525]">Every Saturday</span>
+                  <span className="font-medium text-[#001525]">
+                    {current ? `${current.dateLabel}, ${current.timeLabel}` : 'Dates announced soon'}
+                  </span>
                 </span>
                 <span className="inline-flex items-center gap-2 text-sm text-gray-500">
                   <MonitorPlay className="h-4 w-4 shrink-0 text-gray-400" />
