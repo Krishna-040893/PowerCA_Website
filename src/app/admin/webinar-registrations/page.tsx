@@ -18,6 +18,8 @@ import {
 } from '@/components/admin/data-table'
 import { toast } from 'sonner'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Switch } from '@/components/ui/switch'
+import { cn } from '@/lib/utils'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -55,6 +57,41 @@ export default function WebinarRegistrationsPage() {
   const [itemsPerPage, setItemsPerPage] = useState(10)
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [isDeleting, setIsDeleting] = useState(false)
+  // The on/off switch: null until loaded.
+  const [webinarEnabled, setWebinarEnabled] = useState<boolean | null>(null)
+  const [savingSwitch, setSavingSwitch] = useState(false)
+
+  useEffect(() => {
+    if (!isAuthenticated) return
+    fetch('/api/admin/webinar-settings', { credentials: 'include' })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.statusText))))
+      .then((data: { enabled: boolean }) => setWebinarEnabled(data.enabled))
+      .catch(() => toast.error('Could not load the live webinar on/off setting'))
+  }, [isAuthenticated])
+
+  const handleToggleWebinar = async (next: boolean) => {
+    setSavingSwitch(true)
+    try {
+      const response = await fetch('/api/admin/webinar-settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ enabled: next }),
+      })
+      const data = await response.json().catch(() => null)
+      if (!response.ok) throw new Error(data?.error || 'Could not save the setting')
+      setWebinarEnabled(next)
+      toast.success(
+        next
+          ? 'Live webinar is ON. The website shows it within about 30 seconds.'
+          : 'Live webinar is OFF. The website hides it within about 30 seconds.'
+      )
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not save the setting')
+    } finally {
+      setSavingSwitch(false)
+    }
+  }
 
   const fetchRegistrations = useCallback(async () => {
     if (!isAuthenticated) {
@@ -186,6 +223,36 @@ export default function WebinarRegistrationsPage() {
     <AdminPageWrapper
       title="Webinar Registrations"
       description="People who registered for the Saturday live webinar"
+      actions={
+        <div
+          className={cn(
+            'flex items-center gap-3 rounded-xl border px-4 py-2.5',
+            webinarEnabled ? 'border-emerald-200 bg-emerald-50' : 'border-gray-200 bg-gray-50'
+          )}
+        >
+          <div className="text-right">
+            <p className="text-sm font-semibold text-[#001525]">
+              Live Webinar:{' '}
+              <span className={webinarEnabled ? 'text-emerald-700' : 'text-gray-500'}>
+                {webinarEnabled === null ? '…' : webinarEnabled ? 'ON' : 'OFF'}
+              </span>
+            </p>
+            <p className="text-xs text-gray-500">
+              {webinarEnabled === false
+                ? 'Hidden from the website, registrations closed'
+                : 'Shown on the website, open for registration'}
+            </p>
+          </div>
+          {savingSwitch && <Loader2 className="h-4 w-4 animate-spin text-gray-400" />}
+          <Switch
+            checked={webinarEnabled === true}
+            onCheckedChange={handleToggleWebinar}
+            disabled={webinarEnabled === null || savingSwitch}
+            aria-label="Show the live webinar on the website"
+            className="data-[state=checked]:bg-emerald-600 data-[state=unchecked]:bg-gray-300"
+          />
+        </div>
+      }
     >
       <DataTablePanel>
         <DataTableToolbar

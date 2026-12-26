@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import { logger } from '@/lib/logger'
 import { getWebinarMeetingLink, getWebinarSchedule } from '@/lib/webinar'
 import { sendWebinarLinkEmails } from '@/lib/webinar-emails'
+import { isWebinarEnabled } from '@/lib/webinar-settings'
 
 /**
  * Vercel cron (see vercel.json): every Saturday at 10:45 IST, emails the Google Meet
@@ -18,6 +19,10 @@ export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET
   if (!cronSecret || request.headers.get('authorization') !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  if (!(await isWebinarEnabled())) {
+    return NextResponse.json({ skipped: true, reason: 'The live webinar is switched off in the admin portal' })
   }
 
   const now = new Date()

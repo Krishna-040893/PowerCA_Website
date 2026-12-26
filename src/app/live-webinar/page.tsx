@@ -1,9 +1,14 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, CalendarDays, CheckCircle2, MonitorPlay } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, CalendarOff, CheckCircle2, MonitorPlay } from 'lucide-react'
 
+import { Button } from '@/components/ui/button'
 import { LiveWebinarRegistration } from '@/components/webinar/live-webinar-registration'
+import { isWebinarEnabled } from '@/lib/webinar-settings'
+
+// Reads the admin on/off switch on every visit, so turning it off takes effect at once.
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Live Webinar - Power CA',
@@ -27,7 +32,9 @@ const HIGHLIGHTS = [
  * Standalone landing page for the weekly webinar, linked from the header menu and
  * printed on posters, so it must work as a direct entry point.
  */
-export default function LiveWebinarPage() {
+export default async function LiveWebinarPage() {
+  const enabled = await isWebinarEnabled()
+
   return (
     <div className="relative">
       <div
@@ -97,7 +104,30 @@ export default function LiveWebinarPage() {
             </aside>
 
             <section className="p-6 sm:p-8 lg:p-10">
-              <LiveWebinarRegistration />
+              {enabled ? (
+                <LiveWebinarRegistration />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center py-10 text-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-100">
+                    <CalendarOff className="h-7 w-7 text-gray-500" />
+                  </div>
+                  <h2 className="mt-5 text-xl font-semibold text-[#001525]">No live webinar right now</h2>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-gray-500">
+                    Registrations for our live webinar are closed at the moment. Please check back soon, or
+                    book a personal demo and our team will walk you through Power CA.
+                  </p>
+                  <Button
+                    asChild
+                    size="sm"
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#155dfc] px-6 py-5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(16,24,40,0.06),0_10px_24px_-10px_rgba(21,93,252,0.55)] hover:bg-[#155dfc] hover:text-white hover:shadow-[0_1px_2px_rgba(16,24,40,0.08),0_16px_32px_-10px_rgba(21,93,252,0.65)]"
+                  >
+                    <Link href="/book-demo">
+                      Book Demo
+                      <ArrowRight />
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </section>
           </div>
         </div>
